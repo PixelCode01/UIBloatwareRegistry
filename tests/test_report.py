@@ -80,3 +80,20 @@ class ReportCliTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RegistryEditTests(unittest.TestCase):
+    def test_add_rejects_duplicates_across_categories_and_keeps_newline(self):
+        import shutil
+        from core.package_registry import PackageRegistry
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'reg.json')
+            with open(path, 'w') as f:
+                json.dump(REGISTRY, f)
+            reg = PackageRegistry(path)
+            pkg = {'name': 'com.samsung.bixby', 'description': 'again', 'risk': 'safe'}
+            self.assertFalse(reg.add_package('samsung', 'other_category', dict(pkg)))
+            self.assertTrue(reg.add_package('samsung', 'other_category', dict(pkg, name='com.new.app')))
+            reg.save_registry()
+            with open(path) as f:
+                self.assertTrue(f.read().endswith('}\n'))

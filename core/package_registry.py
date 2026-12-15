@@ -30,6 +30,7 @@ class PackageRegistry:
         try:
             with open(self.registry_file, 'w', encoding='utf-8') as f:
                 json.dump(self.registry_data, f, indent=2, ensure_ascii=False)
+                f.write('\n')
         except Exception as e:
             raise RuntimeError(f"Failed to save registry: {e}")
     
@@ -93,9 +94,11 @@ class PackageRegistry:
                 }
             
             packages = brand_data['categories'][category]['packages']
-            
-            for existing in packages:
-                if existing['name'] == package_data['name']:
+
+            # A package may only appear once per brand, in any category
+            # (CI rejects duplicates).
+            for other in brand_data['categories'].values():
+                if any(existing['name'] == package_data['name'] for existing in other.get('packages', [])):
                     return False
             
             required_fields = ['name', 'description', 'risk']
