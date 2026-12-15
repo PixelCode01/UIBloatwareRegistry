@@ -3,15 +3,38 @@ import Header from './components/Header';
 import SearchBar from './components/SearchBar';
 import FilterPanel from './components/FilterPanel';
 import PackageCard from './components/PackageCard';
+import CopyButton from './components/CopyButton';
+import { scriptFor } from './lib/commands';
 import './App.css';
+
+// Search and filters live in the URL so a filtered view can be shared.
+function readParams() {
+  const params = new URLSearchParams(window.location.search);
+  const list = (key) => (params.get(key) || '').split(',').map(s => s.trim()).filter(Boolean);
+  return { q: params.get('q') || '', brands: list('brand'), risks: list('risk') };
+}
+
+function writeParams({ q, brands, risks }) {
+  const params = new URLSearchParams();
+  if (q) params.set('q', q);
+  if (brands.length) params.set('brand', brands.join(','));
+  if (risks.length) params.set('risk', risks.join(','));
+  const query = params.toString();
+  window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
+}
 
 function App() {
   const [packages, setPackages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedBrands, setSelectedBrands] = useState([]);
-  const [selectedRisks, setSelectedRisks] = useState([]);
+  const initial = useMemo(readParams, []);
+  const [searchQuery, setSearchQuery] = useState(initial.q);
+  const [selectedBrands, setSelectedBrands] = useState(initial.brands);
+  const [selectedRisks, setSelectedRisks] = useState(initial.risks);
+
+  useEffect(() => {
+    writeParams({ q: searchQuery, brands: selectedBrands, risks: selectedRisks });
+  }, [searchQuery, selectedBrands, selectedRisks]);
 
   useEffect(() => {
     fetch('./data.json')
@@ -36,10 +59,13 @@ function App() {
   }, [packages]);
 
   const filteredPackages = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
     return packages.filter(pkg => {
-      const matchesSearch = 
-        pkg.package.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (pkg.description && pkg.description.toLowerCase().includes(searchQuery.toLowerCase()));
+      const matchesSearch =
+        !query ||
+        pkg.package.toLowerCase().includes(query) ||
+        (pkg.description && pkg.description.toLowerCase().includes(query)) ||
+        (pkg.category && pkg.category.toLowerCase().includes(query));
       
       const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(pkg.brand);
       const matchesRisk = selectedRisks.length === 0 || selectedRisks.includes(pkg.risk);
@@ -88,7 +114,14 @@ function App() {
 
         <div className="main-content">
           <div className="results-info">
-            Found {filteredPackages.length} package{filteredPackages.length !== 1 ? 's' : ''}
+            <span>Found {filteredPackages.length} package{filteredPackages.length !== 1 ? 's' : ''}</span>
+            {filteredPackages.length > 0 && (
+              <CopyButton
+                text={scriptFor(filteredPackages)}
+                label={`Copy commands for these ${filteredPackages.length}`}
+                className="secondary"
+              />
+            )}
           </div>
 
           <div className="package-grid">

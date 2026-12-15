@@ -7,7 +7,7 @@ Remove unwanted pre-installed apps from your Android phone without root access. 
 
 **Browse packages online**: [UIBloatwareRegistry Explorer](https://pixelcode01.github.io/UIBloatwareRegistry/)
 
-Explore and search through all bloatware packages in your browser with filters for brands and risk levels!
+Search every package in the registry and filter by brand and risk level. Each package has buttons to copy its `adb` uninstall and restore commands, and you can copy the commands for all current results at once. The search and filters are kept in the URL, so you can share a filtered view, e.g. [Samsung, safe only](https://pixelcode01.github.io/UIBloatwareRegistry/?brand=Samsung&risk=safe).
 
 ## What it does
 

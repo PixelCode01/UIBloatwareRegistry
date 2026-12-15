@@ -1,3 +1,5 @@
+import CopyButton from './CopyButton';
+import { restoreCommand, uninstallCommand } from '../lib/commands';
 import './PackageCard.css';
 
 function PackageCard({ package: pkg }) {
@@ -9,15 +11,18 @@ function PackageCard({ package: pkg }) {
           {pkg.risk}
         </span>
       </div>
-      
+
       <h3 className="package-name">{pkg.package}</h3>
-      
+
+      {pkg.category && <p className="package-category">{pkg.category}</p>}
+
       {pkg.description && (
         <p className="package-description">{pkg.description}</p>
       )}
-      
+
       <div className="package-footer">
-        <code className="package-code">{pkg.package}</code>
+        <CopyButton text={uninstallCommand(pkg.package)} label="Copy uninstall command" />
+        <CopyButton text={restoreCommand(pkg.package)} label="Copy restore command" className="secondary" />
       </div>
     </div>
   );

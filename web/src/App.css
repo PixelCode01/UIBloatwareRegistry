@@ -30,6 +30,11 @@
   margin-bottom: 1.5rem;
   color: var(--text-secondary);
   font-size: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .package-grid {
