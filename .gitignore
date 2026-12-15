@@ -42,6 +42,8 @@ platform-tools/
 
 # Backup files
 *_backup.json
+*_backup_*.json
+removed_packages.json
 backup_*.json
 
 # OS generated files

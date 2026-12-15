@@ -40,10 +40,11 @@ def run_generic_menu(remover) -> None:
     print("Available options:")
     print("1. List all apps and select what to remove")
     print("2. Manually remove by package or app name")
-    print("3. Exit")
+    print("3. Restore removed apps")
+    print("4. Exit")
 
     while True:
-        choice = input("Select option (1-3): ").strip()
+        choice = input("Select option (1-4): ").strip()
         if choice == '1':
             remover.list_all_apps_removal()
             break
@@ -51,10 +52,13 @@ def run_generic_menu(remover) -> None:
             remover.manual_package_removal()
             break
         elif choice == '3':
+            remover.restore_removed_packages()
+            break
+        elif choice in ('4', 'q', 'exit'):
             print("Exiting...")
             break
         else:
-            print("Invalid choice. Please select 1, 2 or 3.")
+            print("Invalid choice. Please select 1, 2, 3 or 4.")
 
 
 def main():
@@ -130,10 +134,11 @@ def main():
     print("2. List all apps and select what to remove")
     print("3. Manually remove by package or app name")
     print("4. Remove all configured packages (advanced users)")
-    print("5. Exit")
+    print("5. Restore removed apps")
+    print("6. Exit")
     
     while True:
-        choice = input("Select option (1-5): ").strip()
+        choice = input("Select option (1-6): ").strip()
         
         if choice == '1':
             remover.interactive_removal()
@@ -162,10 +167,13 @@ def main():
                 print("Operation cancelled.")
             break
         elif choice == '5':
+            remover.restore_removed_packages()
+            break
+        elif choice in ('6', 'q', 'exit'):
             print("Exiting...")
             break
         else:
-            print("Invalid choice. Please select 1, 2, 3, 4, or 5.")
+            print("Invalid choice. Please select 1 to 6.")
 
 if __name__ == "__main__":
     main()

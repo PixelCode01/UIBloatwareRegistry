@@ -74,7 +74,7 @@ class GenericRemoverTests(unittest.TestCase):
         import io
         import main
         with mock.patch("sys.argv", ["main.py", "--test", "--brand", "generic"]), \
-             mock.patch("builtins.input", side_effect=["3"]), \
+             mock.patch("builtins.input", side_effect=["4"]), \
              mock.patch("sys.stdout", new_callable=io.StringIO) as out:
             main.main()
         self.assertIn("no bloatware list", out.getvalue())

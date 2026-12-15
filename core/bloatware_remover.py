@@ -19,6 +19,8 @@ from .adb_utils import (
     is_wifi_serial,
 )
 
+from .removal_history import RemovalHistory
+
 try:
     from .package_registry import PackageRegistry
     REGISTRY_AVAILABLE = True
@@ -74,7 +76,8 @@ class BloatwareRemover(ABC):
         self.adb_path = None
         self.device_serial = None
         self._last_wifi_endpoint = None
-        
+        self.history = RemovalHistory()
+
     def _setup_logging(self) -> logging.Logger:
         # basicConfig() only configures the root logger once, so with several
         # removers in one process every brand ended up writing to the first
@@ -329,15 +332,20 @@ class BloatwareRemover(ABC):
 
         if result.returncode == 0 and ('success' in stdout or not stdout):
             self.logger.info("Successfully removed: %s", package)
+            try:
+                self.history.record(package, self.brand, self.device_serial)
+            except OSError as exc:
+                self.logger.warning("Could not update removal history: %s", exc)
             return True
 
         self.logger.warning("Failed to remove %s - %s", package, stderr or stdout or "Unknown error")
         return False
     
     def backup_packages(self, packages: List[str]) -> bool:
-        backup_file = f"{self.brand.lower()}_backup.json"
+        import datetime
+        stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+        backup_file = f"{self.brand.lower()}_backup_{stamp}.json"
         try:
-            import datetime
             backup_data = {
                 'brand': self.brand,
                 'packages': packages,
@@ -843,6 +851,83 @@ class BloatwareRemover(ABC):
             timeout=timeout,
             check=check
         )
+
+    def restore_package(self, package: str) -> bool:
+        """Reinstall a package that was removed for the current user."""
+        if self.test_mode:
+            print(f"TEST MODE: Would restore package: {package}")
+            return True
+
+        if not self.device_serial and not self.check_device_connection():
+            return False
+
+        for command in (['shell', 'cmd', 'package', 'install-existing', '--user', '0', package],
+                        ['shell', 'pm', 'install-existing', '--user', '0', package]):
+            try:
+                result = self._run_adb(command, check=False, timeout=60)
+            except (ADBCommandError, DeviceSelectionError) as exc:
+                self.logger.error("Error restoring %s: %s", package, exc)
+                return False
+
+            output = f"{result.stdout or ''} {result.stderr or ''}".strip()
+            if result.returncode == 0 and 'installed for user' in output.lower():
+                self.logger.info("Restored: %s", package)
+                self.history.forget(package, self.device_serial)
+                return True
+            # Older Android versions don't have `cmd package`; try pm instead.
+            if 'unknown command' not in output.lower() and "can't find service" not in output.lower():
+                break
+
+        self.logger.warning("Failed to restore %s - %s", package, output or "Unknown error")
+        return False
+
+    def restore_removed_packages(self) -> None:
+        if not self.check_device_connection():
+            return
+
+        print("\nRestore removed apps")
+        print("=" * 50)
+        if self.test_mode:
+            print("Running in test mode - no actual changes will be made")
+            print("-" * 50)
+
+        entries = self.history.for_device(self.device_serial)
+        if entries:
+            print("Apps removed with this tool:")
+            for position, entry in enumerate(entries, 1):
+                when = entry.get('removed_at', '').replace('T', ' ')
+                print(f"{position:3d}. {entry['package']}  (removed {when})")
+            print()
+            print("Enter numbers (1,3,5-8), 'all', a package name, or 'back'.")
+        else:
+            print("No removals recorded yet. You can still restore an app by its package name.")
+            print("Enter a package name, or 'back'.")
+
+        while True:
+            choice = input("Restore: ").strip()
+            if not choice or choice.lower() in {'back', 'exit', 'quit', 'q'}:
+                return
+
+            if '.' in choice or not entries:
+                packages = [choice]
+            else:
+                try:
+                    indices = parse_selection(choice, len(entries))
+                except ValueError:
+                    print("Invalid format. Use numbers (1,2,5), ranges (2-4), 'all' or a package name.")
+                    continue
+                if not indices:
+                    print(f"No valid numbers between 1 and {len(entries)}.")
+                    continue
+                packages = [entries[i - 1]['package'] for i in indices]
+
+            restored = [p for p in packages if self.restore_package(p)]
+            failed = [p for p in packages if p not in restored]
+            mode_text = "TEST MODE: " if self.test_mode else ""
+            print(f"{mode_text}Restored {len(restored)} of {len(packages)} package(s).")
+            for package in failed:
+                print(f"  Could not restore {package}. It may not be on this phone's system image.")
+            return
 
     def manual_package_removal(self) -> None:
         if not self.check_device_connection():

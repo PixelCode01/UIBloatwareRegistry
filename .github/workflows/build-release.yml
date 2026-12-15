@@ -84,7 +84,7 @@ jobs:
           exe=dist/${{ matrix.artifact_name }}
           brands="$(python -c "from device_detector import DeviceDetector as D; print(' '.join(sorted(D.REMOVERS)))") generic"
           for brand in $brands; do
-            exit_choice=5; [ "$brand" = generic ] && exit_choice=3   # "Exit" in each menu
+            exit_choice=6; [ "$brand" = generic ] && exit_choice=4   # "Exit" in each menu
             out=$(echo $exit_choice | "$exe" --test --brand "$brand" 2>&1) || { echo "$out"; exit 1; }
             if grep -q "Failed to load" <<<"$out"; then echo "$out"; exit 1; fi
             echo "ok: $brand"

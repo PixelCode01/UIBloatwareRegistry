@@ -111,12 +111,25 @@ Connect your phone and run:
 python main.py
 ```
 
-You'll get four options:
+You'll get these options:
 
 1. **Interactive mode** - Shows known bloatware, you pick what to remove
 2. **All apps mode** - Lists every app on your phone, you choose what goes
 3. **Manual mode** - Type a package name (`com.android.chrome`) or search by app name (`chrome`)
 4. **Batch mode** - Removes all known bloatware at once (be careful!)
+5. **Restore** - Puts back apps you removed earlier
+
+### Undoing a removal
+
+Apps are only removed for your user account (`pm uninstall --user 0`). The app itself stays on the system partition, so it can be put back without a factory reset.
+
+Every app the tool removes is recorded in `removed_packages.json` in the folder you run it from. Pick **Restore removed apps** from the menu to see that list and choose what to bring back, or type any package name. Under the hood this runs `cmd package install-existing --user 0 <package>`.
+
+You can do the same by hand:
+
+```bash
+adb shell cmd package install-existing com.example.app
+```
 
 ### Connecting over Wi-Fi
 
@@ -129,7 +142,8 @@ See [WIFI_ADB_GUIDE.md](WIFI_ADB_GUIDE.md) for a complete walk-through, pairing 
 ## Safety features
 
 - **Risk levels**: Apps marked as SAFE, CAUTION, or DANGEROUS
-- **Backups**: Creates restore points before removing anything
+- **Restore**: Removed apps can be put back from the menu, no factory reset needed
+- **Backups**: Optionally saves the list of selected packages to a timestamped file before removing
 - **Test mode**: Try it without a phone using `python main.py --test` (add `--brand oneplus` etc. to pick a brand)
 - **App names**: Shows "Facebook" instead of cryptic package names
 
@@ -178,7 +192,7 @@ Use this data for:
 - **Always backup first** - Things can go wrong
 - **Test on an old phone** - Don't experiment on your daily driver
 - **Some apps come back** - System updates might restore them
-- **Factory reset fixes everything** - If you mess up, this will restore all apps
+- **Removed something important?** Use the Restore option, or `adb shell cmd package install-existing <package>`. A factory reset also brings everything back
 
 ## Development
 

@@ -49,3 +49,89 @@ class ListAllAppsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FakeResult:
+    def __init__(self, stdout="", stderr="", returncode=0):
+        self.stdout, self.stderr, self.returncode = stdout, stderr, returncode
+
+
+class RemovalHistoryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        from core.removal_history import RemovalHistory
+        self.history = RemovalHistory(os.path.join(self.tmp.name, "removed.json"))
+
+    def test_record_and_forget(self) -> None:
+        self.history.record("com.a", "Samsung", "SER1")
+        self.history.record("com.b", "Samsung", "SER1")
+        self.history.record("com.a", "Samsung", "SER1")  # recorded again, not duplicated
+        self.history.record("com.c", "Samsung", "SER2")
+        self.assertEqual(sorted(e["package"] for e in self.history.for_device("SER1")), ["com.a", "com.b"])
+
+        self.history.forget("com.a", "SER1")
+        self.assertEqual([e["package"] for e in self.history.for_device("SER1")], ["com.b"])
+        self.assertEqual(len(self.history.load()), 2)
+
+    def test_corrupt_file_reads_as_empty(self) -> None:
+        with open(self.history.path, "w") as f:
+            f.write("{oops")
+        self.assertEqual(self.history.load(), [])
+        self.history.record("com.a", "Xiaomi")
+        self.assertEqual(len(self.history.load()), 1)
+
+
+class UninstallAndRestoreTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        from core.removal_history import RemovalHistory
+        self.remover = GenericRemover("Test")
+        self.remover.device_serial = "SER1"
+        self.remover.history = RemovalHistory(os.path.join(self.tmp.name, "removed.json"))
+        self.calls = []
+
+    def fake_adb(self, responses):
+        def run(args, **kwargs):
+            self.calls.append(args)
+            return responses.pop(0)
+        return mock.patch.object(self.remover, "_run_adb", side_effect=run)
+
+    def test_successful_uninstall_is_recorded(self) -> None:
+        with self.fake_adb([FakeResult("Success")]):
+            self.assertTrue(self.remover.uninstall_package("com.facebook.katana"))
+        self.assertEqual([e["package"] for e in self.remover.history.load()], ["com.facebook.katana"])
+
+    def test_failed_uninstall_is_not_recorded(self) -> None:
+        with self.fake_adb([FakeResult("Failure [not installed for 0]", returncode=1)]):
+            self.assertFalse(self.remover.uninstall_package("com.x"))
+        self.assertEqual(self.remover.history.load(), [])
+
+    def test_restore_uses_install_existing_and_clears_history(self) -> None:
+        self.remover.history.record("com.x", "Test", "SER1")
+        with self.fake_adb([FakeResult("Package com.x installed for user: 0")]):
+            self.assertTrue(self.remover.restore_package("com.x"))
+        self.assertEqual(self.calls[0], ["shell", "cmd", "package", "install-existing", "--user", "0", "com.x"])
+        self.assertEqual(self.remover.history.load(), [])
+
+    def test_restore_falls_back_to_pm_on_old_android(self) -> None:
+        with self.fake_adb([FakeResult("Unknown command: install-existing", returncode=255),
+                            FakeResult("Package com.x installed for user: 0")]):
+            self.assertTrue(self.remover.restore_package("com.x"))
+        self.assertEqual(self.calls[1][:3], ["shell", "pm", "install-existing"])
+
+    def test_restore_failure(self) -> None:
+        with self.fake_adb([FakeResult("Error: package com.nope doesn't exist", returncode=1)]):
+            self.assertFalse(self.remover.restore_package("com.nope"))
+        self.assertEqual(len(self.calls), 1)
+
+    def test_restore_menu_by_number(self) -> None:
+        self.remover.history.record("com.a", "Test", "SER1")
+        self.remover.history.record("com.b", "Test", "SER1")
+        with mock.patch.object(self.remover, "check_device_connection", return_value=True), \
+             mock.patch.object(self.remover, "restore_package", return_value=True) as restore, \
+             mock.patch("builtins.input", return_value="all"), \
+             mock.patch("builtins.print"):
+            self.remover.restore_removed_packages()
+        self.assertEqual(sorted(c.args[0] for c in restore.call_args_list), ["com.a", "com.b"])
