@@ -1,16 +1,17 @@
-import os
 import sys
-
+import os
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 from core.bloatware_remover import BloatwareRemover
 
-
 class GoogleRemover(BloatwareRemover):
+    """Google-specific bloatware remover"""
+    
     def __init__(self, test_mode: bool = False, use_registry: bool = True):
         super().__init__('Google', 'Google/google_config.json', test_mode, use_registry=use_registry)
-
+    
     def _get_default_packages(self):
+        """Google bloatware configuration (fallback if registry unavailable)"""
         return {
             "categories": {
                 "pixel_features": [
@@ -26,24 +27,22 @@ class GoogleRemover(BloatwareRemover):
                 "assistant": [
                     {"name": "com.google.android.apps.tachyon", "description": "Google Meet", "risk": "safe"},
                     {"name": "com.google.ar.lens", "description": "Google Lens", "risk": "safe"},
-                    {"name": "com.google.android.apps.dialer", "description": "Google Phone dialer", "risk": "dangerous"},
                 ],
             }
         }
 
-
 def main():
     remover = GoogleRemover()
-
-    print("Google Pixel Bloatware Removal Tool")
+    
+    print("Google Bloatware Removal Tool")
     print("1. Interactive removal (recommended)")
     print("2. List all apps and select what to remove")
     print("3. Manually remove by package or app name")
     print("4. Remove all configured packages")
     print("5. Exit")
-
+    
     choice = input("Select option (1-5): ").strip()
-
+    
     if choice == '1':
         remover.interactive_removal()
     elif choice == '2':
@@ -59,7 +58,6 @@ def main():
         print("Exiting...")
     else:
         print("Invalid choice")
-
 
 if __name__ == "__main__":
     main()

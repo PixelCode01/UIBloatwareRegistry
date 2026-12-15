@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Centralized bloatware package registry for all Android device brands",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "brands": {
     "samsung": {
       "name": "Samsung",
@@ -23,7 +23,7 @@
             {
               "name": "com.samsung.android.app.routines",
               "description": "Bixby Routines",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.samsung.android.bixby.service",
@@ -38,6 +38,16 @@
             {
               "name": "com.samsung.android.bixby.agent",
               "description": "Bixby Voice",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.bixbyvision.framework",
+              "description": "Bixby Vision framework",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.bbc.bbcagent",
+              "description": "Bixby BBC agent",
               "risk": "safe"
             }
           ]
@@ -75,6 +85,116 @@
               "name": "com.sec.android.app.popupcalculator",
               "description": "Samsung Calculator",
               "risk": "caution"
+            },
+            {
+              "name": "com.samsung.android.game.gamehome",
+              "description": "Game Launcher",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.game.gametools",
+              "description": "Game Booster / Game Tools",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.ardrawing",
+              "description": "AR Doodle",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.aremoji",
+              "description": "AR Emoji",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.arzone",
+              "description": "AR Zone",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.app.tips",
+              "description": "Samsung Tips",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.kidsinstaller",
+              "description": "Samsung Kids installer",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.app.watchmanagerstub",
+              "description": "Galaxy Wearable stub",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.forest",
+              "description": "Digital Wellbeing (Samsung)",
+              "risk": "caution"
+            },
+            {
+              "name": "com.samsung.android.svoiceime",
+              "description": "Samsung voice input",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.app.reminder",
+              "description": "Samsung Reminder",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.service.peoplestripe",
+              "description": "Edge panel: People",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.app.appsedge",
+              "description": "Edge panel: Apps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.samsung.android.app.taskedge",
+              "description": "Edge panel: Tasks",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.dynamiclock",
+              "description": "Dynamic Lock Screen",
+              "risk": "caution"
+            },
+            {
+              "name": "com.samsung.android.stickercenter",
+              "description": "Sticker Center",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.livestickers",
+              "description": "Live stickers",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.smartmirroring",
+              "description": "Smart View",
+              "risk": "caution"
+            },
+            {
+              "name": "com.samsung.android.app.notes",
+              "description": "Samsung Notes",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.themestore",
+              "description": "Galaxy Themes",
+              "risk": "caution"
+            },
+            {
+              "name": "com.sec.android.app.samsungapps",
+              "description": "Galaxy Store",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.sec.android.easyMover",
+              "description": "Smart Switch",
+              "risk": "safe"
             }
           ]
         },
@@ -111,6 +231,51 @@
               "name": "com.samsung.android.samsungpass",
               "description": "Samsung Pass",
               "risk": "caution"
+            },
+            {
+              "name": "com.samsung.android.mateagent",
+              "description": "Galaxy Friends",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.privateshare",
+              "description": "Private Share",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.coldwalletservice",
+              "description": "Blockchain Keystore",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.ipsgeofence",
+              "description": "Visit In (geofencing)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.beaconmanager",
+              "description": "Beacon manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.easysetup",
+              "description": "Easy setup (SmartThings pairing)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.service.stplatform",
+              "description": "SmartThings platform",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.knox.securefolder",
+              "description": "Secure Folder",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.fmm",
+              "description": "Find My Mobile",
+              "risk": "safe"
             }
           ]
         },
@@ -170,6 +335,78 @@
               "risk": "caution"
             }
           ]
+        },
+        "telemetry": {
+          "name": "Telemetry & Analytics",
+          "description": "Telemetry & Analytics applications",
+          "packages": [
+            {
+              "name": "com.samsung.android.rubin.app",
+              "description": "Customization Service (usage tracking)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.samsung.android.dqagent",
+              "description": "Device quality agent",
+              "risk": "caution"
+            }
+          ]
+        },
+        "third_party": {
+          "name": "Preinstalled Third-Party Apps",
+          "description": "Preinstalled Third-Party Apps applications",
+          "packages": [
+            {
+              "name": "com.facebook.appmanager",
+              "description": "Facebook App Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.services",
+              "description": "Facebook Services",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.system",
+              "description": "Facebook App Installer",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.katana",
+              "description": "Facebook",
+              "risk": "safe"
+            },
+            {
+              "name": "com.microsoft.skydrive",
+              "description": "OneDrive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.microsoft.office.officehubrow",
+              "description": "Microsoft 365 (Office)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.linkedin.android",
+              "description": "LinkedIn",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.mediaclient",
+              "description": "Netflix",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.partner.activation",
+              "description": "Netflix partner activation",
+              "risk": "safe"
+            },
+            {
+              "name": "com.spotify.music",
+              "description": "Spotify",
+              "risk": "safe"
+            }
+          ]
         }
       }
     },
@@ -204,6 +441,156 @@
               "name": "com.mi.health",
               "description": "Mi Health",
               "risk": "safe"
+            },
+            {
+              "name": "com.miui.hybrid",
+              "description": "Quick Apps",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.hybrid.accessory",
+              "description": "Quick Apps accessory",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.yellowpage",
+              "description": "Yellow Pages",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.cleaner",
+              "description": "Cleaner",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.videoplayer",
+              "description": "Mi Video",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.player",
+              "description": "Mi Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.mi.globalbrowser",
+              "description": "Mi Browser",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.weather2",
+              "description": "Weather",
+              "risk": "safe"
+            },
+            {
+              "name": "com.xiaomi.mipicks",
+              "description": "GetApps",
+              "risk": "safe"
+            },
+            {
+              "name": "com.xiaomi.glgm",
+              "description": "Games",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.compass",
+              "description": "Compass",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.fm",
+              "description": "FM Radio",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.notes",
+              "description": "Notes",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.calculator",
+              "description": "Calculator",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.screenrecorder",
+              "description": "Screen recorder",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.android.fashiongallery",
+              "description": "Wallpaper Carousel",
+              "risk": "safe"
+            },
+            {
+              "name": "com.mi.globalminusscreen",
+              "description": "App Vault",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.miservice",
+              "description": "Services & feedback",
+              "risk": "safe"
+            },
+            {
+              "name": "com.xiaomi.payment",
+              "description": "Mi Pay",
+              "risk": "safe"
+            },
+            {
+              "name": "com.mipay.wallet.in",
+              "description": "Mi Pay (India)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.cloudservice",
+              "description": "Xiaomi Cloud",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.cloudbackup",
+              "description": "Xiaomi Cloud backup",
+              "risk": "safe"
+            },
+            {
+              "name": "com.milink.service",
+              "description": "MiLink (casting)",
+              "risk": "caution"
+            },
+            {
+              "name": "com.miui.touchassistant",
+              "description": "Quick Ball",
+              "risk": "safe"
+            },
+            {
+              "name": "com.xiaomi.midrop",
+              "description": "ShareMe",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.huanji",
+              "description": "Mi Mover",
+              "risk": "safe"
+            },
+            {
+              "name": "com.xiaomi.scanner",
+              "description": "Scanner",
+              "risk": "safe"
+            },
+            {
+              "name": "com.duokan.phone.remotecontroller",
+              "description": "Mi Remote",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.backup",
+              "description": "Backup",
+              "risk": "safe"
+            },
+            {
+              "name": "com.xiaomi.discover",
+              "description": "System apps updater",
+              "risk": "dangerous"
             }
           ]
         },
@@ -247,6 +634,68 @@
               "risk": "caution"
             }
           ]
+        },
+        "telemetry": {
+          "name": "Telemetry & Analytics",
+          "description": "Telemetry & Analytics applications",
+          "packages": [
+            {
+              "name": "com.miui.analytics",
+              "description": "MIUI Analytics",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.msa.global",
+              "description": "MIUI System Ads",
+              "risk": "safe"
+            },
+            {
+              "name": "com.miui.daemon",
+              "description": "MIUI daemon (usage stats)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.xiaomi.joyose",
+              "description": "Joyose (cloud config / analytics)",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.miui.bugreport",
+              "description": "Bug report",
+              "risk": "safe"
+            }
+          ]
+        },
+        "third_party": {
+          "name": "Preinstalled Third-Party Apps",
+          "description": "Preinstalled Third-Party Apps applications",
+          "packages": [
+            {
+              "name": "com.facebook.appmanager",
+              "description": "Facebook App Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.services",
+              "description": "Facebook Services",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.system",
+              "description": "Facebook App Installer",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.katana",
+              "description": "Facebook",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.partner.activation",
+              "description": "Netflix partner activation",
+              "risk": "safe"
+            }
+          ]
         }
       }
     },
@@ -260,6 +709,3164 @@
             {
               "name": "com.finshell.fin",
               "description": "FinShell Pay",
+              "risk": "safe"
+            },
+            {
+              "name": "com.heytap.market",
+              "description": "App Market",
+              "risk": "safe"
+            },
+            {
+              "name": "com.heytap.browser",
+              "description": "Browser",
+              "risk": "safe"
+            },
+            {
+              "name": "com.heytap.cloud",
+              "description": "HeyTap Cloud",
+              "risk": "safe"
+            },
+            {
+              "name": "com.heytap.themestore",
+              "description": "Theme Store",
+              "risk": "safe"
+            },
+            {
+              "name": "com.heytap.pictorial",
+              "description": "Lock screen magazine",
+              "risk": "safe"
+            },
+            {
+              "name": "com.heytap.speechassist",
+              "description": "Breeno voice assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.heytap.usercenter",
+              "description": "HeyTap account",
+              "risk": "caution"
+            },
+            {
+              "name": "com.nearme.gamecenter",
+              "description": "Game Center",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.compass2",
+              "description": "Compass",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.soundrecorder",
+              "description": "Sound Recorder",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.filemanager",
+              "description": "File Manager",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.gamespaceui",
+              "description": "Game Space",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.childrenspace",
+              "description": "Kid Space",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.assistantscreen",
+              "description": "Smart Assistant screen",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.backuprestore",
+              "description": "Backup & Restore",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.oshare",
+              "description": "OShare",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.calculator",
+              "description": "Calculator",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.weather2",
+              "description": "Weather",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.coloros.video",
+              "description": "Video player",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oppo.music",
+              "description": "Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oppo.quicksearchbox",
+              "description": "Global search",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.smartsidebar",
+              "description": "Smart Sidebar",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.floatassistant",
+              "description": "Assistive Ball",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.ocrscanner",
+              "description": "Scanner",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.phonemanager",
+              "description": "Phone Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oplus.games",
+              "description": "Games",
+              "risk": "safe"
+            }
+          ]
+        },
+        "telemetry": {
+          "name": "Telemetry & Analytics",
+          "description": "Telemetry & Analytics applications",
+          "packages": [
+            {
+              "name": "com.heytap.openid",
+              "description": "HeyTap OpenID (ad identifier)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.nearme.statistics.rom",
+              "description": "ColorOS usage statistics",
+              "risk": "safe"
+            }
+          ]
+        },
+        "third_party": {
+          "name": "Preinstalled Third-Party Apps",
+          "description": "Preinstalled Third-Party Apps applications",
+          "packages": [
+            {
+              "name": "com.facebook.appmanager",
+              "description": "Facebook App Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.services",
+              "description": "Facebook Services",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.system",
+              "description": "Facebook App Installer",
+              "risk": "safe"
+            }
+          ]
+        }
+      }
+    },
+    "vivo": {
+      "name": "Vivo",
+      "categories": {
+        "vivo_safe": {
+          "name": "Vivo Safe",
+          "description": "Vivo Safe applications",
+          "packages": [
+            {
+              "name": "com.android.bbklog",
+              "description": "Log collection service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.android.bbkmusic",
+              "description": "i Music player",
+              "risk": "safe"
+            },
+            {
+              "name": "com.bbk.photoframewidget",
+              "description": "Photo widget",
+              "risk": "safe"
+            },
+            {
+              "name": "com.bbk.theme",
+              "description": "i Theme customization",
+              "risk": "safe"
+            },
+            {
+              "name": "com.bbk.theme.resources",
+              "description": "Theme Store",
+              "risk": "caution"
+            },
+            {
+              "name": "com.baidu.duersdk.opensdk",
+              "description": "ViVoice assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.baidu.input_vivo",
+              "description": "Chinese keyboard",
+              "risk": "safe"
+            },
+            {
+              "name": "com.ibimuyu.lockscreen",
+              "description": "Glance Lockfeed",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.compass",
+              "description": "Compass app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.doubleinstance",
+              "description": "App Clone feature",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.doubletimezoneclock",
+              "description": "Timezone widget",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.dream.clock",
+              "description": "Screensaver clock",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.dream.music",
+              "description": "Screensaver music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.dream.weather",
+              "description": "Screensaver weather",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.easyshare",
+              "description": "Easy Share",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.ewarranty",
+              "description": "E-warranty service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.favorite",
+              "description": "Favorites app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.floatingball",
+              "description": "Floating ball assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.fuelsummary",
+              "description": "Fuel summary",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.gamewatch",
+              "description": "Game monitoring",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.globalsearch",
+              "description": "Global search",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.hiboard",
+              "description": "Hi Board service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.vivokaraoke",
+              "description": "Mobile KTV",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.livewallpaper.coffeetime",
+              "description": "Coffee time live wallpaper",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.livewallpaper.coralsea",
+              "description": "Coral sea live wallpaper",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.livewallpaper.floatingcloud",
+              "description": "Floating cloud wallpaper",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.livewallpaper.silk",
+              "description": "Silk live wallpaper",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.magazine",
+              "description": "Lockscreen Magazine",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.minscreen",
+              "description": "Mini screen feature",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.numbermark",
+              "description": "Number marking service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.smartshot",
+              "description": "Smart screenshot",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.video.floating",
+              "description": "Video floating widget",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vivo.videoeditor",
+              "description": "Video editor",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vlife.vivo.wallpaper",
+              "description": "Vivo live wallpaper",
+              "risk": "safe"
+            }
+          ]
+        },
+        "vivo_caution": {
+          "name": "Vivo Caution",
+          "description": "Vivo Caution applications",
+          "packages": [
+            {
+              "name": "com.android.BBKClock",
+              "description": "Clock app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.bbk.account",
+              "description": "Vivo account service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.bbk.calendar",
+              "description": "Vivo Calendar",
+              "risk": "caution"
+            },
+            {
+              "name": "com.bbk.cloud",
+              "description": "Vivo Cloud storage",
+              "risk": "caution"
+            },
+            {
+              "name": "com.bbk.SuperPowerSave",
+              "description": "Power saver mode",
+              "risk": "caution"
+            },
+            {
+              "name": "com.iqoo.engineermode",
+              "description": "Engineering Mode",
+              "risk": "caution"
+            },
+            {
+              "name": "com.iqoo.secure",
+              "description": "i Manager security",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.appstore",
+              "description": "Vivo App Store",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.assistant",
+              "description": "Jovi Smart Scene",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.browser",
+              "description": "Vivo Web Browser",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.email",
+              "description": "Email app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.gallery",
+              "description": "Gallery app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.safecenter",
+              "description": "Security center",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.setupwizard",
+              "description": "Setup wizard",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.smartmultiwindow",
+              "description": "Multi-window feature",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.unionpay",
+              "description": "Vivo Pay",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.weather",
+              "description": "Weather app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vivo.weather.provider",
+              "description": "Weather service",
+              "risk": "caution"
+            }
+          ]
+        },
+        "vivo_dangerous": {
+          "name": "Vivo Dangerous",
+          "description": "Vivo Dangerous applications",
+          "packages": [
+            {
+              "name": "com.bbk.iqoo.logsystem",
+              "description": "System logging",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.vivo.appfilter",
+              "description": "App filtering service",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.vivo.pushservice",
+              "description": "Push notification service",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "facebook_bloat": {
+          "name": "Facebook Bloat",
+          "description": "Facebook Bloat applications",
+          "packages": [
+            {
+              "name": "com.facebook.appmanager",
+              "description": "Facebook App Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.services",
+              "description": "Facebook Services",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.system",
+              "description": "Facebook System Service",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_safe": {
+          "name": "Google Safe",
+          "description": "Google Safe applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.docs",
+              "description": "Google Drive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.photos",
+              "description": "Google Photos",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.tachyon",
+              "description": "Google Duo",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.feedback",
+              "description": "Google Feedback",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.music",
+              "description": "Google Play Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.printservice.recommendation",
+              "description": "Mobile Printing",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.syncadapters.calendar",
+              "description": "Calendar sync",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.syncadapters.contacts",
+              "description": "Contacts sync",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.videos",
+              "description": "Google Play Movies & TV",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.youtube",
+              "description": "YouTube",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.ar.lens",
+              "description": "Google Lens",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_caution": {
+          "name": "Google Caution",
+          "description": "Google Caution applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.maps",
+              "description": "Google Maps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.gm",
+              "description": "Gmail",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.googlequicksearchbox",
+              "description": "Google Search widget",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_dangerous": {
+          "name": "Google Dangerous",
+          "description": "Google Dangerous applications",
+          "packages": [
+            {
+              "name": "com.google.android.marvin.talkback",
+              "description": "Accessibility service",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.tts",
+              "description": "Text-to-speech engine",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "qualcomm_safe": {
+          "name": "Qualcomm Safe",
+          "description": "Qualcomm Safe applications",
+          "packages": [
+            {
+              "name": "com.qti.qualcomm.deviceinfo",
+              "description": "Device information",
+              "risk": "safe"
+            },
+            {
+              "name": "com.qti.qualcomm.datastatusnotification",
+              "description": "Data status notifications",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qualcomm.embms",
+              "description": "Enhanced multimedia broadcast",
+              "risk": "safe"
+            }
+          ]
+        },
+        "qualcomm_caution": {
+          "name": "Qualcomm Caution",
+          "description": "Qualcomm Caution applications",
+          "packages": [
+            {
+              "name": "com.qualcomm.qti.lpa",
+              "description": "Local profile assistant",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qti.confuridialer",
+              "description": "Conference dialer",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qti.dpmserviceapp",
+              "description": "Data protection manager",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qualcomm.qti.autoregistration",
+              "description": "Auto registration service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qualcomm.qti.callfeaturessetting",
+              "description": "Call features settings",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qualcomm.qti.uim",
+              "description": "User identity module",
+              "risk": "caution"
+            }
+          ]
+        },
+        "qualcomm_dangerous": {
+          "name": "Qualcomm Dangerous",
+          "description": "Qualcomm Dangerous applications",
+          "packages": [
+            {
+              "name": "com.qualcomm.qti.ims",
+              "description": "IMS service for VoLTE calls",
+              "risk": "dangerous"
+            }
+          ]
+        }
+      }
+    },
+    "realme": {
+      "name": "Realme",
+      "categories": {
+        "android_safe": {
+          "name": "Android Safe",
+          "description": "Android Safe applications",
+          "packages": [
+            {
+              "name": "com.android.bips",
+              "description": "Built-in Print Service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.bookmarkprovider",
+              "description": "Browser bookmark storage",
+              "risk": "safe"
+            },
+            {
+              "name": "com.android.calllogbackup",
+              "description": "Call log backup service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.android.printspooler",
+              "description": "Mobile printing service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.providers.partnerbookmarks",
+              "description": "Chrome bookmarks",
+              "risk": "safe"
+            },
+            {
+              "name": "com.android.sharedstoragebackup",
+              "description": "Shared storage backup",
+              "risk": "safe"
+            },
+            {
+              "name": "com.android.statementservice",
+              "description": "Digital asset links",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.android.wallpaperbackup",
+              "description": "Wallpaper backup service",
+              "risk": "safe"
+            }
+          ]
+        },
+        "android_caution": {
+          "name": "Android Caution",
+          "description": "Android Caution applications",
+          "packages": [
+            {
+              "name": "com.android.chrome",
+              "description": "Google Chrome browser",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.mms",
+              "description": "SMS/MMS messaging",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.mms.service",
+              "description": "SMS/MMS service",
+              "risk": "caution"
+            }
+          ]
+        },
+        "android_dangerous": {
+          "name": "Android Dangerous",
+          "description": "Android Dangerous applications",
+          "packages": [
+            {
+              "name": "com.android.cellbroadcastreceiver",
+              "description": "Emergency alerts system",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.android.cellbroadcastreceiver.overlay.common",
+              "description": "Emergency alerts overlay",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.android.stk",
+              "description": "SIM Toolkit (required for carrier services)",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "realme_safe": {
+          "name": "Realme Safe",
+          "description": "Realme Safe applications",
+          "packages": [
+            {
+              "name": "com.caf.fmradio",
+              "description": "FM Radio application",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.activation",
+              "description": "Device activation service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.avastofferwall",
+              "description": "Avast promotional content",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.athena",
+              "description": "System optimization service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.bootreg",
+              "description": "Boot registration service",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.coloros.childrenspace",
+              "description": "Kids Space mode",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.compass2",
+              "description": "Compass application",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.focusmode",
+              "description": "Focus Mode for productivity",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.gamespace",
+              "description": "Game Space",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.gamespaceui",
+              "description": "Game Space UI",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.healthcheck",
+              "description": "Device health checker",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.ocrscanner",
+              "description": "OCR text scanner",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.oppomultiapp",
+              "description": "App cloning feature",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.oshare",
+              "description": "Oppo Share file sharing",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.phonenoareainquire",
+              "description": "Phone number area inquiry",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.pictorial",
+              "description": "Pictorial wallpapers",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.coloros.safesdkproxy",
+              "description": "Phone Cleaner (contains tracking)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.sauhelper",
+              "description": "SAU helper service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.sceneservice",
+              "description": "Scene recognition service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.screenrecorder",
+              "description": "Screen recording app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.smartdrive",
+              "description": "Smart drive service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.speechassist",
+              "description": "Voice assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.translate.engine",
+              "description": "Translation service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.video",
+              "description": "Video player",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.wallet",
+              "description": "Digital wallet",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.widget.smallweather",
+              "description": "Weather widget",
+              "risk": "safe"
+            },
+            {
+              "name": "com.coloros.wifibackuprestore",
+              "description": "WiFi backup service",
+              "risk": "safe"
+            }
+          ]
+        },
+        "realme_caution": {
+          "name": "Realme Caution",
+          "description": "Realme Caution applications",
+          "packages": [
+            {
+              "name": "com.coloros.appmanager",
+              "description": "App Manager",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.assistantscreen",
+              "description": "Smart Assistant",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.backuprestore",
+              "description": "Clone Phone backup",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.calculator",
+              "description": "Calculator app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.encryption",
+              "description": "Encryption service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.filemanager",
+              "description": "File Manager",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.floatassistant",
+              "description": "Floating assistant",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.phonemanager",
+              "description": "Phone Manager",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.securepay",
+              "description": "Secure payment service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.coloros.soundrecorder",
+              "description": "Voice recorder",
+              "risk": "caution"
+            }
+          ]
+        },
+        "facebook_bloat": {
+          "name": "Facebook Bloat",
+          "description": "Facebook Bloat applications",
+          "packages": [
+            {
+              "name": "com.facebook.appmanager",
+              "description": "Facebook App Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.services",
+              "description": "Facebook Services",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.system",
+              "description": "Facebook System Service",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_safe": {
+          "name": "Google Safe",
+          "description": "Google Safe applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.docs",
+              "description": "Google Drive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.magazines",
+              "description": "Google News",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.photos",
+              "description": "Google Photos",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.restore",
+              "description": "Google Restore",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.tachyon",
+              "description": "Google Duo",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.wellbeing",
+              "description": "Digital Wellbeing",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.youtube.music",
+              "description": "YouTube Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.feedback",
+              "description": "Google Feedback",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.keep",
+              "description": "Google Keep",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.music",
+              "description": "Google Play Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.videos",
+              "description": "Google Play Movies & TV",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.youtube",
+              "description": "YouTube",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.ar.core",
+              "description": "Google Play Services for AR",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_caution": {
+          "name": "Google Caution",
+          "description": "Google Caution applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.maps",
+              "description": "Google Maps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.calendar",
+              "description": "Google Calendar",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.gm",
+              "description": "Gmail",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.googlequicksearchbox",
+              "description": "Google Search Widget",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.inputmethod.latin",
+              "description": "Gboard keyboard",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_dangerous": {
+          "name": "Google Dangerous",
+          "description": "Google Dangerous applications",
+          "packages": [
+            {
+              "name": "com.google.android.marvin.talkback",
+              "description": "Accessibility service",
+              "risk": "dangerous"
+            }
+          ]
+        }
+      }
+    },
+    "tecno": {
+      "name": "Tecno",
+      "categories": {
+        "tecno_safe": {
+          "name": "Tecno Safe",
+          "description": "Tecno Safe applications",
+          "packages": [
+            {
+              "name": "net.bat.store",
+              "description": "BAT Store application",
+              "risk": "safe"
+            },
+            {
+              "name": "com.gallery20",
+              "description": "Gallery 2.0 app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.aivoiceassistant",
+              "description": "AI Voice Assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.talpa.hibrowser",
+              "description": "Hi Browser",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zaz.translate",
+              "description": "Translation service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.letswitch",
+              "description": "Phone switching tool",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.healthlife",
+              "description": "Health and fitness app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.notebook",
+              "description": "Note-taking app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.scanningrecharger",
+              "description": "Scanning recharger",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.magicshow",
+              "description": "Magic show app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.rlk.weathers",
+              "description": "Weather application",
+              "risk": "safe"
+            },
+            {
+              "name": "cn.wps.moffice_eng",
+              "description": "WPS Office",
+              "risk": "safe"
+            },
+            {
+              "name": "com.talpa.share",
+              "description": "File sharing service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.tecnospot",
+              "description": "Tecno Spot service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsnet.store",
+              "description": "Transsnet Store",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.filemanagerx",
+              "description": "File Manager X",
+              "risk": "safe"
+            }
+          ]
+        },
+        "tecno_caution": {
+          "name": "Tecno Caution",
+          "description": "Tecno Caution applications",
+          "packages": [
+            {
+              "name": "com.transsion.calculator",
+              "description": "Calculator app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.transsion.calendar",
+              "description": "Calendar application",
+              "risk": "caution"
+            },
+            {
+              "name": "com.transsion.deskclock",
+              "description": "Clock and alarm app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.transsion.soundrecorder",
+              "description": "Sound recorder",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_safe": {
+          "name": "Google Safe",
+          "description": "Google Safe applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.docs",
+              "description": "Google Drive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.photos",
+              "description": "Google Photos",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.youtube.music",
+              "description": "YouTube Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.music",
+              "description": "Google Play Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.videos",
+              "description": "Google Play Movies",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.youtube",
+              "description": "YouTube",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.keep",
+              "description": "Google Keep",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.tachyon",
+              "description": "Google Duo",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.ar.lens",
+              "description": "Google Lens",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_caution": {
+          "name": "Google Caution",
+          "description": "Google Caution applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.maps",
+              "description": "Google Maps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.gm",
+              "description": "Gmail",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.googlequicksearchbox",
+              "description": "Google Search",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.inputmethod.latin",
+              "description": "Gboard",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.calendar",
+              "description": "Google Calendar",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_dangerous": {
+          "name": "Google Dangerous",
+          "description": "Google Dangerous applications",
+          "packages": [
+            {
+              "name": "com.google.android.gms",
+              "description": "Google Play Services",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.gsf",
+              "description": "Google Services Framework",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.tts",
+              "description": "Text-to-speech",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "mediatek_caution": {
+          "name": "Mediatek Caution",
+          "description": "Mediatek Caution applications",
+          "packages": [
+            {
+              "name": "com.mediatek.mtklogger",
+              "description": "System logger",
+              "risk": "caution"
+            }
+          ]
+        },
+        "mediatek_dangerous": {
+          "name": "Mediatek Dangerous",
+          "description": "Mediatek Dangerous applications",
+          "packages": [
+            {
+              "name": "com.mediatek.ims",
+              "description": "IMS service for calls",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.mediatek.telephony",
+              "description": "Telephony service",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "third_party_safe": {
+          "name": "Third Party Safe",
+          "description": "Third Party Safe applications",
+          "packages": [
+            {
+              "name": "com.facebook.katana",
+              "description": "Facebook app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.orca",
+              "description": "Facebook Messenger",
+              "risk": "safe"
+            },
+            {
+              "name": "com.whatsapp",
+              "description": "WhatsApp (if pre-installed)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.instagram.android",
+              "description": "Instagram",
+              "risk": "safe"
+            },
+            {
+              "name": "com.twitter.android",
+              "description": "Twitter",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.mediaclient",
+              "description": "Netflix",
+              "risk": "safe"
+            },
+            {
+              "name": "com.spotify.music",
+              "description": "Spotify",
+              "risk": "safe"
+            },
+            {
+              "name": "com.opera.browser",
+              "description": "Opera Browser",
+              "risk": "safe"
+            },
+            {
+              "name": "com.opera.mini.native",
+              "description": "Opera Mini",
+              "risk": "safe"
+            }
+          ]
+        }
+      }
+    },
+    "oneplus": {
+      "name": "OnePlus",
+      "categories": {
+        "oneplus_safe": {
+          "name": "Oneplus Safe",
+          "description": "Oneplus Safe applications",
+          "packages": [
+            {
+              "name": "com.oneplus.account",
+              "description": "OnePlus Account service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.backuprestore",
+              "description": "OnePlus Clone Phone",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.brickmode",
+              "description": "Brick mode service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.calculator",
+              "description": "OnePlus Calculator",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.camera",
+              "description": "OnePlus Camera (if using alternative)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.card",
+              "description": "OnePlus Card service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.deskclock",
+              "description": "Clock and alarm app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.filemanager",
+              "description": "OnePlus File Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.gallery",
+              "description": "OnePlus Gallery",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.gamespace",
+              "description": "Game Space",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.iconpack.circle",
+              "description": "Circle icon pack",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.iconpack.square",
+              "description": "Square icon pack",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.note",
+              "description": "OnePlus Notes",
+              "risk": "safe"
+            },
+            {
+              "name": "com.oneplus.screenshot",
+              "description": "Screenshot service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.oneplus.skin",
+              "description": "OnePlus themes",
+              "risk": "caution"
+            },
+            {
+              "name": "com.oneplus.soundrecorder",
+              "description": "Sound recorder",
+              "risk": "safe"
+            },
+            {
+              "name": "net.oneplus.commonlogtool",
+              "description": "Common log tool",
+              "risk": "safe"
+            },
+            {
+              "name": "net.oneplus.odm",
+              "description": "ODM service",
+              "risk": "safe"
+            },
+            {
+              "name": "net.oneplus.push",
+              "description": "OnePlus push service",
+              "risk": "safe"
+            },
+            {
+              "name": "net.oneplus.weather",
+              "description": "Weather service",
+              "risk": "safe"
+            }
+          ]
+        },
+        "oneplus_caution": {
+          "name": "Oneplus Caution",
+          "description": "Oneplus Caution applications",
+          "packages": [
+            {
+              "name": "com.oneplus.contacts",
+              "description": "OnePlus Contacts",
+              "risk": "caution"
+            },
+            {
+              "name": "com.oneplus.dialer",
+              "description": "OnePlus Phone app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.oneplus.mms",
+              "description": "OnePlus Messages",
+              "risk": "caution"
+            },
+            {
+              "name": "com.oneplus.setupwizard",
+              "description": "Setup wizard",
+              "risk": "caution"
+            },
+            {
+              "name": "net.oneplus.launcher",
+              "description": "OxygenOS Launcher",
+              "risk": "caution"
+            }
+          ]
+        },
+        "oneplus_dangerous": {
+          "name": "Oneplus Dangerous",
+          "description": "Oneplus Dangerous applications",
+          "packages": [
+            {
+              "name": "com.oneplus.opbugreportlite",
+              "description": "Bug reporting service",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.oneplus.security",
+              "description": "Security framework",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "google_safe": {
+          "name": "Google Safe",
+          "description": "Google Safe applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.docs",
+              "description": "Google Drive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.photos",
+              "description": "Google Photos",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.youtube.music",
+              "description": "YouTube Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.music",
+              "description": "Google Play Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.videos",
+              "description": "Google Play Movies",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.youtube",
+              "description": "YouTube",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.keep",
+              "description": "Google Keep",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.tachyon",
+              "description": "Google Duo",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.ar.lens",
+              "description": "Google Lens",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.feedback",
+              "description": "Google Feedback",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_caution": {
+          "name": "Google Caution",
+          "description": "Google Caution applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.maps",
+              "description": "Google Maps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.gm",
+              "description": "Gmail",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.googlequicksearchbox",
+              "description": "Google Search",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.inputmethod.latin",
+              "description": "Gboard",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.calendar",
+              "description": "Google Calendar",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_dangerous": {
+          "name": "Google Dangerous",
+          "description": "Google Dangerous applications",
+          "packages": [
+            {
+              "name": "com.google.android.gms",
+              "description": "Google Play Services",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.gsf",
+              "description": "Google Services Framework",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.tts",
+              "description": "Text-to-speech",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "third_party_safe": {
+          "name": "Third Party Safe",
+          "description": "Third Party Safe applications",
+          "packages": [
+            {
+              "name": "com.netflix.mediaclient",
+              "description": "Netflix (if pre-installed)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.partner.activation",
+              "description": "Netflix activation",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.katana",
+              "description": "Facebook",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.orca",
+              "description": "Facebook Messenger",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.services",
+              "description": "Facebook Services",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.system",
+              "description": "Facebook System",
+              "risk": "safe"
+            },
+            {
+              "name": "com.instagram.android",
+              "description": "Instagram",
+              "risk": "safe"
+            },
+            {
+              "name": "com.spotify.music",
+              "description": "Spotify",
+              "risk": "safe"
+            }
+          ]
+        },
+        "qualcomm_safe": {
+          "name": "Qualcomm Safe",
+          "description": "Qualcomm Safe applications",
+          "packages": [
+            {
+              "name": "com.qualcomm.qti.workloadclassifier",
+              "description": "Workload classifier",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qualcomm.qti.poweroffalarm",
+              "description": "Power off alarm",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qualcomm.qti.devicestatisticsservice",
+              "description": "Device statistics",
+              "risk": "safe"
+            }
+          ]
+        },
+        "qualcomm_caution": {
+          "name": "Qualcomm Caution",
+          "description": "Qualcomm Caution applications",
+          "packages": [
+            {
+              "name": "com.qualcomm.qti.callenhancement",
+              "description": "Call enhancement",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qualcomm.qti.callfeaturessetting",
+              "description": "Call features",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qualcomm.qti.dynamicddsservice",
+              "description": "Dynamic DDS service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.qualcomm.qti.simsettings",
+              "description": "SIM settings",
+              "risk": "caution"
+            }
+          ]
+        },
+        "qualcomm_dangerous": {
+          "name": "Qualcomm Dangerous",
+          "description": "Qualcomm Dangerous applications",
+          "packages": [
+            {
+              "name": "com.qualcomm.qti.ims",
+              "description": "IMS service for VoLTE",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.qualcomm.qti.telephonyservice",
+              "description": "Telephony service",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "android_safe": {
+          "name": "Android Safe",
+          "description": "Android Safe applications",
+          "packages": [
+            {
+              "name": "com.android.bips",
+              "description": "Built-in Print Service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.bookmarkprovider",
+              "description": "Bookmark provider",
+              "risk": "safe"
+            },
+            {
+              "name": "com.android.printspooler",
+              "description": "Print spooler",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.wallpaperbackup",
+              "description": "Wallpaper backup",
+              "risk": "safe"
+            },
+            {
+              "name": "com.android.wallpapercropper",
+              "description": "Wallpaper cropper",
+              "risk": "safe"
+            }
+          ]
+        },
+        "android_caution": {
+          "name": "Android Caution",
+          "description": "Android Caution applications",
+          "packages": [
+            {
+              "name": "com.android.chrome",
+              "description": "Chrome browser",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.mms.service",
+              "description": "MMS service",
+              "risk": "caution"
+            }
+          ]
+        },
+        "android_dangerous": {
+          "name": "Android Dangerous",
+          "description": "Android Dangerous applications",
+          "packages": [
+            {
+              "name": "com.android.cellbroadcastreceiver",
+              "description": "Emergency alerts",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.android.emergency",
+              "description": "Emergency information",
+              "risk": "dangerous"
+            }
+          ]
+        }
+      }
+    },
+    "huawei": {
+      "name": "Huawei",
+      "categories": {
+        "huawei_safe": {
+          "name": "Huawei Safe",
+          "description": "Huawei Safe applications",
+          "packages": [
+            {
+              "name": "com.huawei.appmarket",
+              "description": "Huawei AppGallery",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.browser",
+              "description": "Huawei Browser",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.calculator",
+              "description": "Huawei Calculator",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.camera",
+              "description": "Huawei Camera (if using alternative)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.compass",
+              "description": "Compass app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.desktop.explorer",
+              "description": "File Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.gameassistant",
+              "description": "Game Assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.gamebox",
+              "description": "Game Center",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.health",
+              "description": "Huawei Health",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.himovie",
+              "description": "Huawei Video",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.magazine",
+              "description": "Magazine Unlock",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.mirror",
+              "description": "Mirror app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.notepad",
+              "description": "Notepad",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.parentcontrol",
+              "description": "Parental Control",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.scanner",
+              "description": "AI Scanner",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.screenrecorder",
+              "description": "Screen Recorder",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.search",
+              "description": "Huawei Search",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.tips",
+              "description": "Tips app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.vassistant",
+              "description": "Voice Assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.wallet",
+              "description": "Huawei Wallet",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.android.chr",
+              "description": "User Experience Program",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.android.karaoke",
+              "description": "Karaoke feature",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.android.thememanager",
+              "description": "Theme Manager",
+              "risk": "caution"
+            },
+            {
+              "name": "com.huawei.bd",
+              "description": "Big Data service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.hiaction",
+              "description": "HiAction automation",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.hicard",
+              "description": "HiCard service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.hifolder",
+              "description": "HiFolder",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.hitouch",
+              "description": "HiTouch",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.livewallpaper.paradise",
+              "description": "Live wallpapers",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.motionservice",
+              "description": "Motion service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.huawei.nearby",
+              "description": "Huawei Share",
+              "risk": "safe"
+            }
+          ]
+        },
+        "huawei_caution": {
+          "name": "Huawei Caution",
+          "description": "Huawei Caution applications",
+          "packages": [
+            {
+              "name": "com.huawei.android.launcher",
+              "description": "Huawei Launcher",
+              "risk": "caution"
+            },
+            {
+              "name": "com.huawei.contacts",
+              "description": "Contacts app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.huawei.deskclock",
+              "description": "Clock app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.huawei.phoneservice",
+              "description": "Phone app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.huawei.android.internal.app",
+              "description": "Internal apps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.huawei.fastapp",
+              "description": "Quick App Center",
+              "risk": "caution"
+            },
+            {
+              "name": "com.huawei.intelligent",
+              "description": "HiAssistant",
+              "risk": "caution"
+            },
+            {
+              "name": "com.huawei.powergenie",
+              "description": "Power Genie",
+              "risk": "caution"
+            }
+          ]
+        },
+        "huawei_dangerous": {
+          "name": "Huawei Dangerous",
+          "description": "Huawei Dangerous applications",
+          "packages": [
+            {
+              "name": "com.huawei.android.hwaps",
+              "description": "Huawei Mobile Services",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.huawei.systemserver",
+              "description": "System Server",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.huawei.android.pushagent",
+              "description": "Push service",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.huawei.hwid",
+              "description": "Huawei ID (required for many features)",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.huawei.systemmanager",
+              "description": "System Manager",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "google_safe": {
+          "name": "Google Safe",
+          "description": "Google Safe applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.docs",
+              "description": "Google Drive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.photos",
+              "description": "Google Photos",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.music",
+              "description": "Google Play Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.videos",
+              "description": "Google Play Movies",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.youtube",
+              "description": "YouTube",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_caution": {
+          "name": "Google Caution",
+          "description": "Google Caution applications",
+          "packages": [
+            {
+              "name": "com.google.android.gm",
+              "description": "Gmail",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.googlequicksearchbox",
+              "description": "Google Search",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_dangerous": {
+          "name": "Google Dangerous",
+          "description": "Google Dangerous applications",
+          "packages": [
+            {
+              "name": "com.google.android.gms",
+              "description": "Google Play Services (if present)",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "third_party_safe": {
+          "name": "Third Party Safe",
+          "description": "Third Party Safe applications",
+          "packages": [
+            {
+              "name": "com.facebook.katana",
+              "description": "Facebook",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.orca",
+              "description": "Facebook Messenger",
+              "risk": "safe"
+            },
+            {
+              "name": "com.instagram.android",
+              "description": "Instagram",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.mediaclient",
+              "description": "Netflix",
+              "risk": "safe"
+            },
+            {
+              "name": "com.spotify.music",
+              "description": "Spotify",
+              "risk": "safe"
+            },
+            {
+              "name": "com.twitter.android",
+              "description": "Twitter",
+              "risk": "safe"
+            },
+            {
+              "name": "com.whatsapp",
+              "description": "WhatsApp (if pre-installed)",
+              "risk": "safe"
+            }
+          ]
+        }
+      }
+    },
+    "honor": {
+      "name": "Honor",
+      "categories": {
+        "honor_safe": {
+          "name": "Honor Safe",
+          "description": "Honor Safe applications",
+          "packages": [
+            {
+              "name": "com.hihonor.appmarket",
+              "description": "Honor AppGallery",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.calculator",
+              "description": "Honor Calculator",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.camera",
+              "description": "Honor Camera (if using alternative)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.compass",
+              "description": "Compass app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.filemanager",
+              "description": "File Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.gameassistant",
+              "description": "Game Assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.notepad",
+              "description": "Notepad",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.screenrecorder",
+              "description": "Screen Recorder",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.search",
+              "description": "Honor Search",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.android.chr",
+              "description": "User Experience Program",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.android.thememanager",
+              "description": "Theme Manager",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.motionservice",
+              "description": "Motion service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.hihonor.nearby",
+              "description": "Honor Share",
+              "risk": "safe"
+            }
+          ]
+        },
+        "honor_caution": {
+          "name": "Honor Caution",
+          "description": "Honor Caution applications",
+          "packages": [
+            {
+              "name": "com.hihonor.android.launcher",
+              "description": "Honor Launcher",
+              "risk": "caution"
+            },
+            {
+              "name": "com.hihonor.contacts",
+              "description": "Contacts app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.hihonor.deskclock",
+              "description": "Clock app",
+              "risk": "caution"
+            },
+            {
+              "name": "com.hihonor.powergenie",
+              "description": "Power Genie",
+              "risk": "caution"
+            }
+          ]
+        },
+        "honor_dangerous": {
+          "name": "Honor Dangerous",
+          "description": "Honor Dangerous applications",
+          "packages": [
+            {
+              "name": "com.hihonor.systemserver",
+              "description": "System Server",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.hihonor.systemmanager",
+              "description": "System Manager",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "google_safe": {
+          "name": "Google Safe",
+          "description": "Google Safe applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.docs",
+              "description": "Google Drive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.photos",
+              "description": "Google Photos",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.music",
+              "description": "Google Play Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.videos",
+              "description": "Google Play Movies",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.youtube",
+              "description": "YouTube",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_caution": {
+          "name": "Google Caution",
+          "description": "Google Caution applications",
+          "packages": [
+            {
+              "name": "com.google.android.gm",
+              "description": "Gmail",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.googlequicksearchbox",
+              "description": "Google Search",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_dangerous": {
+          "name": "Google Dangerous",
+          "description": "Google Dangerous applications",
+          "packages": [
+            {
+              "name": "com.google.android.gms",
+              "description": "Google Play Services (if present)",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "third_party_safe": {
+          "name": "Third Party Safe",
+          "description": "Third Party Safe applications",
+          "packages": [
+            {
+              "name": "com.facebook.katana",
+              "description": "Facebook",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.orca",
+              "description": "Facebook Messenger",
+              "risk": "safe"
+            },
+            {
+              "name": "com.instagram.android",
+              "description": "Instagram",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.mediaclient",
+              "description": "Netflix",
+              "risk": "safe"
+            },
+            {
+              "name": "com.spotify.music",
+              "description": "Spotify",
+              "risk": "safe"
+            },
+            {
+              "name": "com.twitter.android",
+              "description": "Twitter",
+              "risk": "safe"
+            },
+            {
+              "name": "com.whatsapp",
+              "description": "WhatsApp (if pre-installed)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.booking",
+              "description": "Booking.com",
+              "risk": "safe"
+            },
+            {
+              "name": "com.tripadvisor.tripadvisor",
+              "description": "TripAdvisor",
+              "risk": "safe"
+            }
+          ]
+        }
+      }
+    },
+    "motorola": {
+      "name": "Motorola",
+      "categories": {
+        "motorola_safe": {
+          "name": "Motorola Safe",
+          "description": "Motorola Safe applications",
+          "packages": [
+            {
+              "name": "com.motorola.camera3",
+              "description": "Motorola Camera (if using alternative)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.ccc.notification",
+              "description": "CCC Notification",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.demo",
+              "description": "Demo mode",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.faceunlock",
+              "description": "Face Unlock",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.gamemode",
+              "description": "Game Mode",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.help",
+              "description": "Motorola Help",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.launcher3",
+              "description": "Motorola Launcher (if using alternative)",
+              "risk": "caution"
+            },
+            {
+              "name": "com.motorola.moto",
+              "description": "Moto app",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.motocare",
+              "description": "Moto Care",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.motodisplay",
+              "description": "Moto Display",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.personalize",
+              "description": "Moto Personalize",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.timeweatherwidget",
+              "description": "Time Weather Widget",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.actions",
+              "description": "Moto Actions",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.dolby.dolbyui",
+              "description": "Dolby Audio",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.omadm.service",
+              "description": "OMA DM Service",
+              "risk": "safe"
+            }
+          ]
+        },
+        "motorola_caution": {
+          "name": "Motorola Caution",
+          "description": "Motorola Caution applications",
+          "packages": [
+            {
+              "name": "com.motorola.motocare.internal",
+              "description": "Moto Care Internal",
+              "risk": "caution"
+            },
+            {
+              "name": "com.motorola.motosignature.app",
+              "description": "Moto Signature",
+              "risk": "caution"
+            },
+            {
+              "name": "com.motorola.ccc.ota",
+              "description": "OTA Updates",
+              "risk": "caution"
+            }
+          ]
+        },
+        "motorola_dangerous": {
+          "name": "Motorola Dangerous",
+          "description": "Motorola Dangerous applications",
+          "packages": [
+            {
+              "name": "com.motorola.android.providers.settings",
+              "description": "Settings provider",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "google_safe": {
+          "name": "Google Safe",
+          "description": "Google Safe applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.docs",
+              "description": "Google Drive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.photos",
+              "description": "Google Photos",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.youtube.music",
+              "description": "YouTube Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.music",
+              "description": "Google Play Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.videos",
+              "description": "Google Play Movies",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.youtube",
+              "description": "YouTube",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.keep",
+              "description": "Google Keep",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.ar.lens",
+              "description": "Google Lens",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_caution": {
+          "name": "Google Caution",
+          "description": "Google Caution applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.maps",
+              "description": "Google Maps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.gm",
+              "description": "Gmail",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.googlequicksearchbox",
+              "description": "Google Search",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.inputmethod.latin",
+              "description": "Gboard",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_dangerous": {
+          "name": "Google Dangerous",
+          "description": "Google Dangerous applications",
+          "packages": [
+            {
+              "name": "com.google.android.gms",
+              "description": "Google Play Services",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.gsf",
+              "description": "Google Services Framework",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.tts",
+              "description": "Text-to-speech",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "carrier_verizon": {
+          "name": "Carrier Verizon",
+          "description": "Carrier Verizon applications",
+          "packages": [
+            {
+              "name": "com.verizon.mips.services",
+              "description": "Verizon Services",
+              "risk": "safe"
+            },
+            {
+              "name": "com.verizon.obdm",
+              "description": "Verizon Device Management",
+              "risk": "safe"
+            },
+            {
+              "name": "com.verizon.services",
+              "description": "Verizon Services",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vzw.apnlib",
+              "description": "Verizon APN Library",
+              "risk": "caution"
+            },
+            {
+              "name": "com.vzw.hss.myverizon",
+              "description": "My Verizon",
+              "risk": "safe"
+            },
+            {
+              "name": "com.vcast.mediamanager",
+              "description": "Verizon Media Manager",
+              "risk": "safe"
+            }
+          ]
+        },
+        "carrier_att": {
+          "name": "Carrier Att",
+          "description": "Carrier Att applications",
+          "packages": [
+            {
+              "name": "com.att.android.attsmartwifi",
+              "description": "AT&T Smart Wi-Fi",
+              "risk": "safe"
+            },
+            {
+              "name": "com.att.dh",
+              "description": "AT&T Device Help",
+              "risk": "safe"
+            },
+            {
+              "name": "com.att.dtv.shaderemote",
+              "description": "AT&T TV Remote",
+              "risk": "safe"
+            },
+            {
+              "name": "com.att.myWireless",
+              "description": "myAT&T",
+              "risk": "safe"
+            },
+            {
+              "name": "com.att.tv",
+              "description": "AT&T TV",
+              "risk": "safe"
+            }
+          ]
+        },
+        "third_party_safe": {
+          "name": "Third Party Safe",
+          "description": "Third Party Safe applications",
+          "packages": [
+            {
+              "name": "com.facebook.katana",
+              "description": "Facebook",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.orca",
+              "description": "Facebook Messenger",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.services",
+              "description": "Facebook Services",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.system",
+              "description": "Facebook System",
+              "risk": "safe"
+            },
+            {
+              "name": "com.instagram.android",
+              "description": "Instagram",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.mediaclient",
+              "description": "Netflix",
+              "risk": "safe"
+            },
+            {
+              "name": "com.spotify.music",
+              "description": "Spotify",
+              "risk": "safe"
+            },
+            {
+              "name": "com.twitter.android",
+              "description": "Twitter",
+              "risk": "safe"
+            },
+            {
+              "name": "com.amazon.mShop.android.shopping",
+              "description": "Amazon Shopping",
+              "risk": "safe"
+            },
+            {
+              "name": "com.amazon.mp3",
+              "description": "Amazon Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.amazon.venezia",
+              "description": "Amazon Prime Video",
+              "risk": "safe"
+            },
+            {
+              "name": "com.audible.application",
+              "description": "Audible",
+              "risk": "safe"
+            },
+            {
+              "name": "com.microsoft.office.excel",
+              "description": "Microsoft Excel",
+              "risk": "safe"
+            },
+            {
+              "name": "com.microsoft.office.powerpoint",
+              "description": "Microsoft PowerPoint",
+              "risk": "safe"
+            },
+            {
+              "name": "com.microsoft.office.word",
+              "description": "Microsoft Word",
+              "risk": "safe"
+            },
+            {
+              "name": "com.microsoft.skydrive",
+              "description": "OneDrive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.skype.raider",
+              "description": "Skype",
+              "risk": "safe"
+            }
+          ]
+        }
+      }
+    },
+    "nothing": {
+      "name": "Nothing",
+      "categories": {
+        "nothing_safe": {
+          "name": "Nothing Safe",
+          "description": "Nothing Safe applications",
+          "packages": [
+            {
+              "name": "com.nothing.camera",
+              "description": "Nothing Camera (if using alternative)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.nothing.launcher",
+              "description": "Nothing Launcher (if using alternative)",
+              "risk": "caution"
+            },
+            {
+              "name": "com.nothing.weather",
+              "description": "Nothing Weather",
+              "risk": "safe"
+            }
+          ]
+        },
+        "nothing_caution": {
+          "name": "Nothing Caution",
+          "description": "Nothing Caution applications",
+          "packages": [
+            {
+              "name": "com.nothing.smartcenter",
+              "description": "Nothing Smart Center",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_safe": {
+          "name": "Google Safe",
+          "description": "Google Safe applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.docs",
+              "description": "Google Drive",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.photos",
+              "description": "Google Photos",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.youtube.music",
+              "description": "YouTube Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.music",
+              "description": "Google Play Music",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.videos",
+              "description": "Google Play Movies",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.youtube",
+              "description": "YouTube",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.keep",
+              "description": "Google Keep",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.ar.lens",
+              "description": "Google Lens",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.wellbeing",
+              "description": "Digital Wellbeing",
+              "risk": "safe"
+            }
+          ]
+        },
+        "google_caution": {
+          "name": "Google Caution",
+          "description": "Google Caution applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.maps",
+              "description": "Google Maps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.gm",
+              "description": "Gmail",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.googlequicksearchbox",
+              "description": "Google Search",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.inputmethod.latin",
+              "description": "Gboard",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.calendar",
+              "description": "Google Calendar",
+              "risk": "caution"
+            }
+          ]
+        },
+        "google_dangerous": {
+          "name": "Google Dangerous",
+          "description": "Google Dangerous applications",
+          "packages": [
+            {
+              "name": "com.google.android.gms",
+              "description": "Google Play Services",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.gsf",
+              "description": "Google Services Framework",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.tts",
+              "description": "Text-to-speech",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "android_safe": {
+          "name": "Android Safe",
+          "description": "Android Safe applications",
+          "packages": [
+            {
+              "name": "com.android.bips",
+              "description": "Built-in Print Service",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.bookmarkprovider",
+              "description": "Bookmark Provider",
+              "risk": "safe"
+            },
+            {
+              "name": "com.android.printspooler",
+              "description": "Print Spooler",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.wallpaperbackup",
+              "description": "Wallpaper Backup",
+              "risk": "safe"
+            },
+            {
+              "name": "com.android.wallpapercropper",
+              "description": "Wallpaper Cropper",
+              "risk": "safe"
+            }
+          ]
+        },
+        "android_caution": {
+          "name": "Android Caution",
+          "description": "Android Caution applications",
+          "packages": [
+            {
+              "name": "com.android.chrome",
+              "description": "Chrome Browser",
+              "risk": "caution"
+            },
+            {
+              "name": "com.android.mms.service",
+              "description": "MMS Service",
+              "risk": "caution"
+            }
+          ]
+        },
+        "android_dangerous": {
+          "name": "Android Dangerous",
+          "description": "Android Dangerous applications",
+          "packages": [
+            {
+              "name": "com.android.cellbroadcastreceiver",
+              "description": "Emergency Alerts",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.android.emergency",
+              "description": "Emergency Information",
+              "risk": "dangerous"
+            }
+          ]
+        },
+        "third_party_safe": {
+          "name": "Third Party Safe",
+          "description": "Third Party Safe applications",
+          "packages": [
+            {
+              "name": "com.facebook.katana",
+              "description": "Facebook (if pre-installed)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.facebook.orca",
+              "description": "Facebook Messenger (if pre-installed)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.instagram.android",
+              "description": "Instagram (if pre-installed)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.mediaclient",
+              "description": "Netflix (if pre-installed)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.spotify.music",
+              "description": "Spotify (if pre-installed)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.twitter.android",
+              "description": "Twitter (if pre-installed)",
+              "risk": "safe"
+            }
+          ]
+        }
+      }
+    },
+    "asus": {
+      "name": "Asus",
+      "categories": {
+        "zen_ui": {
+          "name": "Zen Ui",
+          "description": "Zen Ui applications",
+          "packages": [
+            {
+              "name": "com.asus.launcher",
+              "description": "ZenUI launcher",
+              "risk": "caution"
+            },
+            {
+              "name": "com.asus.mobilemanager",
+              "description": "Mobile Manager optimizer",
+              "risk": "caution"
+            },
+            {
+              "name": "com.asus.filemanager",
+              "description": "Asus File Manager",
+              "risk": "safe"
+            }
+          ]
+        },
+        "preloads": {
+          "name": "Preloads",
+          "description": "Preloads applications",
+          "packages": [
+            {
+              "name": "com.facebook.katana",
+              "description": "Facebook client",
+              "risk": "safe"
+            },
+            {
+              "name": "com.instagram.android",
+              "description": "Instagram client",
+              "risk": "safe"
+            },
+            {
+              "name": "com.netflix.partner.activation",
+              "description": "Netflix activation",
+              "risk": "caution"
+            }
+          ]
+        }
+      }
+    },
+    "google": {
+      "name": "Google",
+      "categories": {
+        "pixel_features": {
+          "name": "Pixel Features",
+          "description": "Pixel Features applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.turbo",
+              "description": "Google Pixel Adaptive Battery",
+              "risk": "dangerous"
+            },
+            {
+              "name": "com.google.android.apps.wellbeing",
+              "description": "Digital Wellbeing suite",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.pixelmigrate",
+              "description": "Pixel data transfer tool",
+              "risk": "caution"
+            }
+          ]
+        },
+        "media": {
+          "name": "Media",
+          "description": "Media applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.videos",
+              "description": "Google TV",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.podcasts",
+              "description": "Google Podcasts",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.youtube.music",
+              "description": "YouTube Music",
+              "risk": "caution"
+            }
+          ]
+        },
+        "assistant": {
+          "name": "Assistant",
+          "description": "Assistant applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.tachyon",
+              "description": "Google Meet",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.ar.lens",
+              "description": "Google Lens",
+              "risk": "safe"
+            }
+          ]
+        }
+      }
+    },
+    "infinix": {
+      "name": "Infinix",
+      "categories": {
+        "xos_suite": {
+          "name": "Xos Suite",
+          "description": "Xos Suite applications",
+          "packages": [
+            {
+              "name": "com.transsion.smartpanel",
+              "description": "Smart panel overlay",
+              "risk": "caution"
+            }
+          ]
+        },
+        "preloads": {
+          "name": "Preloads",
+          "description": "Preloads applications",
+          "packages": [
+            {
+              "name": "com.infinix.xshare",
+              "description": "XShare transfer",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.phoenix",
+              "description": "Phoenix browser",
+              "risk": "caution"
+            }
+          ]
+        },
+        "ads": {
+          "name": "Ads",
+          "description": "Ads applications",
+          "packages": [
+            {
+              "name": "com.transsion.calculator",
+              "description": "Palm Calculator",
+              "risk": "safe"
+            }
+          ]
+        }
+      }
+    },
+    "lenovo": {
+      "name": "Lenovo",
+      "categories": {
+        "lenovo_suite": {
+          "name": "Lenovo Suite",
+          "description": "Lenovo Suite applications",
+          "packages": [
+            {
+              "name": "com.lenovo.anyshare.gps",
+              "description": "SHAREit file transfer",
               "risk": "safe"
             }
           ]

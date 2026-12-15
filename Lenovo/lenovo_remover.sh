@@ -1,38 +1,86 @@
 #!/system/bin/sh
+# Auto-generated from packages_registry.json
 
-PACKAGES_BASE="
-com.lenovo.anyshare.gps
-com.lenovo.safecenter
-com.lenovo.smartassistant
-com.lenovo.lps
-com.lenovo.email
-com.lenovo.calendar
-com.lenovo.fmradio
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+print_colored() {
+    local color=$1
+    local text=$2
+    printf "${color}${text}${NC}\n"
+}
+
+print_header() {
+    echo "=================================================="
+    print_colored $BLUE "Lenovo Bloatware Remover for Shizuku"
+    print_colored $BLUE "Version 1.0"
+    echo "=================================================="
+    echo ""
+    print_colored $YELLOW "WARNING: This script will remove applications from your device."
+    print_colored $YELLOW "Always create a backup before proceeding."
+    echo ""
+}
+
+SAFE_PACKAGES="
+com.lenovo.anyshare.gps:SHAREit file transfer
 "
 
-CRITICAL="
-com.lenovo.ota
-com.lenovo.lsf
+CAUTION_PACKAGES="
 "
 
-echo "=============================="
-echo "Lenovo Bloatware Remover"
-echo "=============================="
+DANGEROUS_PACKAGES="
+"
 
-echo "Backup saved to /sdcard/lenovo_packages_backup.txt"
-pm list packages > /sdcard/lenovo_packages_backup.txt
+remove_packages() {
+    local packages="$1"
+    local category="$2"
+    print_colored $BLUE "Removing $category packages..."
+    echo "$packages" | while IFS=':'  read -r package desc; do
+        if [ -n "$package" ] && [ "$package" != "" ]; then
+            echo "Removing: $desc ($package)"
+            pm uninstall --user 0 "$package" 2>/dev/null
+            if [ $? -eq 0 ]; then
+                print_colored $GREEN "Uninstalled: $package"
+            else
+                pm disable-user --user 0 "$package" 2>/dev/null
+                if [ $? -eq 0 ]; then
+                    print_colored $YELLOW "Disabled: $package"
+                else
+                    print_colored $RED "Failed: $package"
+                fi
+            fi
+        fi
+    done
+    echo ""
+}
 
-echo "Removing optional Lenovo apps"
-for pkg in $PACKAGES_BASE; do
-    pm uninstall --user 0 "$pkg" >/dev/null 2>&1 || pm disable-user --user 0 "$pkg"
-done
-
-echo "Critical services require confirmation"
-for pkg in $CRITICAL; do
-    read -p "Disable $pkg ? (y/n): " resp
-    if [ "$resp" = "y" ]; then
-        pm disable-user --user 0 "$pkg"
+interactive_removal() {
+    print_colored $BLUE "=== INTERACTIVE PACKAGE REMOVAL ==="
+    echo ""
+    read -p "Remove SAFE packages? (y/n): " choice
+    if [ "$choice" = "y" ] || [ "$choice" = "Y" ]; then
+        remove_packages "$SAFE_PACKAGES" "SAFE"
     fi
-done
+    read -p "Remove CAUTION packages? (y/n): " choice
+    if [ "$choice" = "y" ] || [ "$choice" = "Y" ]; then
+        remove_packages "$CAUTION_PACKAGES" "CAUTION"
+    fi
+    read -p "Remove DANGEROUS packages? (y/n): " choice
+    if [ "$choice" = "y" ] || [ "$choice" = "Y" ]; then
+        print_colored $RED "WARNING: This may break device functionality!"
+        read -p "Are you sure? (yes/no): " confirm
+        if [ "$confirm" = "yes" ]; then
+            remove_packages "$DANGEROUS_PACKAGES" "DANGEROUS"
+        fi
+    fi
+}
 
-echo "Done"
+main() {
+    print_header
+    interactive_removal
+}
+
+main

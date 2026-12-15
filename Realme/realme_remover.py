@@ -5,38 +5,41 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 from core.bloatware_remover import BloatwareRemover
 
 class RealmeRemover(BloatwareRemover):
+    """Realme-specific bloatware remover"""
+    
     def __init__(self, test_mode: bool = False, use_registry: bool = True):
         super().__init__('Realme', 'Realme/realme_config.json', test_mode, use_registry=use_registry)
     
     def _get_default_packages(self):
+        """Realme bloatware configuration (fallback if registry unavailable)"""
         return {
             "categories": {
                 "android_safe": [
-                    {"name": "com.android.bips", "description": "Built-in Print Service", "risk": "safe"},
+                    {"name": "com.android.bips", "description": "Built-in Print Service", "risk": "caution"},
                     {"name": "com.android.bookmarkprovider", "description": "Browser bookmark storage", "risk": "safe"},
                     {"name": "com.android.calllogbackup", "description": "Call log backup service", "risk": "safe"},
-                    {"name": "com.android.printspooler", "description": "Mobile printing service", "risk": "safe"},
+                    {"name": "com.android.printspooler", "description": "Mobile printing service", "risk": "caution"},
                     {"name": "com.android.providers.partnerbookmarks", "description": "Chrome bookmarks", "risk": "safe"},
                     {"name": "com.android.sharedstoragebackup", "description": "Shared storage backup", "risk": "safe"},
-                    {"name": "com.android.statementservice", "description": "Digital asset links", "risk": "safe"},
-                    {"name": "com.android.wallpaperbackup", "description": "Wallpaper backup service", "risk": "safe"}
+                    {"name": "com.android.statementservice", "description": "Digital asset links", "risk": "dangerous"},
+                    {"name": "com.android.wallpaperbackup", "description": "Wallpaper backup service", "risk": "safe"},
                 ],
                 "android_caution": [
                     {"name": "com.android.chrome", "description": "Google Chrome browser", "risk": "caution"},
                     {"name": "com.android.mms", "description": "SMS/MMS messaging", "risk": "caution"},
-                    {"name": "com.android.mms.service", "description": "SMS/MMS service", "risk": "caution"}
+                    {"name": "com.android.mms.service", "description": "SMS/MMS service", "risk": "caution"},
                 ],
                 "android_dangerous": [
                     {"name": "com.android.cellbroadcastreceiver", "description": "Emergency alerts system", "risk": "dangerous"},
                     {"name": "com.android.cellbroadcastreceiver.overlay.common", "description": "Emergency alerts overlay", "risk": "dangerous"},
-                    {"name": "com.android.stk", "description": "SIM Toolkit (required for carrier services)", "risk": "dangerous"}
+                    {"name": "com.android.stk", "description": "SIM Toolkit (required for carrier services)", "risk": "dangerous"},
                 ],
                 "realme_safe": [
                     {"name": "com.caf.fmradio", "description": "FM Radio application", "risk": "safe"},
                     {"name": "com.coloros.activation", "description": "Device activation service", "risk": "safe"},
                     {"name": "com.coloros.avastofferwall", "description": "Avast promotional content", "risk": "safe"},
-                    {"name": "com.coloros.athena", "description": "System optimization service", "risk": "safe"},
-                    {"name": "com.coloros.bootreg", "description": "Boot registration service", "risk": "safe"},
+                    {"name": "com.coloros.athena", "description": "System optimization service", "risk": "caution"},
+                    {"name": "com.coloros.bootreg", "description": "Boot registration service", "risk": "dangerous"},
                     {"name": "com.coloros.childrenspace", "description": "Kids Space mode", "risk": "safe"},
                     {"name": "com.coloros.compass2", "description": "Compass application", "risk": "safe"},
                     {"name": "com.coloros.focusmode", "description": "Focus Mode for productivity", "risk": "safe"},
@@ -47,8 +50,7 @@ class RealmeRemover(BloatwareRemover):
                     {"name": "com.coloros.oppomultiapp", "description": "App cloning feature", "risk": "safe"},
                     {"name": "com.coloros.oshare", "description": "Oppo Share file sharing", "risk": "safe"},
                     {"name": "com.coloros.phonenoareainquire", "description": "Phone number area inquiry", "risk": "safe"},
-                    {"name": "com.coloros.pictorial", "description": "Pictorial wallpapers", "risk": "safe"},
-                    {"name": "com.coloros.resmonitor", "description": "Resource monitor", "risk": "safe"},
+                    {"name": "com.coloros.pictorial", "description": "Pictorial wallpapers", "risk": "dangerous"},
                     {"name": "com.coloros.safesdkproxy", "description": "Phone Cleaner (contains tracking)", "risk": "safe"},
                     {"name": "com.coloros.sauhelper", "description": "SAU helper service", "risk": "safe"},
                     {"name": "com.coloros.sceneservice", "description": "Scene recognition service", "risk": "safe"},
@@ -59,7 +61,7 @@ class RealmeRemover(BloatwareRemover):
                     {"name": "com.coloros.video", "description": "Video player", "risk": "safe"},
                     {"name": "com.coloros.wallet", "description": "Digital wallet", "risk": "safe"},
                     {"name": "com.coloros.widget.smallweather", "description": "Weather widget", "risk": "safe"},
-                    {"name": "com.coloros.wifibackuprestore", "description": "WiFi backup service", "risk": "safe"}
+                    {"name": "com.coloros.wifibackuprestore", "description": "WiFi backup service", "risk": "safe"},
                 ],
                 "realme_caution": [
                     {"name": "com.coloros.appmanager", "description": "App Manager", "risk": "caution"},
@@ -71,12 +73,12 @@ class RealmeRemover(BloatwareRemover):
                     {"name": "com.coloros.floatassistant", "description": "Floating assistant", "risk": "caution"},
                     {"name": "com.coloros.phonemanager", "description": "Phone Manager", "risk": "caution"},
                     {"name": "com.coloros.securepay", "description": "Secure payment service", "risk": "caution"},
-                    {"name": "com.coloros.soundrecorder", "description": "Voice recorder", "risk": "caution"}
+                    {"name": "com.coloros.soundrecorder", "description": "Voice recorder", "risk": "caution"},
                 ],
                 "facebook_bloat": [
                     {"name": "com.facebook.appmanager", "description": "Facebook App Manager", "risk": "safe"},
                     {"name": "com.facebook.services", "description": "Facebook Services", "risk": "safe"},
-                    {"name": "com.facebook.system", "description": "Facebook System Service", "risk": "safe"}
+                    {"name": "com.facebook.system", "description": "Facebook System Service", "risk": "safe"},
                 ],
                 "google_safe": [
                     {"name": "com.google.android.apps.docs", "description": "Google Drive", "risk": "safe"},
@@ -91,18 +93,18 @@ class RealmeRemover(BloatwareRemover):
                     {"name": "com.google.android.music", "description": "Google Play Music", "risk": "safe"},
                     {"name": "com.google.android.videos", "description": "Google Play Movies & TV", "risk": "safe"},
                     {"name": "com.google.android.youtube", "description": "YouTube", "risk": "safe"},
-                    {"name": "com.google.ar.core", "description": "Google Play Services for AR", "risk": "safe"}
+                    {"name": "com.google.ar.core", "description": "Google Play Services for AR", "risk": "safe"},
                 ],
                 "google_caution": [
                     {"name": "com.google.android.apps.maps", "description": "Google Maps", "risk": "caution"},
                     {"name": "com.google.android.calendar", "description": "Google Calendar", "risk": "caution"},
                     {"name": "com.google.android.gm", "description": "Gmail", "risk": "caution"},
                     {"name": "com.google.android.googlequicksearchbox", "description": "Google Search Widget", "risk": "caution"},
-                    {"name": "com.google.android.inputmethod.latin", "description": "Gboard keyboard", "risk": "caution"}
+                    {"name": "com.google.android.inputmethod.latin", "description": "Gboard keyboard", "risk": "caution"},
                 ],
                 "google_dangerous": [
-                    {"name": "com.google.android.marvin.talkback", "description": "Accessibility service", "risk": "dangerous"}
-                ]
+                    {"name": "com.google.android.marvin.talkback", "description": "Accessibility service", "risk": "dangerous"},
+                ],
             }
         }
 

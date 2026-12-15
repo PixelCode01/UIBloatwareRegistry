@@ -1,18 +1,22 @@
 # Tecno Bloatware Package List
 
-This document contains a comprehensive list of bloatware packages found on Tecno smartphones running HiOS. Each package is categorized by risk level to help you make informed removal decisions.
+This document contains a comprehensive list of bloatware packages found on Tecno devices.
+Each package is categorized by risk level and includes descriptions to help you make informed removal decisions.
+
+**Auto-generated from packages_registry.json**
 
 ## Risk Levels
 - **SAFE**: Can be removed without affecting core functionality
 - **CAUTION**: May affect some features, remove with care
 - **DANGEROUS**: Critical system components, removal may cause instability
 
-## Tecno/Transsion System Apps
+## Tecno Safe
+
+*Tecno Safe applications*
 
 ### Safe to Remove
 - `net.bat.store` - BAT Store application
 - `com.gallery20` - Gallery 2.0 app
-- `com.transsion.compass` - Compass application
 - `com.transsion.aivoiceassistant` - AI Voice Assistant
 - `com.talpa.hibrowser` - Hi Browser
 - `com.zaz.translate` - Translation service
@@ -28,46 +32,19 @@ This document contains a comprehensive list of bloatware packages found on Tecno
 - `com.transsnet.store` - Transsnet Store
 - `com.transsion.filemanagerx` - File Manager X
 
+## Tecno Caution
+
+*Tecno Caution applications*
+
 ### Use Caution
 - `com.transsion.calculator` - Calculator app
 - `com.transsion.calendar` - Calendar application
 - `com.transsion.deskclock` - Clock and alarm app
 - `com.transsion.soundrecorder` - Sound recorder
 
-## Additional Tecno Bloatware
+## Google Safe
 
-### Safe to Remove
-- `com.tecno.appstore` - Tecno App Store
-- `com.tecno.music` - Tecno Music player
-- `com.tecno.video` - Video player
-- `com.tecno.gallery` - Gallery app
-- `com.tecno.weather` - Weather app
-- `com.tecno.notes` - Notes application
-- `com.tecno.scanner` - QR/Barcode scanner
-- `com.tecno.gamepad` - Game controller
-- `com.tecno.themes` - Theme store
-- `com.tecno.wallpapers` - Wallpaper collection
-- `com.tecno.launcher.theme` - Launcher themes
-- `com.tecno.social` - Social media integration
-- `com.tecno.backup` - Backup service
-- `com.tecno.cleaner` - Phone cleaner
-- `com.tecno.security` - Security app
-- `com.tecno.boost` - Performance booster
-
-### Use Caution
-- `com.tecno.launcher` - Tecno Launcher
-- `com.tecno.contacts` - Contacts app
-- `com.tecno.dialer` - Phone dialer
-- `com.tecno.messaging` - SMS/MMS app
-- `com.tecno.settings` - Settings extensions
-- `com.tecno.systemui` - System UI components
-
-### Dangerous to Remove
-- `com.tecno.framework` - Tecno framework services
-- `com.tecno.core` - Core system services
-- `com.tecno.system` - System components
-
-## Google Apps Bloatware
+*Google Safe applications*
 
 ### Safe to Remove
 - `com.google.android.apps.docs` - Google Drive
@@ -80,6 +57,10 @@ This document contains a comprehensive list of bloatware packages found on Tecno
 - `com.google.android.apps.tachyon` - Google Duo
 - `com.google.ar.lens` - Google Lens
 
+## Google Caution
+
+*Google Caution applications*
+
 ### Use Caution
 - `com.google.android.apps.maps` - Google Maps
 - `com.google.android.gm` - Gmail
@@ -87,24 +68,33 @@ This document contains a comprehensive list of bloatware packages found on Tecno
 - `com.google.android.inputmethod.latin` - Gboard
 - `com.google.android.calendar` - Google Calendar
 
+## Google Dangerous
+
+*Google Dangerous applications*
+
 ### Dangerous to Remove
 - `com.google.android.gms` - Google Play Services
 - `com.google.android.gsf` - Google Services Framework
 - `com.google.android.tts` - Text-to-speech
 
-## MediaTek Components
+## Mediatek Caution
+
+*Mediatek Caution applications*
 
 ### Use Caution
-- `com.mediatek.connectivity` - Connectivity service
 - `com.mediatek.mtklogger` - System logger
-- `com.mediatek.settings.ext` - Settings extensions
-- `com.mediatek.simcontacts` - SIM contacts
+
+## Mediatek Dangerous
+
+*Mediatek Dangerous applications*
 
 ### Dangerous to Remove
 - `com.mediatek.ims` - IMS service for calls
 - `com.mediatek.telephony` - Telephony service
 
-## Third-Party Bloatware
+## Third Party Safe
+
+*Third Party Safe applications*
 
 ### Safe to Remove
 - `com.facebook.katana` - Facebook app
@@ -124,5 +114,3 @@ This document contains a comprehensive list of bloatware packages found on Tecno
 - Some apps may reinstall after system updates
 - Factory reset will restore all removed applications
 - Use the interactive removal mode for safer operation
-- HiOS updates may restore some removed apps
-- Tecno devices may have region-specific bloatware variations

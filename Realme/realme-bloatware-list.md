@@ -1,42 +1,59 @@
 # Realme Bloatware Package List
 
-This document contains a comprehensive list of bloatware packages found on Realme devices running Realme UI (based on ColorOS). Each package is categorized by risk level to help you make informed removal decisions.
+This document contains a comprehensive list of bloatware packages found on Realme devices.
+Each package is categorized by risk level and includes descriptions to help you make informed removal decisions.
+
+**Auto-generated from packages_registry.json**
 
 ## Risk Levels
 - **SAFE**: Can be removed without affecting core functionality
 - **CAUTION**: May affect some features, remove with care
 - **DANGEROUS**: Critical system components, removal may cause instability
 
-## Android System Bloatware
+## Android Safe
+
+*Android Safe applications*
 
 ### Safe to Remove
-- `com.android.bips` - Built-in Print Service
 - `com.android.bookmarkprovider` - Browser bookmark storage
 - `com.android.calllogbackup` - Call log backup service
-- `com.android.printspooler` - Mobile printing service
 - `com.android.providers.partnerbookmarks` - Chrome bookmarks
 - `com.android.sharedstoragebackup` - Shared storage backup
-- `com.android.statementservice` - Digital asset links
 - `com.android.wallpaperbackup` - Wallpaper backup service
+
+### Use Caution
+- `com.android.bips` - Built-in Print Service
+- `com.android.printspooler` - Mobile printing service
+
+### Dangerous to Remove
+- `com.android.statementservice` - Digital asset links
+
+## Android Caution
+
+*Android Caution applications*
 
 ### Use Caution
 - `com.android.chrome` - Google Chrome browser
 - `com.android.mms` - SMS/MMS messaging
 - `com.android.mms.service` - SMS/MMS service
 
+## Android Dangerous
+
+*Android Dangerous applications*
+
 ### Dangerous to Remove
 - `com.android.cellbroadcastreceiver` - Emergency alerts system
 - `com.android.cellbroadcastreceiver.overlay.common` - Emergency alerts overlay
 - `com.android.stk` - SIM Toolkit (required for carrier services)
 
-## Realme UI / ColorOS Bloatware
+## Realme Safe
+
+*Realme Safe applications*
 
 ### Safe to Remove
 - `com.caf.fmradio` - FM Radio application
 - `com.coloros.activation` - Device activation service
 - `com.coloros.avastofferwall` - Avast promotional content
-- `com.coloros.athena` - System optimization service
-- `com.coloros.bootreg` - Boot registration service
 - `com.coloros.childrenspace` - Kids Space mode
 - `com.coloros.compass2` - Compass application
 - `com.coloros.focusmode` - Focus Mode for productivity
@@ -47,8 +64,6 @@ This document contains a comprehensive list of bloatware packages found on Realm
 - `com.coloros.oppomultiapp` - App cloning feature
 - `com.coloros.oshare` - Oppo Share file sharing
 - `com.coloros.phonenoareainquire` - Phone number area inquiry
-- `com.coloros.pictorial` - Pictorial wallpapers
-- `com.coloros.resmonitor` - Resource monitor
 - `com.coloros.safesdkproxy` - Phone Cleaner (contains tracking)
 - `com.coloros.sauhelper` - SAU helper service
 - `com.coloros.sceneservice` - Scene recognition service
@@ -62,6 +77,17 @@ This document contains a comprehensive list of bloatware packages found on Realm
 - `com.coloros.wifibackuprestore` - WiFi backup service
 
 ### Use Caution
+- `com.coloros.athena` - System optimization service
+
+### Dangerous to Remove
+- `com.coloros.bootreg` - Boot registration service
+- `com.coloros.pictorial` - Pictorial wallpapers
+
+## Realme Caution
+
+*Realme Caution applications*
+
+### Use Caution
 - `com.coloros.appmanager` - App Manager
 - `com.coloros.assistantscreen` - Smart Assistant
 - `com.coloros.backuprestore` - Clone Phone backup
@@ -73,14 +99,18 @@ This document contains a comprehensive list of bloatware packages found on Realm
 - `com.coloros.securepay` - Secure payment service
 - `com.coloros.soundrecorder` - Voice recorder
 
-## Facebook Bloatware
+## Facebook Bloat
+
+*Facebook Bloat applications*
 
 ### Safe to Remove
 - `com.facebook.appmanager` - Facebook App Manager
 - `com.facebook.services` - Facebook Services
 - `com.facebook.system` - Facebook System Service
 
-## Google Apps Bloatware
+## Google Safe
+
+*Google Safe applications*
 
 ### Safe to Remove
 - `com.google.android.apps.docs` - Google Drive
@@ -97,12 +127,20 @@ This document contains a comprehensive list of bloatware packages found on Realm
 - `com.google.android.youtube` - YouTube
 - `com.google.ar.core` - Google Play Services for AR
 
+## Google Caution
+
+*Google Caution applications*
+
 ### Use Caution
 - `com.google.android.apps.maps` - Google Maps
 - `com.google.android.calendar` - Google Calendar
 - `com.google.android.gm` - Gmail
 - `com.google.android.googlequicksearchbox` - Google Search Widget
 - `com.google.android.inputmethod.latin` - Gboard keyboard
+
+## Google Dangerous
+
+*Google Dangerous applications*
 
 ### Dangerous to Remove
 - `com.google.android.marvin.talkback` - Accessibility service
@@ -114,4 +152,3 @@ This document contains a comprehensive list of bloatware packages found on Realm
 - Some apps may reinstall after system updates
 - Factory reset will restore all removed applications
 - Use the interactive removal mode for safer operation
-- Realme UI updates may restore some removed apps

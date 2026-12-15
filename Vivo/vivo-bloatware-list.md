@@ -1,27 +1,27 @@
 # Vivo Bloatware Package List
 
-This document contains a comprehensive list of bloatware packages found on Vivo smartphones running FunTouch OS. Each package is categorized by risk level to help you make informed removal decisions.
+This document contains a comprehensive list of bloatware packages found on Vivo devices.
+Each package is categorized by risk level and includes descriptions to help you make informed removal decisions.
+
+**Auto-generated from packages_registry.json**
 
 ## Risk Levels
 - **SAFE**: Can be removed without affecting core functionality
 - **CAUTION**: May affect some features, remove with care
 - **DANGEROUS**: Critical system components, removal may cause instability
 
-## BBK/Vivo System Apps
+## Vivo Safe
+
+*Vivo Safe applications*
 
 ### Safe to Remove
-- `com.android.bbkcalculator` - Calculator app
 - `com.android.bbklog` - Log collection service
 - `com.android.bbkmusic` - i Music player
-- `com.android.bbksoundrecorder` - Sound recorder
 - `com.bbk.photoframewidget` - Photo widget
-- `com.bbk.scene.indoor` - My House app
 - `com.bbk.theme` - i Theme customization
-- `com.bbk.theme.resources` - Theme Store
 - `com.baidu.duersdk.opensdk` - ViVoice assistant
 - `com.baidu.input_vivo` - Chinese keyboard
 - `com.ibimuyu.lockscreen` - Glance Lockfeed
-- `com.vivo.collage` - Photo collage maker
 - `com.vivo.compass` - Compass app
 - `com.vivo.doubleinstance` - App Clone feature
 - `com.vivo.doubletimezoneclock` - Timezone widget
@@ -32,7 +32,6 @@ This document contains a comprehensive list of bloatware packages found on Vivo 
 - `com.vivo.ewarranty` - E-warranty service
 - `com.vivo.favorite` - Favorites app
 - `com.vivo.floatingball` - Floating ball assistant
-- `com.vivo.FMRadio` - FM Radio app
 - `com.vivo.fuelsummary` - Fuel summary
 - `com.vivo.gamewatch` - Game monitoring
 - `com.vivo.globalsearch` - Global search
@@ -43,20 +42,19 @@ This document contains a comprehensive list of bloatware packages found on Vivo 
 - `com.vivo.livewallpaper.floatingcloud` - Floating cloud wallpaper
 - `com.vivo.livewallpaper.silk` - Silk live wallpaper
 - `com.vivo.magazine` - Lockscreen Magazine
-- `com.vivo.mediatune` - Media tune service
 - `com.vivo.minscreen` - Mini screen feature
-- `com.vivo.motormode` - Motor Mode
-- `com.vivo.carmode` - Driving Mode (older phones)
 - `com.vivo.numbermark` - Number marking service
-- `com.vivo.scanner` - QR/Barcode scanner
-- `com.vivo.smartshot` - Smart screenshot
-- `com.vivo.translator` - Translation app
 - `com.vivo.video.floating` - Video floating widget
 - `com.vivo.videoeditor` - Video editor
-- `com.vivo.website` - Vivo website shortcut
-- `com.vivo.widget.calendar` - Calendar widget
 - `com.vlife.vivo.wallpaper` - Vivo live wallpaper
-- `com.kikaoem.vivo.qisiemoji.inputmethod` - Emoji keyboard
+
+### Use Caution
+- `com.bbk.theme.resources` - Theme Store
+- `com.vivo.smartshot` - Smart screenshot
+
+## Vivo Caution
+
+*Vivo Caution applications*
 
 ### Use Caution
 - `com.android.BBKClock` - Clock app
@@ -73,25 +71,32 @@ This document contains a comprehensive list of bloatware packages found on Vivo 
 - `com.vivo.gallery` - Gallery app
 - `com.vivo.safecenter` - Security center
 - `com.vivo.setupwizard` - Setup wizard
-- `com.vivo.sim.contacts` - SIM contacts
 - `com.vivo.smartmultiwindow` - Multi-window feature
 - `com.vivo.unionpay` - Vivo Pay
 - `com.vivo.weather` - Weather app
 - `com.vivo.weather.provider` - Weather service
+
+## Vivo Dangerous
+
+*Vivo Dangerous applications*
 
 ### Dangerous to Remove
 - `com.bbk.iqoo.logsystem` - System logging
 - `com.vivo.appfilter` - App filtering service
 - `com.vivo.pushservice` - Push notification service
 
-## Facebook Bloatware
+## Facebook Bloat
+
+*Facebook Bloat applications*
 
 ### Safe to Remove
 - `com.facebook.appmanager` - Facebook App Manager
 - `com.facebook.services` - Facebook Services
 - `com.facebook.system` - Facebook System Service
 
-## Google Apps Bloatware
+## Google Safe
+
+*Google Safe applications*
 
 ### Safe to Remove
 - `com.google.android.apps.docs` - Google Drive
@@ -106,21 +111,37 @@ This document contains a comprehensive list of bloatware packages found on Vivo 
 - `com.google.android.youtube` - YouTube
 - `com.google.ar.lens` - Google Lens
 
+## Google Caution
+
+*Google Caution applications*
+
 ### Use Caution
 - `com.google.android.apps.maps` - Google Maps
 - `com.google.android.gm` - Gmail
 - `com.google.android.googlequicksearchbox` - Google Search widget
 
+## Google Dangerous
+
+*Google Dangerous applications*
+
 ### Dangerous to Remove
 - `com.google.android.marvin.talkback` - Accessibility service
 - `com.google.android.tts` - Text-to-speech engine
 
-## Qualcomm Hardware Components
+## Qualcomm Safe
+
+*Qualcomm Safe applications*
 
 ### Safe to Remove
 - `com.qti.qualcomm.deviceinfo` - Device information
-- `com.qti.qualcomm.datastatusnotification` - Data status notifications
 - `com.qualcomm.embms` - Enhanced multimedia broadcast
+
+### Use Caution
+- `com.qti.qualcomm.datastatusnotification` - Data status notifications
+
+## Qualcomm Caution
+
+*Qualcomm Caution applications*
 
 ### Use Caution
 - `com.qualcomm.qti.lpa` - Local profile assistant
@@ -129,6 +150,10 @@ This document contains a comprehensive list of bloatware packages found on Vivo 
 - `com.qualcomm.qti.autoregistration` - Auto registration service
 - `com.qualcomm.qti.callfeaturessetting` - Call features settings
 - `com.qualcomm.qti.uim` - User identity module
+
+## Qualcomm Dangerous
+
+*Qualcomm Dangerous applications*
 
 ### Dangerous to Remove
 - `com.qualcomm.qti.ims` - IMS service for VoLTE calls
@@ -140,6 +165,3 @@ This document contains a comprehensive list of bloatware packages found on Vivo 
 - Some apps may reinstall after system updates
 - Factory reset will restore all removed applications
 - Use the interactive removal mode for safer operation
-- FunTouch OS updates may restore some removed apps
-- Vivo/iQOO devices may have additional brand-specific packages
-

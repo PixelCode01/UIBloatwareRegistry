@@ -1,28 +1,23 @@
-import os
 import sys
-
+import os
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 from core.bloatware_remover import BloatwareRemover
 
-
 class AsusRemover(BloatwareRemover):
+    """Asus-specific bloatware remover"""
+    
     def __init__(self, test_mode: bool = False, use_registry: bool = True):
         super().__init__('Asus', 'Asus/asus_config.json', test_mode, use_registry=use_registry)
-
+    
     def _get_default_packages(self):
+        """Asus bloatware configuration (fallback if registry unavailable)"""
         return {
             "categories": {
                 "zen_ui": [
                     {"name": "com.asus.launcher", "description": "ZenUI launcher", "risk": "caution"},
                     {"name": "com.asus.mobilemanager", "description": "Mobile Manager optimizer", "risk": "caution"},
                     {"name": "com.asus.filemanager", "description": "Asus File Manager", "risk": "safe"},
-                    {"name": "com.asus.weather", "description": "Asus Weather widgets", "risk": "safe"},
-                ],
-                "gaming": [
-                    {"name": "com.asus.gamecenter", "description": "ROG Game Center hub", "risk": "safe"},
-                    {"name": "com.asus.gamingfan", "description": "ROG gaming fan control", "risk": "dangerous"},
-                    {"name": "com.asus.rogtheme", "description": "ROG theming pack", "risk": "safe"},
                 ],
                 "preloads": [
                     {"name": "com.facebook.katana", "description": "Facebook client", "risk": "safe"},
@@ -32,19 +27,18 @@ class AsusRemover(BloatwareRemover):
             }
         }
 
-
 def main():
     remover = AsusRemover()
-
+    
     print("Asus Bloatware Removal Tool")
     print("1. Interactive removal (recommended)")
     print("2. List all apps and select what to remove")
     print("3. Manually remove by package or app name")
     print("4. Remove all configured packages")
     print("5. Exit")
-
+    
     choice = input("Select option (1-5): ").strip()
-
+    
     if choice == '1':
         remover.interactive_removal()
     elif choice == '2':
@@ -60,7 +54,6 @@ def main():
         print("Exiting...")
     else:
         print("Invalid choice")
-
 
 if __name__ == "__main__":
     main()

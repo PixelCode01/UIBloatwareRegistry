@@ -28,14 +28,52 @@ SAFE_PACKAGES="
 com.mi.android.globalpersonalassistant:Mi Assistant
 com.mi.globalTrendNews:Mi News
 com.mi.health:Mi Health
+com.miui.hybrid:Quick Apps
+com.miui.hybrid.accessory:Quick Apps accessory
+com.miui.yellowpage:Yellow Pages
+com.miui.cleaner:Cleaner
+com.miui.videoplayer:Mi Video
+com.miui.player:Mi Music
+com.mi.globalbrowser:Mi Browser
+com.miui.weather2:Weather
+com.xiaomi.mipicks:GetApps
+com.xiaomi.glgm:Games
+com.miui.compass:Compass
+com.miui.fm:FM Radio
+com.miui.notes:Notes
+com.miui.calculator:Calculator
+com.miui.screenrecorder:Screen recorder
+com.miui.android.fashiongallery:Wallpaper Carousel
+com.mi.globalminusscreen:App Vault
+com.miui.miservice:Services & feedback
+com.xiaomi.payment:Mi Pay
+com.mipay.wallet.in:Mi Pay (India)
+com.miui.cloudservice:Xiaomi Cloud
+com.miui.cloudbackup:Xiaomi Cloud backup
+com.miui.touchassistant:Quick Ball
+com.xiaomi.midrop:ShareMe
+com.miui.huanji:Mi Mover
+com.xiaomi.scanner:Scanner
+com.duokan.phone.remotecontroller:Mi Remote
+com.miui.backup:Backup
 com.google.android.apps.docs:Google Docs
 com.google.android.apps.photos:Google Photos
 com.google.android.apps.meetings:Google Meet
 com.google.android.music:Google Play Music
+com.miui.analytics:MIUI Analytics
+com.miui.msa.global:MIUI System Ads
+com.miui.daemon:MIUI daemon (usage stats)
+com.miui.bugreport:Bug report
+com.facebook.appmanager:Facebook App Manager
+com.facebook.services:Facebook Services
+com.facebook.system:Facebook App Installer
+com.facebook.katana:Facebook
+com.netflix.partner.activation:Netflix partner activation
 "
 
 CAUTION_PACKAGES="
 com.mi.android.globalFileexplorer:Mi File Manager
+com.milink.service:MiLink (casting)
 com.google.android.apps.maps:Google Maps
 com.google.android.gm:Gmail
 com.google.android.youtube:YouTube
@@ -43,6 +81,8 @@ com.google.android.youtube:YouTube
 
 DANGEROUS_PACKAGES="
 com.mi.android.globallauncher:Mi Launcher
+com.xiaomi.discover:System apps updater
+com.xiaomi.joyose:Joyose (cloud config / analytics)
 "
 
 remove_packages() {

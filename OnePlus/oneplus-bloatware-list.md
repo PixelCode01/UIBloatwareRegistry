@@ -1,13 +1,18 @@
 # OnePlus Bloatware Package List
 
-This document contains a comprehensive list of bloatware packages found on OnePlus devices running OxygenOS. Each package is categorized by risk level to help you make informed removal decisions.
+This document contains a comprehensive list of bloatware packages found on OnePlus devices.
+Each package is categorized by risk level and includes descriptions to help you make informed removal decisions.
+
+**Auto-generated from packages_registry.json**
 
 ## Risk Levels
 - **SAFE**: Can be removed without affecting core functionality
 - **CAUTION**: May affect some features, remove with care
 - **DANGEROUS**: Critical system components, removal may cause instability
 
-## OnePlus System Apps
+## Oneplus Safe
+
+*Oneplus Safe applications*
 
 ### Safe to Remove
 - `com.oneplus.account` - OnePlus Account service
@@ -16,55 +21,45 @@ This document contains a comprehensive list of bloatware packages found on OnePl
 - `com.oneplus.calculator` - OnePlus Calculator
 - `com.oneplus.camera` - OnePlus Camera (if using alternative)
 - `com.oneplus.card` - OnePlus Card service
-- `com.oneplus.cloud` - OnePlus Cloud storage
-- `com.oneplus.compass` - Compass application
 - `com.oneplus.deskclock` - Clock and alarm app
 - `com.oneplus.filemanager` - OnePlus File Manager
 - `com.oneplus.gallery` - OnePlus Gallery
 - `com.oneplus.gamespace` - Game Space
 - `com.oneplus.iconpack.circle` - Circle icon pack
 - `com.oneplus.iconpack.square` - Square icon pack
-- `com.oneplus.market` - OnePlus Store
 - `com.oneplus.note` - OnePlus Notes
-- `com.oneplus.opsocialnetwork` - OnePlus Community
-- `com.oneplus.screenshot` - Screenshot service
-- `com.oneplus.skin` - OnePlus themes
 - `com.oneplus.soundrecorder` - Sound recorder
-- `com.oneplus.weather` - OnePlus Weather
-- `com.oneplus.widget` - OnePlus widgets
-- `com.oneplus.worklife` - Work Life Balance
-
-### Use Caution
-- `com.oneplus.contacts` - OnePlus Contacts
-- `com.oneplus.dialer` - OnePlus Phone app
-- `com.oneplus.launcher` - OnePlus Launcher
-- `com.oneplus.mms` - OnePlus Messages
-- `com.oneplus.music` - OnePlus Music player
-- `com.oneplus.setupwizard` - Setup wizard
-- `com.oneplus.systemui` - System UI components
-
-### Dangerous to Remove
-- `com.oneplus.framework` - OnePlus framework
-- `com.oneplus.opbugreportlite` - Bug reporting service
-- `com.oneplus.security` - Security framework
-
-## OxygenOS System Components
-
-### Safe to Remove
 - `net.oneplus.commonlogtool` - Common log tool
 - `net.oneplus.odm` - ODM service
-- `net.oneplus.oemtcma` - OEM TCMA service
 - `net.oneplus.push` - OnePlus push service
 - `net.oneplus.weather` - Weather service
 
 ### Use Caution
+- `com.oneplus.screenshot` - Screenshot service
+- `com.oneplus.skin` - OnePlus themes
+
+## Oneplus Caution
+
+*Oneplus Caution applications*
+
+### Use Caution
+- `com.oneplus.contacts` - OnePlus Contacts
+- `com.oneplus.dialer` - OnePlus Phone app
+- `com.oneplus.mms` - OnePlus Messages
+- `com.oneplus.setupwizard` - Setup wizard
 - `net.oneplus.launcher` - OxygenOS Launcher
-- `net.oneplus.opsystemhelper` - System helper
+
+## Oneplus Dangerous
+
+*Oneplus Dangerous applications*
 
 ### Dangerous to Remove
-- `net.oneplus.opdiagnose` - System diagnostics
+- `com.oneplus.opbugreportlite` - Bug reporting service
+- `com.oneplus.security` - Security framework
 
-## Google Apps Bloatware
+## Google Safe
+
+*Google Safe applications*
 
 ### Safe to Remove
 - `com.google.android.apps.docs` - Google Drive
@@ -78,6 +73,10 @@ This document contains a comprehensive list of bloatware packages found on OnePl
 - `com.google.ar.lens` - Google Lens
 - `com.google.android.feedback` - Google Feedback
 
+## Google Caution
+
+*Google Caution applications*
+
 ### Use Caution
 - `com.google.android.apps.maps` - Google Maps
 - `com.google.android.gm` - Gmail
@@ -85,12 +84,18 @@ This document contains a comprehensive list of bloatware packages found on OnePl
 - `com.google.android.inputmethod.latin` - Gboard
 - `com.google.android.calendar` - Google Calendar
 
+## Google Dangerous
+
+*Google Dangerous applications*
+
 ### Dangerous to Remove
 - `com.google.android.gms` - Google Play Services
 - `com.google.android.gsf` - Google Services Framework
 - `com.google.android.tts` - Text-to-speech
 
-## Netflix and Third-Party Apps
+## Third Party Safe
+
+*Third Party Safe applications*
 
 ### Safe to Remove
 - `com.netflix.mediaclient` - Netflix (if pre-installed)
@@ -102,12 +107,20 @@ This document contains a comprehensive list of bloatware packages found on OnePl
 - `com.instagram.android` - Instagram
 - `com.spotify.music` - Spotify
 
-## Qualcomm Components
+## Qualcomm Safe
+
+*Qualcomm Safe applications*
 
 ### Safe to Remove
+- `com.qualcomm.qti.devicestatisticsservice` - Device statistics
+
+### Use Caution
 - `com.qualcomm.qti.workloadclassifier` - Workload classifier
 - `com.qualcomm.qti.poweroffalarm` - Power off alarm
-- `com.qualcomm.qti.devicestatisticsservice` - Device statistics
+
+## Qualcomm Caution
+
+*Qualcomm Caution applications*
 
 ### Use Caution
 - `com.qualcomm.qti.callenhancement` - Call enhancement
@@ -115,22 +128,38 @@ This document contains a comprehensive list of bloatware packages found on OnePl
 - `com.qualcomm.qti.dynamicddsservice` - Dynamic DDS service
 - `com.qualcomm.qti.simsettings` - SIM settings
 
+## Qualcomm Dangerous
+
+*Qualcomm Dangerous applications*
+
 ### Dangerous to Remove
 - `com.qualcomm.qti.ims` - IMS service for VoLTE
 - `com.qualcomm.qti.telephonyservice` - Telephony service
 
-## Android System Bloatware
+## Android Safe
+
+*Android Safe applications*
 
 ### Safe to Remove
-- `com.android.bips` - Built-in Print Service
 - `com.android.bookmarkprovider` - Bookmark provider
-- `com.android.printspooler` - Print spooler
 - `com.android.wallpaperbackup` - Wallpaper backup
 - `com.android.wallpapercropper` - Wallpaper cropper
 
 ### Use Caution
+- `com.android.bips` - Built-in Print Service
+- `com.android.printspooler` - Print spooler
+
+## Android Caution
+
+*Android Caution applications*
+
+### Use Caution
 - `com.android.chrome` - Chrome browser
 - `com.android.mms.service` - MMS service
+
+## Android Dangerous
+
+*Android Dangerous applications*
 
 ### Dangerous to Remove
 - `com.android.cellbroadcastreceiver` - Emergency alerts
@@ -140,8 +169,6 @@ This document contains a comprehensive list of bloatware packages found on OnePl
 
 - Always create a backup before removing any packages
 - Test removals on a non-primary device first
-- Some apps may reinstall after OxygenOS updates
+- Some apps may reinstall after system updates
 - Factory reset will restore all removed applications
 - Use the interactive removal mode for safer operation
-- OnePlus devices may have carrier-specific bloatware
-- OxygenOS updates may restore some removed apps
