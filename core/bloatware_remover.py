@@ -26,6 +26,42 @@ except ImportError:
     REGISTRY_AVAILABLE = False
 
 
+# Packages that should never be offered for removal in the "list all apps" view.
+CORE_SYSTEM_PACKAGES = frozenset({
+    'android',
+    'com.android.systemui',
+    'com.android.settings',
+    'com.android.launcher',
+    'com.android.launcher3',
+    'com.android.phone',
+    'com.android.contacts',
+})
+
+
+def parse_selection(text: str, count: int) -> List[int]:
+    """Turn input like "1,3,5-8" or "all" into sorted, de-duplicated 1-based indices.
+
+    Raises ValueError for malformed input. Numbers outside 1..count are dropped.
+    """
+    text = text.strip().lower()
+    if text == 'all':
+        return list(range(1, count + 1))
+
+    indices = set()
+    for chunk in text.split(','):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        if '-' in chunk:
+            start, end = (int(part) for part in chunk.split('-', 1))
+            if start > end:
+                start, end = end, start
+            indices.update(range(start, end + 1))
+        else:
+            indices.add(int(chunk))
+    return sorted(i for i in indices if 1 <= i <= count)
+
+
 class BloatwareRemover(ABC):
     def __init__(self, brand: str, config_file: str = None, test_mode: bool = False, use_registry: bool = True):
         self.brand = brand
@@ -402,20 +438,13 @@ class BloatwareRemover(ABC):
             print("Running in test mode - no actual changes will be made")
             print("=" * 50)
 
-        system_packages = {
-            'android',
-            'com.android.systemui',
-            'com.android.settings',
-            'com.android.launcher',
-            'com.android.phone',
-            'com.android.contacts',
-        }
-
         print("Loading app information...")
         app_info: List[Dict[str, str]] = []
 
         for index, package in enumerate(installed_packages):
-            if any(token in package for token in system_packages):
+            # Exact match only: a substring check on 'android' used to hide
+            # nearly every app (com.google.android.youtube and so on).
+            if package in CORE_SYSTEM_PACKAGES:
                 continue
 
             if index % 50 == 0:
@@ -469,35 +498,16 @@ class BloatwareRemover(ABC):
                 print("No apps selected for removal")
                 return
 
-            if selection == 'all':
-                indices = list(range(1, len(app_info) + 1))
-            else:
-                try:
-                    indices = []
-                    for chunk in selection.split(','):
-                        chunk = chunk.strip()
-                        if '-' in chunk:
-                            start, end = map(int, chunk.split('-'))
-                            indices.extend(range(start, end + 1))
-                        else:
-                            indices.append(int(chunk))
-                except ValueError:
-                    print("Invalid format. Please use numbers, ranges (1-5), or commas (1,3,5)")
-                    print("Example: 1,3,5-8,12")
-                    continue
-
-            valid = []
-            for index in indices:
-                if 1 <= index <= len(app_info):
-                    valid.append(index)
-                else:
-                    print(f"Warning: Index {index} is out of range (1-{len(app_info)})")
-
-            if not valid:
-                print("No valid indices provided. Please try again.")
+            try:
+                indices = parse_selection(selection, len(app_info))
+            except ValueError:
+                print("Invalid format. Please use numbers, ranges (1-5), or commas (1,3,5)")
+                print("Example: 1,3,5-8,12")
                 continue
 
-            indices = sorted(set(valid))
+            if not indices:
+                print(f"No valid numbers between 1 and {len(app_info)}. Please try again.")
+                continue
             break
 
         selected_packages = []
@@ -921,34 +931,16 @@ class BloatwareRemover(ABC):
                         selected_packages = []
                         break
 
-                    if selection == 'all':
-                        selected_packages = [app['package'] for app in matches]
-                        break
-
                     try:
-                        selected_indices = []
-                        for part in selection.split(','):
-                            part = part.strip()
-                            if '-' in part:
-                                start, end = map(int, part.split('-'))
-                                selected_indices.extend(range(start, end + 1))
-                            else:
-                                selected_indices.append(int(part))
-
-                        valid_indices = []
-                        for idx in selected_indices:
-                            if 1 <= idx <= len(matches):
-                                valid_indices.append(idx)
-                            else:
-                                print(f"Warning: Index {idx} is out of range (1-{len(matches)})")
-
-                        if valid_indices:
-                            selected_packages = [matches[idx - 1]['package'] for idx in sorted(set(valid_indices))]
-                            break
-                        else:
-                            print("No valid selections detected. Try again.")
+                        valid_indices = parse_selection(selection, len(matches))
                     except ValueError:
                         print("Invalid format. Use numbers (1,2,5) or ranges (2-4).")
+                        continue
+
+                    if valid_indices:
+                        selected_packages = [matches[idx - 1]['package'] for idx in valid_indices]
+                        break
+                    print(f"No valid numbers between 1 and {len(matches)}. Try again.")
 
             if not selected_packages:
                 print("No packages selected for removal.")
