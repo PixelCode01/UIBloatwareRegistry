@@ -170,41 +170,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: ${{ needs.prepare.outputs.tag_name }}
-          name: Release ${{ needs.prepare.outputs.tag_name }}
-          body: |
-            ## Android Bloatware Remover ${{ needs.prepare.outputs.tag_name }}
-
-            Standalone executables for Windows, Linux, and macOS.
-
-            ### Windows Defender False Positive
-            Windows Defender may flag the executable as a virus. This is a **false positive** common with PyInstaller executables. The tool is completely safe - all source code is open and auditable. See [SECURITY.md](https://github.com/PixelCode01/UIBloatwareRegistry/blob/main/SECURITY.md) for details and solutions.
-
-            ### Download Instructions:
-            - **Windows**: Download `android-bloatware-remover-windows.exe`
-            - **Linux**: Download `android-bloatware-remover-linux`
-            - **macOS**: Download `android-bloatware-remover-macos`
-            - **Verification**: Download `HASHES.md` to verify file integrity
-
-            ### Usage:
-            1. Download the appropriate executable for your operating system
-            2. Make sure ADB is installed and in your PATH
-            3. Enable USB debugging on your Android device
-            4. Connect your device and run the executable
-
-            ### Supported Devices:
-            Samsung, Xiaomi/Redmi/POCO, Oppo, Vivo/iQOO, Realme, Tecno, OnePlus, Huawei, Honor,
-            Motorola, Nothing, Asus, Google Pixel, Infinix and Lenovo.
-
-            ### Test Mode:
-            Run with `--test` to try it without a connected device (add `--brand xiaomi` etc. to pick a package list).
-
-            ### Alternative Installation:
-            If you prefer to avoid the executable, run from Python source:
-            ```bash
-            git clone https://github.com/PixelCode01/UIBloatwareRegistry.git
-            cd UIBloatwareRegistry
-            python main.py
-            ```
+          name: ${{ needs.prepare.outputs.tag_name }}
+          # edit .github/release-notes.md before bumping the version
+          body_path: .github/release-notes.md
           draft: false
           prerelease: false
           files: release/*
