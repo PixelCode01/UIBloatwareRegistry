@@ -19,12 +19,14 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # on PRs, check out the branch itself rather than the merge commit,
+          # otherwise the merge commit gets pushed onto the contributor's branch
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
       
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       
@@ -42,15 +44,24 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
+          git add -A -- ':(glob)*/*_remover.py' ':(glob)*/*_remover.sh' ':(glob)*/*-bloatware-list.md'
           git commit -m "Auto-generate brand files from registry [skip ci]"
           git push
       
+      # GITHUB_TOKEN can't push to branches in forks, so for outside PRs just
+      # fail with a hint instead of trying.
+      - name: Fail if fork PR is missing generated files
+        if: steps.git-check.outputs.changes == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          git diff --stat
+          echo "::error::Generated files are out of date. Run: python scripts/generate_brand_files.py --all"
+          exit 1
+
       - name: Commit changes to PR
-        if: steps.git-check.outputs.changes == 'true' && github.event_name == 'pull_request'
+        if: steps.git-check.outputs.changes == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
+          git add -A -- ':(glob)*/*_remover.py' ':(glob)*/*_remover.sh' ':(glob)*/*-bloatware-list.md'
           git commit -m "Auto-generate brand files from registry"
           git push origin HEAD:${{ github.head_ref }}

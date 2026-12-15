@@ -20,7 +20,7 @@ jobs:
       tag_name: ${{ steps.meta.outputs.tag_name }}
       should_release: ${{ steps.meta.outputs.should_release }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Determine release tag
         id: meta
@@ -65,98 +65,32 @@ jobs:
             asset_name: android-bloatware-remover-macos
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install pyinstaller
+      - name: Install PyInstaller
+        run: python -m pip install -r requirements-build.txt
 
-      - name: Test Python application first
-        run: |
-          echo "Testing Python application..."
-          python main.py --test &
-          sleep 5
-          pkill -f "python main.py" || true
-          echo "Python test completed"
-        shell: bash
+      - name: Build
+        run: python scripts/build_exe.py
 
-      - name: Build with PyInstaller (Cross-platform)
-        run: |
-          echo "Building with PyInstaller..."
-          if [ "${{ matrix.os }}" = "windows-latest" ]; then
-            pyinstaller --onefile --console --name android-bloatware-remover main.py \
-              --add-data "core;core" \
-              --add-data "README.md;." \
-              --hidden-import core.bloatware_remover \
-              --hidden-import device_detector \
-              --hidden-import version \
-              --hidden-import Samsung.samsung_remover \
-              --hidden-import Xiaomi.xiaomi_remover \
-              --hidden-import Oppo.oppo_remover \
-              --hidden-import Vivo.vivo_remover \
-              --hidden-import Realme.realme_remover \
-              --hidden-import Tecno.tecno_remover \
-              --hidden-import OnePlus.oneplus_remover \
-              --hidden-import Huawei.huawei_remover \
-              --hidden-import Honor.honor_remover \
-              --hidden-import Motorola.motorola_remover \
-              --hidden-import Nothing.nothing_remover \
-              --clean --noconfirm
-          else
-            pyinstaller --onefile --console --name android-bloatware-remover main.py \
-              --add-data "core:core" \
-              --add-data "README.md:." \
-              --hidden-import core.bloatware_remover \
-              --hidden-import device_detector \
-              --hidden-import version \
-              --hidden-import Samsung.samsung_remover \
-              --hidden-import Xiaomi.xiaomi_remover \
-              --hidden-import Oppo.oppo_remover \
-              --hidden-import Vivo.vivo_remover \
-              --hidden-import Realme.realme_remover \
-              --hidden-import Tecno.tecno_remover \
-              --hidden-import OnePlus.oneplus_remover \
-              --hidden-import Huawei.huawei_remover \
-              --hidden-import Honor.honor_remover \
-              --hidden-import Motorola.motorola_remover \
-              --hidden-import Nothing.nothing_remover \
-              --clean --noconfirm
-          fi
-          echo "Build completed. Checking dist directory:"
-          ls -la dist/
+      - name: Smoke test every brand
         shell: bash
-
-      - name: Test executable
         run: |
-          echo "Testing executable..."
-          if [ "${{ matrix.os }}" = "windows-latest" ]; then
-            if [ -f "dist/android-bloatware-remover.exe" ]; then
-              echo "Windows executable found"
-              timeout 10s dist/android-bloatware-remover.exe --test || echo "Test completed"
-            else
-              echo "Windows executable not found!"
-              exit 1
-            fi
-          else
-            if [ -f "dist/android-bloatware-remover" ]; then
-              echo "Unix executable found"
-              chmod +x dist/android-bloatware-remover
-              timeout 10s dist/android-bloatware-remover --test || echo "Test completed"
-            else
-              echo "Unix executable not found!"
-              exit 1
-            fi
-          fi
-        shell: bash
+          exe=dist/${{ matrix.artifact_name }}
+          brands=$(python -c "from device_detector import DeviceDetector as D; print(' '.join(sorted(D.REMOVERS)))")
+          for brand in $brands; do
+            out=$(echo 5 | "$exe" --test --brand "$brand" 2>&1) || { echo "$out"; exit 1; }
+            if grep -q "Failed to load" <<<"$out"; then echo "$out"; exit 1; fi
+            echo "ok: $brand"
+          done
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset_name }}
           path: dist/${{ matrix.artifact_name }}
@@ -167,10 +101,10 @@ jobs:
     if: needs.prepare.outputs.should_release == 'true'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
 
       - name: List downloaded artifacts
         run: |
@@ -231,7 +165,7 @@ jobs:
           cat HASHES.md
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -258,20 +192,11 @@ jobs:
             4. Connect your device and run the executable
 
             ### Supported Devices:
-            - Samsung (One UI)
-            - Xiaomi/Redmi/POCO (MIUI)
-            - Oppo (ColorOS)
-            - Vivo/iQOO (FunTouch OS)
-            - Realme (Realme UI)
-            - Tecno (HiOS)
-            - OnePlus (OxygenOS)
-            - Huawei (EMUI/HarmonyOS)
-            - Honor (Magic UI)
-            - Motorola (My UX)
-            - Nothing (Nothing OS)
+            Samsung, Xiaomi/Redmi/POCO, Oppo, Vivo/iQOO, Realme, Tecno, OnePlus, Huawei, Honor,
+            Motorola, Nothing, Asus, Google Pixel, Infinix and Lenovo.
 
             ### Test Mode:
-            Run with `--test` flag to try without a connected device.
+            Run with `--test` to try it without a connected device (add `--brand xiaomi` etc. to pick a package list).
 
             ### Alternative Installation:
             If you prefer to avoid the executable, run from Python source:
