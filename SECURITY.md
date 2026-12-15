@@ -41,9 +41,8 @@ python main.py
 ```bash
 git clone https://github.com/PixelCode01/UIBloatwareRegistry.git
 cd UIBloatwareRegistry
-pip install pyinstaller
-python build_spec.py
-pyinstaller android-bloatware-remover.spec
+pip install -r requirements-build.txt
+python scripts/build_exe.py
 ```
 
 ### Verification Steps
