@@ -18,6 +18,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Run tests
         run: python -m unittest discover -s tests -v
+      - name: Brand files match the registry
+        run: |
+          python scripts/generate_brand_files.py --all > /dev/null
+          git diff --exit-code -- '*/*_remover.py' '*/*_remover.sh' '*/*-bloatware-list.md' \
+            || { echo "Brand files are out of date: run python scripts/generate_brand_files.py --all"; exit 1; }
       - name: Registry is valid JSON and has no duplicate packages
         run: |
           python - <<'PY'
