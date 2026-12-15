@@ -568,25 +568,39 @@ class BloatwareRemover(ABC):
             print("-" * 40)
         
         categories = self.packages.get('categories', {})
+        installed = set(installed_packages)
+        candidates = [
+            (category, info)
+            for category, package_list in categories.items()
+            for info in package_list
+            if info['name'] in installed
+        ]
         selected_packages = []
-        
-        for category, package_list in categories.items():
-            print(f"\n{category.upper()} PACKAGES:")
-            
-            for package_info in package_list:
-                package_name = package_info['name']
-                description = package_info.get('description', 'No description')
-                risk_level = package_info.get('risk', 'safe')
-                
-                if package_name in installed_packages:
-                    risk_indicator = {'safe': '[SAFE]', 'caution': '[CAUTION]', 'dangerous': '[DANGER]'}
-                    print(f"  {risk_indicator.get(risk_level, '[UNKNOWN]')} {package_name}")
-                    print(f"    {description}")
-                    
-                    choice = input(f"    Remove this package? (y/n): ").lower().strip()
-                    if choice == 'y':
-                        selected_packages.append(package_name)
-        
+
+        if not candidates:
+            print("None of the listed packages are installed on this phone.")
+            return
+
+        print(f"{len(candidates)} listed packages are installed. Answer y/n for each, or q to stop and review.")
+        risk_indicator = {'safe': '[SAFE]', 'caution': '[CAUTION]', 'dangerous': '[DANGER]'}
+        current_category = None
+
+        for position, (category, package_info) in enumerate(candidates, 1):
+            if category != current_category:
+                current_category = category
+                print(f"\n{category.upper()} PACKAGES:")
+
+            package_name = package_info['name']
+            risk_level = package_info.get('risk', 'safe')
+            print(f"  ({position}/{len(candidates)}) {risk_indicator.get(risk_level, '[UNKNOWN]')} {package_name}")
+            print(f"    {package_info.get('description', 'No description')}")
+
+            choice = input("    Remove this package? (y/n/q): ").lower().strip()
+            if choice == 'q':
+                break
+            if choice == 'y':
+                selected_packages.append(package_name)
+
         if selected_packages:
             print(f"\nSelected {len(selected_packages)} packages for removal")
             
