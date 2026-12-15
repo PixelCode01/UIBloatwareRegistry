@@ -32,7 +32,6 @@ com.google.android.apps.docs:Google Docs
 com.google.android.apps.photos:Google Photos
 com.google.android.apps.meetings:Google Meet
 com.google.android.music:Google Play Music
-com.test.endtoend:End to End Test
 "
 
 CAUTION_PACKAGES="
