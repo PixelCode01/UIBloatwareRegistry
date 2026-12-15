@@ -1,4 +1,5 @@
-﻿import re
+import importlib
+import re
 from typing import Optional, List
 
 from core.adb_utils import (
@@ -18,24 +19,76 @@ from core.adb_utils import (
 
 
 class DeviceDetector:
-    BRAND_PATTERNS = {
-        'samsung': [r'samsung', r'sm-', r'galaxy'],
-        'xiaomi': [r'xiaomi', r'redmi', r'poco', r'mi '],
-        'oppo': [r'oppo', r'cph'],
-        'vivo': [r'vivo', r'v\d+', r'iqoo'],
-        'realme': [r'realme', r'rmx'],
-        'tecno': [r'tecno', r'spark', r'camon', r'transsion'],
-        'oneplus': [r'oneplus', r'op', r'1\+', r'nord'],
-        'huawei': [r'huawei', r'honor', r'hma', r'lya', r'eva'],
-        'honor': [r'honor', r'hry', r'bkl', r'col'],
-        'motorola': [r'motorola', r'moto', r'xt\d+'],
-        'nothing': [r'nothing', r'phone'],
-        'asus': [r'asus', r'zenfone', r'rog'],
-        'google': [r'google', r'pixel'],
-        'infinix': [r'infinix', r'hot', r'note', r'zero'],
-        'lenovo': [r'lenovo', r'zuk', r'vibe']
+    # Values reported in ro.product.manufacturer / ro.product.brand.
+    # These are checked first because they're the most reliable signal:
+    # a OnePlus on ColorOS reports a CPH model number like an Oppo, and
+    # Honor phones mention Huawei in older builds.
+    MANUFACTURER_ALIASES = {
+        'samsung': 'samsung',
+        'xiaomi': 'xiaomi', 'redmi': 'xiaomi', 'poco': 'xiaomi',
+        'oppo': 'oppo',
+        'vivo': 'vivo', 'iqoo': 'vivo',
+        'realme': 'realme',
+        'tecno': 'tecno', 'tecno mobile limited': 'tecno',
+        'oneplus': 'oneplus',
+        'huawei': 'huawei',
+        'honor': 'honor', 'hihonor': 'honor',
+        'motorola': 'motorola',
+        'nothing': 'nothing',
+        'asus': 'asus',
+        'google': 'google',
+        'infinix': 'infinix', 'infinix mobility limited': 'infinix',
+        'lenovo': 'lenovo',
     }
-    
+
+    # Fallback when brand/manufacturer are generic (some carrier builds
+    # and ROMs report odd values). Anchored to the start of the model
+    # string so short prefixes like "op" or "v2" don't match mid-word.
+    MODEL_PATTERNS = {
+        'samsung': [r'^sm-', r'^galaxy'],
+        'xiaomi': [r'^redmi', r'^poco', r'^mi \d'],
+        'realme': [r'^rmx\d'],
+        'oneplus': [r'^oneplus', r'^nord', r'^(ne|le|kb|in|hd|gm)\d{4}'],
+        'oppo': [r'^cph\d'],
+        'vivo': [r'^v\d{4}', r'^iqoo'],
+        'motorola': [r'^moto', r'^xt\d{4}'],
+        'google': [r'^pixel'],
+        'nothing': [r'^a0(63|65|142)'],
+        'asus': [r'^asus_', r'^zenfone', r'^rog'],
+        'tecno': [r'^tecno'],
+        'infinix': [r'^infinix'],
+        'lenovo': [r'^lenovo', r'^tb-'],
+    }
+
+    # brand id -> (module path, class name)
+    REMOVERS = {
+        'samsung': ('Samsung.samsung_remover', 'SamsungRemover'),
+        'xiaomi': ('Xiaomi.xiaomi_remover', 'XiaomiRemover'),
+        'oppo': ('Oppo.oppo_remover', 'OppoRemover'),
+        'vivo': ('Vivo.vivo_remover', 'VivoRemover'),
+        'realme': ('Realme.realme_remover', 'RealmeRemover'),
+        'tecno': ('Tecno.tecno_remover', 'TecnoRemover'),
+        'oneplus': ('OnePlus.oneplus_remover', 'OnePlusRemover'),
+        'huawei': ('Huawei.huawei_remover', 'HuaweiRemover'),
+        'honor': ('Honor.honor_remover', 'HonorRemover'),
+        'motorola': ('Motorola.motorola_remover', 'MotorolaRemover'),
+        'nothing': ('Nothing.nothing_remover', 'NothingRemover'),
+        'asus': ('Asus.asus_remover', 'AsusRemover'),
+        'google': ('Google.google_remover', 'GoogleRemover'),
+        'infinix': ('Infinix.infinix_remover', 'InfinixRemover'),
+        'lenovo': ('Lenovo.lenovo_remover', 'LenovoRemover'),
+    }
+
+    DISPLAY_NAMES = {'oneplus': 'OnePlus', 'google': 'Google Pixel'}
+
+    @classmethod
+    def display_name(cls, brand_id: str) -> str:
+        return cls.DISPLAY_NAMES.get(brand_id, brand_id.title())
+
+    @classmethod
+    def supported_brands(cls) -> List[str]:
+        return [cls.display_name(b) for b in cls.REMOVERS]
+
     def __init__(self, test_mode: bool = False):
         self.device_info = None
         self.test_mode = test_mode
@@ -183,124 +236,58 @@ class DeviceDetector:
 
             return self.device_info
     
-    def _detect_brand(self, brand: str, model: str, manufacturer: str) -> Optional[str]:
-        search_text = f"{brand} {model} {manufacturer}".lower()
-        
-        for brand_name, patterns in self.BRAND_PATTERNS.items():
-            for pattern in patterns:
-                if re.search(pattern, search_text):
-                    return brand_name
-        
+    @classmethod
+    def _detect_brand(cls, brand: str, model: str, manufacturer: str) -> Optional[str]:
+        brand = brand.strip().lower()
+        model = model.strip().lower()
+        manufacturer = manufacturer.strip().lower()
+
+        for value in (manufacturer, brand):
+            if value in cls.MANUFACTURER_ALIASES:
+                return cls.MANUFACTURER_ALIASES[value]
+
+        for brand_id, patterns in cls.MODEL_PATTERNS.items():
+            if any(re.search(pattern, model) for pattern in patterns):
+                return brand_id
+
         return None
-    
+
     def get_supported_remover(self):
         if not self.device_info:
             self.get_device_info()
         
         if not self.device_info or not self.device_info['detected_brand']:
             if self.test_mode:
+                brand_ids = list(self.REMOVERS)
                 print("\nAvailable brands for testing:")
-                print("1. Samsung")
-                print("2. Xiaomi")
-                print("3. Oppo")
-                print("4. Vivo")
-                print("5. Realme")
-                print("6. Tecno")
-                print("7. OnePlus")
-                print("8. Huawei")
-                print("9. Honor")
-                print("10. Motorola")
-                print("11. Nothing")
-                print("12. Asus")
-                print("13. Google Pixel")
-                print("14. Infinix")
-                print("15. Lenovo")
-                choice = input("Select brand for testing (1-15): ").strip()
-                
-                brand_map = {
-                    '1': 'samsung',
-                    '2': 'xiaomi',
-                    '3': 'oppo',
-                    '4': 'vivo',
-                    '5': 'realme',
-                    '6': 'tecno',
-                    '7': 'oneplus',
-                    '8': 'huawei',
-                    '9': 'honor',
-                    '10': 'motorola',
-                    '11': 'nothing',
-                    '12': 'asus',
-                    '13': 'google',
-                    '14': 'infinix',
-                    '15': 'lenovo'
-                }
-                
-                brand = brand_map.get(choice)
-                if not brand:
+                for i, brand_id in enumerate(brand_ids, 1):
+                    print(f"{i}. {self.display_name(brand_id)}")
+                choice = input(f"Select brand for testing (1-{len(brand_ids)}): ").strip()
+
+                if not choice.isdigit() or not 1 <= int(choice) <= len(brand_ids):
                     print("Invalid choice")
                     return None
+                brand = brand_ids[int(choice) - 1]
             else:
                 return None
         else:
             brand = self.device_info['detected_brand']
         
+        if brand not in self.REMOVERS:
+            print(f"Brand '{brand}' is not yet supported")
+            return None
+
+        module_name, class_name = self.REMOVERS[brand]
         try:
-            if brand == 'samsung':
-                from Samsung.samsung_remover import SamsungRemover
-                remover = SamsungRemover(test_mode=self.test_mode)
-            elif brand == 'xiaomi':
-                from Xiaomi.xiaomi_remover import XiaomiRemover
-                remover = XiaomiRemover(test_mode=self.test_mode)
-            elif brand == 'oppo':
-                from Oppo.oppo_remover import OppoRemover
-                remover = OppoRemover(test_mode=self.test_mode)
-            elif brand == 'vivo':
-                from Vivo.vivo_remover import VivoRemover
-                remover = VivoRemover(test_mode=self.test_mode)
-            elif brand == 'realme':
-                from Realme.realme_remover import RealmeRemover
-                remover = RealmeRemover(test_mode=self.test_mode)
-            elif brand == 'tecno':
-                from Tecno.tecno_remover import TecnoRemover
-                remover = TecnoRemover(test_mode=self.test_mode)
-            elif brand == 'oneplus':
-                from OnePlus.oneplus_remover import OnePlusRemover
-                remover = OnePlusRemover(test_mode=self.test_mode)
-            elif brand == 'huawei':
-                from Huawei.huawei_remover import HuaweiRemover
-                remover = HuaweiRemover(test_mode=self.test_mode)
-            elif brand == 'honor':
-                from Honor.honor_remover import HonorRemover
-                remover = HonorRemover(test_mode=self.test_mode)
-            elif brand == 'motorola':
-                from Motorola.motorola_remover import MotorolaRemover
-                remover = MotorolaRemover(test_mode=self.test_mode)
-            elif brand == 'nothing':
-                from Nothing.nothing_remover import NothingRemover
-                remover = NothingRemover(test_mode=self.test_mode)
-            elif brand == 'asus':
-                from Asus.asus_remover import AsusRemover
-                remover = AsusRemover(test_mode=self.test_mode)
-            elif brand == 'google':
-                from Google.google_remover import GoogleRemover
-                remover = GoogleRemover(test_mode=self.test_mode)
-            elif brand == 'infinix':
-                from Infinix.infinix_remover import InfinixRemover
-                remover = InfinixRemover(test_mode=self.test_mode)
-            elif brand == 'lenovo':
-                from Lenovo.lenovo_remover import LenovoRemover
-                remover = LenovoRemover(test_mode=self.test_mode)
-            else:
-                print(f"Brand '{brand}' is not yet supported")
-                return None
-
-            remover.configure_adb(self.adb_path, self.device_serial)
-            return remover
-
-        except ImportError as e:
+            module = importlib.import_module(module_name)
+            remover = getattr(module, class_name)(test_mode=self.test_mode)
+        except (ImportError, AttributeError) as e:
             print(f"Failed to load remover for {brand}: {e}")
             return None
-    
+
+        remover.configure_adb(self.adb_path, self.device_serial)
+        return remover
+
     def print_device_info(self):
         if not self.device_info:
             self.get_device_info()
