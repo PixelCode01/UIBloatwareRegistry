@@ -1,6 +1,6 @@
 {
-  "generated_at": "2025-10-01T13:34:20.560222+00:00",
-  "package_count": 693,
+  "generated_at": "2026-12-15T12:02:21.534121+00:00",
+  "package_count": 691,
   "brands": [
     "Asus",
     "Google",
@@ -5564,17 +5564,6 @@
       "category_group": "oem_tool"
     },
     {
-      "brand": "Samsung",
-      "platform": "Samsung",
-      "package": "com.test.app",
-      "description": "Test Application",
-      "risk": "safe",
-      "risk_score": 1,
-      "category": "Test Category",
-      "category_slug": "test_category",
-      "category_group": "oem_tool"
-    },
-    {
       "brand": "Tecno",
       "platform": "Tecno",
       "package": "com.google.android.apps.maps",
@@ -7640,17 +7629,6 @@
       "risk_score": 1,
       "category": "Miui Apps",
       "category_slug": "miui_apps",
-      "category_group": "oem_tool"
-    },
-    {
-      "brand": "Xiaomi",
-      "platform": "Xiaomi",
-      "package": "com.test.endtoend",
-      "description": "End to End Test",
-      "risk": "safe",
-      "risk_score": 1,
-      "category": "Test Category",
-      "category_slug": "test_category",
       "category_group": "oem_tool"
     }
   ]

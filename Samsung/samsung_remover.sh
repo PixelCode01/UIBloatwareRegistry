@@ -42,7 +42,6 @@ com.att.myWireless:myAT&T
 com.google.android.apps.docs:Google Docs
 com.google.android.apps.photos:Google Photos
 com.google.android.music:Google Play Music
-com.test.app:Test Application
 "
 
 CAUTION_PACKAGES="

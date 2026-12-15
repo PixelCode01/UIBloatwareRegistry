@@ -1,5 +1,5 @@
 # Android Bloatware Remover
-![GitHub All Releases](https://img.shields.io/github/downloads/PixelCode01/UIBloatwareRegistry/total?style=flat-square)
+![GitHub All Releases](https://img.shields.io/github/downloads/PixelCode01/UIBloatwareRegistry/total?style=flat-square) [![Tests](https://github.com/PixelCode01/UIBloatwareRegistry/actions/workflows/tests.yml/badge.svg)](https://github.com/PixelCode01/UIBloatwareRegistry/actions/workflows/tests.yml)
 
 Remove unwanted pre-installed apps from your Android phone without root access. Works with Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno, OnePlus, Huawei, Honor, Motorola, Nothing, Asus, Google Pixel, Infinix, and Lenovo devices.
 
@@ -177,6 +177,16 @@ Use this data for:
 - **Test on an old phone** - Don't experiment on your daily driver
 - **Some apps come back** - System updates might restore them
 - **Factory reset fixes everything** - If you mess up, this will restore all apps
+
+## Development
+
+```bash
+python -m unittest discover -s tests -v   # run the test suite
+python main.py --test                     # click through the menus without a phone
+python scripts/generate_brand_files.py --all  # regenerate brand files after editing packages_registry.json
+```
+
+`packages_registry.json` is the source of truth for package lists. The per-brand `.py`, `.sh` and `.md` files are generated from it (CI does this automatically on push).
 
 ## Contributing
 
