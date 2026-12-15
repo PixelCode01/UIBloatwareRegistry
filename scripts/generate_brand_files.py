@@ -10,12 +10,25 @@ from typing import Dict, List, Any
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from core.package_registry import PackageRegistry
+from device_detector import DeviceDetector
+
+
+def brand_paths(brand: str):
+    """(folder name, class name) for a brand, e.g. ('OnePlus', 'OnePlusRemover').
+
+    str.title() would give 'Oneplus', which doesn't match the existing folder
+    or the class DeviceDetector imports.
+    """
+    if brand.lower() in DeviceDetector.REMOVERS:
+        module, class_name = DeviceDetector.REMOVERS[brand.lower()]
+        return module.split('.')[0], class_name
+    return brand.title(), f"{brand.title()}Remover"
 
 
 def generate_python_remover(brand: str, brand_data: Dict, packages_by_category: Dict) -> str:
     brand_name = brand_data.get('name', brand.title())
     brand_lower = brand.lower()
-    brand_class = ''.join(word.title() for word in brand_lower.split('_'))
+    folder, class_name = brand_paths(brand)
     
     lines = []
     lines.append("import sys")
@@ -24,11 +37,11 @@ def generate_python_remover(brand: str, brand_data: Dict, packages_by_category: 
     lines.append("")
     lines.append("from core.bloatware_remover import BloatwareRemover")
     lines.append("")
-    lines.append(f"class {brand_class}Remover(BloatwareRemover):")
+    lines.append(f"class {class_name}(BloatwareRemover):")
     lines.append(f'    """{brand_name}-specific bloatware remover"""')
     lines.append("    ")
     lines.append("    def __init__(self, test_mode: bool = False, use_registry: bool = True):")
-    lines.append(f"        super().__init__('{brand_name}', '{brand.title()}/{brand_lower}_config.json', test_mode, use_registry=use_registry)")
+    lines.append(f"        super().__init__('{brand_name}', '{folder}/{brand_lower}_config.json', test_mode, use_registry=use_registry)")
     lines.append("    ")
     lines.append("    def _get_default_packages(self):")
     lines.append(f'        """{brand_name} bloatware configuration (fallback if registry unavailable)"""')
@@ -46,7 +59,7 @@ def generate_python_remover(brand: str, brand_data: Dict, packages_by_category: 
     lines.append("        }")
     lines.append("")
     lines.append("def main():")
-    lines.append(f"    remover = {brand_class}Remover()")
+    lines.append(f"    remover = {class_name}()")
     lines.append("    ")
     lines.append(f'    print("{brand_name} Bloatware Removal Tool")')
     lines.append('    print("1. Interactive removal (recommended)")')
@@ -280,25 +293,26 @@ def generate_all_files_for_brand(brand: str, output_dir: Path = None):
         packages_by_category[cat_id] = cat_data.get('packages', [])
     
     # Create brand directory
-    brand_dir = output_dir / brand.title()
+    folder, _ = brand_paths(brand)
+    brand_dir = output_dir / folder
     brand_dir.mkdir(parents=True, exist_ok=True)
     
     brand_lower = brand.lower()
     
     # Generate Python file
-    print(f"Generating {brand.title()}/{brand_lower}_remover.py...")
+    print(f"Generating {folder}/{brand_lower}_remover.py...")
     python_content = generate_python_remover(brand, brand_data, packages_by_category)
     python_file = brand_dir / f"{brand_lower}_remover.py"
     python_file.write_text(python_content, encoding='utf-8')
     
     # Generate shell script
-    print(f"Generating {brand.title()}/{brand_lower}_remover.sh...")
+    print(f"Generating {folder}/{brand_lower}_remover.sh...")
     shell_content = generate_shell_script(brand, brand_data, packages_by_category)
     shell_file = brand_dir / f"{brand_lower}_remover.sh"
     shell_file.write_text(shell_content, encoding='utf-8')
     
     # Generate markdown
-    print(f"Generating {brand.title()}/{brand_lower}-bloatware-list.md...")
+    print(f"Generating {folder}/{brand_lower}-bloatware-list.md...")
     markdown_content = generate_markdown(brand, brand_data, packages_by_category, categories)
     markdown_file = brand_dir / f"{brand_lower}-bloatware-list.md"
     markdown_file.write_text(markdown_content, encoding='utf-8')
