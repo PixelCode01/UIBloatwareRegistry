@@ -15,7 +15,8 @@
 - Logs now go to the right brand's log file.
 
 **New**
-- `--brand` lets you pick a brand's list in test mode, e.g. `--test --brand xiaomi`.
+- Phones without a list work now. Before, an unrecognised brand just got "not supported". Now you can still go through all installed apps and pick what to remove, or remove a package by name.
+- `--brand` lets you pick a brand's list in test mode, e.g. `--test --brand xiaomi` (or `--brand generic` for the no-list mode).
 
 ## Downloads
 
