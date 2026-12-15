@@ -188,7 +188,7 @@ python scripts/build_exe.py               # build the standalone executable (pip
 python scripts/generate_brand_files.py --all  # regenerate brand files after editing packages_registry.json
 ```
 
-`packages_registry.json` is the source of truth for package lists. The per-brand `.py`, `.sh` and `.md` files are generated from it (CI does this automatically on push).
+`packages_registry.json` is the source of truth for package lists. Before adding a package, make sure it really ships on that brand's phones and check what breaks without it. The per-brand `.py`, `.sh` and `.md` files are generated from it (CI does this automatically on push).
 
 ## Contributing
 
