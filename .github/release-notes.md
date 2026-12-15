@@ -1,22 +1,16 @@
 ## What's new
 
-**Better package lists**
-- Went through every package again. 35 that were marked safe but can actually break things (like `com.android.statementservice`, which makes links open in the right app, or Digital Wellbeing) are now marked caution or dangerous.
-- Removed about 160 package names that don't exist on real phones.
-- Most brands cover a lot more now:
-  - Samsung 27 → 72, Xiaomi 12 → 52, Oppo 1 → 32
-  - Lenovo 1 → 21, Infinix 4 → 33, Asus 6 → 24, Google Pixel 8 → 33
-  - more for Tecno, Motorola and Nothing too
-- All 15 brands now come from one file, `packages_registry.json`, and the downloads include it.
+**Undo removals**
+- New **Restore removed apps** option in the menu. Every app the tool removes is recorded in `removed_packages.json`, and you can pick from that list (or type any package name) to put it back. It uses `cmd package install-existing`, so no factory reset is needed.
+- Backups are now saved with a timestamp instead of overwriting the previous one.
 
 **Fixes**
-- OnePlus phones with CPH model numbers were being detected as Oppo, and Honor phones as Huawei.
-- Removed two test entries (`com.test.app`, `com.test.endtoend`) that were showing up in the Samsung and Xiaomi lists.
-- Logs now go to the right brand's log file.
+- "List all apps" was hiding most apps. Anything with `android` in its package name, such as `com.google.android.youtube`, was treated as a system app and left out of the list.
+- Number selection (`1,3,5-8`) is handled the same way everywhere, and reversed ranges like `8-5` work.
 
-**New**
-- Phones without a list work now. Before, an unrecognised brand just got "not supported". Now you can still go through all installed apps and pick what to remove, or remove a package by name.
-- `--brand` lets you pick a brand's list in test mode, e.g. `--test --brand xiaomi` (or `--brand generic` for the no-list mode).
+**Web explorer**
+- Each package has buttons to copy its uninstall and restore commands, and you can copy the commands for all current results at once.
+- Search and filters are kept in the URL, so you can share a filtered view.
 
 ## Downloads
 
