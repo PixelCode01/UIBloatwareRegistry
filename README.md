@@ -1,7 +1,7 @@
 # Android Bloatware Remover
 ![GitHub All Releases](https://img.shields.io/github/downloads/PixelCode01/UIBloatwareRegistry/total?style=flat-square) [![Tests](https://github.com/PixelCode01/UIBloatwareRegistry/actions/workflows/tests.yml/badge.svg)](https://github.com/PixelCode01/UIBloatwareRegistry/actions/workflows/tests.yml)
 
-Remove unwanted pre-installed apps from your Android phone without root access. Works with Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno, OnePlus, Huawei, Honor, Motorola, Nothing, Asus, Google Pixel, Infinix, and Lenovo devices.
+Remove unwanted pre-installed apps from your Android phone without root access. Comes with ready-made lists for Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno, OnePlus, Huawei, Honor, Motorola, Nothing, Asus, Google Pixel, Infinix and Lenovo, and works on other Android phones too.
 
 ## Web Explorer
 
@@ -30,6 +30,8 @@ Your phone comes with tons of apps you never asked for. This tool helps you get 
 - Google Pixel (Pixel UI)
 - Infinix (XOS)
 - Lenovo (ZUI)
+
+**Phone not on the list?** It still works. Any Android phone with USB debugging can use it, there just isn't a ready-made bloatware list for it yet. The tool will show every installed app so you can pick what to remove, or you can remove a package by name. If you work out a good list for your phone, a PR adding it to `packages_registry.json` is very welcome.
 
 ## Quick Download
 
@@ -183,7 +185,7 @@ Use this data for:
 ```bash
 python -m unittest discover -s tests -v   # run the test suite
 python main.py --test                     # click through the menus without a phone
-python main.py --test --brand xiaomi      # same, with another brand's package list
+python main.py --test --brand xiaomi      # same, with another brand's package list (or --brand generic)
 python scripts/build_exe.py               # build the standalone executable (pip install -r requirements-build.txt first)
 python scripts/generate_brand_files.py --all  # regenerate brand files after editing packages_registry.json
 ```
