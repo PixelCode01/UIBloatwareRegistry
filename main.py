@@ -5,6 +5,7 @@ import argparse
 import sys
 from device_detector import DeviceDetector
 from core.adb_utils import DEFAULT_TCPIP_PORT
+from core.generic_remover import GenericRemover
 
 try:
     from version import get_version
@@ -17,8 +18,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--test", "-t", action="store_true", help="Run without executing adb commands")
     parser.add_argument(
         "--brand",
-        choices=sorted(DeviceDetector.REMOVERS),
-        help="Use this brand's package list instead of the detected one (handy with --test)"
+        choices=sorted(DeviceDetector.REMOVERS) + ["generic"],
+        help="Use this brand's package list instead of the detected one (handy with --test); "
+             "'generic' tries the mode used for phones without a list"
     )
     parser.add_argument("--wifi", action="store_true", help="Prompt for Wi-Fi ADB connection before detection")
     parser.add_argument("--wifi-endpoint", help="Connect to a Wi-Fi ADB endpoint (IP:port)")
@@ -32,6 +34,27 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         help=f"Port to use when enabling TCP/IP mode (default {DEFAULT_TCPIP_PORT})"
     )
     return parser.parse_args(argv)
+
+
+def run_generic_menu(remover) -> None:
+    print("Available options:")
+    print("1. List all apps and select what to remove")
+    print("2. Manually remove by package or app name")
+    print("3. Exit")
+
+    while True:
+        choice = input("Select option (1-3): ").strip()
+        if choice == '1':
+            remover.list_all_apps_removal()
+            break
+        elif choice == '2':
+            remover.manual_package_removal()
+            break
+        elif choice == '3':
+            print("Exiting...")
+            break
+        else:
+            print("Invalid choice. Please select 1, 2 or 3.")
 
 
 def main():
@@ -80,21 +103,28 @@ def main():
             print(f"TCP/IP debugging enabled on port {args.tcpip_port}.")
             print("You can now connect from the same network using the device's IP address.")
 
-    remover = detector.get_supported_remover()
-    
+    remover = None if args.brand == 'generic' else detector.get_supported_remover()
+
     if not remover:
-        print("This device brand is not currently supported.")
-        print("Supported brands: " + ", ".join(DeviceDetector.supported_brands()))
+        # No curated list for this brand, but the generic modes still work.
+        brand_label = (device_info.get('manufacturer') or device_info.get('brand') or 'this phone').title()
+        print(f"There's no bloatware list for {brand_label} yet.")
+        print("You can still pick apps from everything installed, or remove a package by name.")
+        print("Phones with a ready-made list: " + ", ".join(DeviceDetector.supported_brands()))
+        print()
+        remover = GenericRemover(brand_label, test_mode=args.test)
+        remover.configure_adb(detector.adb_path, detector.device_serial)
+        run_generic_menu(remover)
         return
-    
+
     if args.test:
         remover.test_mode = True
-    
+
     brand_name = device_info.get('detected_brand', 'Unknown').title()
     mode_text = " (TEST MODE)" if args.test else ""
     print(f"Starting {brand_name} bloatware removal{mode_text}...")
     print()
-    
+
     print("Available options:")
     print("1. Interactive removal (recommended for beginners)")
     print("2. List all apps and select what to remove")

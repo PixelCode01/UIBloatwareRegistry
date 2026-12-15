@@ -67,3 +67,15 @@ class RemoverLookupTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GenericRemoverTests(unittest.TestCase):
+    def test_unsupported_phone_gets_generic_menu(self):
+        import io
+        import main
+        with mock.patch("sys.argv", ["main.py", "--test", "--brand", "generic"]), \
+             mock.patch("builtins.input", side_effect=["3"]), \
+             mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+            main.main()
+        self.assertIn("no bloatware list", out.getvalue())
+        self.assertIn("List all apps", out.getvalue())
