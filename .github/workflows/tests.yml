@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Registry is valid JSON and has no duplicate packages
+        run: |
+          python - <<'PY'
+          import json, sys
+          data = json.load(open("packages_registry.json", encoding="utf-8"))
+          bad = 0
+          for brand, info in data["brands"].items():
+              seen = set()
+              for cat in info["categories"].values():
+                  for pkg in cat["packages"]:
+                      if pkg["risk"] not in data["risk_levels"]:
+                          print(f"{brand}: {pkg['name']} has unknown risk {pkg['risk']!r}"); bad += 1
+                      if pkg["name"] in seen:
+                          print(f"{brand}: duplicate {pkg['name']}"); bad += 1
+                      seen.add(pkg["name"])
+          sys.exit(1 if bad else 0)
+          PY
