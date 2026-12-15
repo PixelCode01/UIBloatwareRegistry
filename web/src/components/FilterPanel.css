@@ -13,7 +13,7 @@
   margin-bottom: 1.5rem;
 }
 
-.filter-header h3 {
+.filter-header h2 {
   font-size: 1.1rem;
   font-weight: 600;
 }
@@ -41,7 +41,7 @@
   margin-bottom: 0;
 }
 
-.filter-section h4 {
+.filter-section h3 {
   font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
@@ -104,6 +104,6 @@
 }
 
 .risk-unknown {
-  background: var(--secondary-color);
+  background: #475569;
   color: white;
 }

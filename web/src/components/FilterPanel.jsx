@@ -33,7 +33,7 @@ function FilterPanel({
   return (
     <div className="filter-panel">
       <div className="filter-header">
-        <h3>Filters</h3>
+        <h2>Filters</h2>
         {(selectedBrands.length > 0 || selectedRisks.length > 0) && (
           <button className="clear-filters" onClick={clearFilters}>
             Clear All
@@ -42,7 +42,7 @@ function FilterPanel({
       </div>
 
       <div className="filter-section">
-        <h4>Brand</h4>
+        <h3>Brand</h3>
         <div className="filter-options">
           {brands.map(brand => (
             <label key={brand} className="filter-checkbox">
@@ -58,7 +58,7 @@ function FilterPanel({
       </div>
 
       <div className="filter-section">
-        <h4>Risk Level</h4>
+        <h3>Risk Level</h3>
         <div className="filter-options">
           {riskLevels.map(risk => (
             <label key={risk} className="filter-checkbox">

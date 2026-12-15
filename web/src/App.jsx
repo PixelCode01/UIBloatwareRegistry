@@ -96,8 +96,8 @@ function App() {
     <div className="app">
       <Header />
       
-      <div className="container">
-        <div className="sidebar">
+      <main className="container">
+        <aside className="sidebar" aria-label="Search and filters">
           <SearchBar 
             value={searchQuery} 
             onChange={setSearchQuery} 
@@ -110,7 +110,7 @@ function App() {
             selectedRisks={selectedRisks}
             setSelectedRisks={setSelectedRisks}
           />
-        </div>
+        </aside>
 
         <div className="main-content">
           <div className="results-info">
@@ -136,7 +136,7 @@ function App() {
             </div>
           )}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

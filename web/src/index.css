@@ -15,10 +15,10 @@
   --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
   
-  --risk-safe: #10b981;
+  --risk-safe: #047857;
   --risk-low: #3b82f6;
-  --risk-medium: #f59e0b;
-  --risk-high: #ef4444;
+  --risk-medium: #b45309;
+  --risk-high: #b91c1c;
   --risk-critical: #7f1d1d;
 }
 
