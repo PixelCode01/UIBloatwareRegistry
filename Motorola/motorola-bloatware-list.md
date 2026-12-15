@@ -88,12 +88,12 @@ Each package is categorized by risk level and includes descriptions to help you 
 
 ### Safe to Remove
 - `com.verizon.mips.services` - Verizon Services
-- `com.verizon.obdm` - Verizon Device Management
 - `com.verizon.services` - Verizon Services
 - `com.vzw.hss.myverizon` - My Verizon
 - `com.vcast.mediamanager` - Verizon Media Manager
 
 ### Use Caution
+- `com.verizon.obdm` - Verizon Device Management
 - `com.vzw.apnlib` - Verizon APN Library
 
 ## Carrier Att
@@ -129,6 +129,40 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.microsoft.office.word` - Microsoft Word
 - `com.microsoft.skydrive` - OneDrive
 - `com.skype.raider` - Skype
+
+## Motorola Apps
+
+*Motorola Apps applications*
+
+### Safe to Remove
+- `com.motorola.android.fmradio` - FM Radio
+- `com.motorola.email` - Motorola Email
+- `com.motorola.mototour` - Moto tour
+- `com.motorola.genie` - Moto help
+- `com.motorola.discovery` - Moto app discovery
+- `com.motorola.spaces` - Moto Spaces
+- `com.motorola.mobiledesktop` - Ready For desktop
+- `com.motorola.demo.env` - Retail demo
+- `com.motorola.handwritingcalculator` - Handwriting calculator
+- `com.motorola.livewallpaper3` - Live wallpapers
+
+### Use Caution
+- `com.motorola.fmplayer` - FM Radio player
+- `com.motorola.audiorecorder` - Audio recorder
+- `com.motorola.securevault` - Secure folder
+- `com.motorola.photoeditor` - Photo editor
+- `com.motorola.screenshoteditor` - Screenshot editor
+- `com.motorola.brapps` - Brazil preloaded apps
+
+## Telemetry & Analytics
+
+*Telemetry & Analytics applications*
+
+### Safe to Remove
+- `com.motorola.bug2go` - Bug2Go (bug reports)
+- `com.motorola.iqimotmetrics` - IQI metrics
+- `com.motorola.lifetimedata` - Lifetime data stats
+- `com.motorola.wifi.motowifimetrics` - Wi-Fi metrics
 
 ## Removal Notes
 

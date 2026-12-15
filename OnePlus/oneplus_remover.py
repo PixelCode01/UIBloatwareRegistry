@@ -98,7 +98,7 @@ class OnePlusRemover(BloatwareRemover):
                 ],
                 "android_safe": [
                     {"name": "com.android.bips", "description": "Built-in Print Service", "risk": "caution"},
-                    {"name": "com.android.bookmarkprovider", "description": "Bookmark provider", "risk": "safe"},
+                    {"name": "com.android.bookmarkprovider", "description": "Bookmark provider", "risk": "caution"},
                     {"name": "com.android.printspooler", "description": "Print spooler", "risk": "caution"},
                     {"name": "com.android.wallpaperbackup", "description": "Wallpaper backup", "risk": "safe"},
                     {"name": "com.android.wallpapercropper", "description": "Wallpaper cropper", "risk": "safe"},

@@ -107,6 +107,42 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.opera.browser` - Opera Browser
 - `com.opera.mini.native` - Opera Mini
 
+## Transsion Apps
+
+*Transsion Apps applications*
+
+### Safe to Remove
+- `com.transsion.carlcare` - Carlcare (service centre app)
+- `com.transsion.childmode` - Kids mode
+- `com.transsion.datatransfer` - Phone clone / data transfer
+- `com.transsion.health` - Health
+- `com.transsion.hiparty` - HiParty
+- `com.transsion.magazineservice.hios` - Lock screen magazine (HiOS)
+- `com.transsion.magazineservice.xos` - Lock screen magazine (XOS)
+- `com.transsion.manualguide` - User manual
+- `com.transsion.phonemaster` - Phone Master (cleaner)
+- `com.transsion.plat.appupdate` - App updater
+- `com.transsion.tips` - Tips
+- `com.transsion.wezone` - WeZone
+- `com.transsion.aiwallpaper` - AI wallpaper
+- `com.transsion.avatar` - Avatar
+- `com.transsion.beezedit` - Video editor
+- `com.transsion.iotservice` - IoT service
+
+### Use Caution
+- `com.transsion.fmradio` - FM Radio
+- `com.transsion.smartmessage` - Smart message
+
+## Telemetry & Analytics
+
+*Telemetry & Analytics applications*
+
+### Safe to Remove
+- `com.transsion.statisticalsales` - Sales statistics
+- `com.transsion.stasticalsales` - Sales statistics (old)
+- `com.transsion.teop` - Usage statistics
+- `com.transsion.uxdetector` - UX detector
+
 ## Removal Notes
 
 - Always create a backup before removing any packages

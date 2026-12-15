@@ -62,7 +62,6 @@ com.facebook.system:Facebook System
 com.instagram.android:Instagram
 com.spotify.music:Spotify
 com.qualcomm.qti.devicestatisticsservice:Device statistics
-com.android.bookmarkprovider:Bookmark provider
 com.android.wallpaperbackup:Wallpaper backup
 com.android.wallpapercropper:Wallpaper cropper
 "
@@ -87,6 +86,7 @@ com.qualcomm.qti.callfeaturessetting:Call features
 com.qualcomm.qti.dynamicddsservice:Dynamic DDS service
 com.qualcomm.qti.simsettings:SIM settings
 com.android.bips:Built-in Print Service
+com.android.bookmarkprovider:Bookmark provider
 com.android.printspooler:Print spooler
 com.android.chrome:Chrome browser
 com.android.mms.service:MMS service

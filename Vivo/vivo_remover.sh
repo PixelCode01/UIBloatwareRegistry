@@ -65,7 +65,6 @@ com.google.android.apps.photos:Google Photos
 com.google.android.apps.tachyon:Google Duo
 com.google.android.feedback:Google Feedback
 com.google.android.music:Google Play Music
-com.google.android.printservice.recommendation:Mobile Printing
 com.google.android.syncadapters.calendar:Calendar sync
 com.google.android.syncadapters.contacts:Contacts sync
 com.google.android.videos:Google Play Movies & TV
@@ -96,6 +95,7 @@ com.vivo.smartmultiwindow:Multi-window feature
 com.vivo.unionpay:Vivo Pay
 com.vivo.weather:Weather app
 com.vivo.weather.provider:Weather service
+com.google.android.printservice.recommendation:Mobile Printing
 com.google.android.apps.maps:Google Maps
 com.google.android.gm:Gmail
 com.google.android.googlequicksearchbox:Google Search widget

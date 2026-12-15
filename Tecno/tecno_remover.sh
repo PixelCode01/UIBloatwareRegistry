@@ -59,6 +59,26 @@ com.netflix.mediaclient:Netflix
 com.spotify.music:Spotify
 com.opera.browser:Opera Browser
 com.opera.mini.native:Opera Mini
+com.transsion.carlcare:Carlcare (service centre app)
+com.transsion.childmode:Kids mode
+com.transsion.datatransfer:Phone clone / data transfer
+com.transsion.health:Health
+com.transsion.hiparty:HiParty
+com.transsion.magazineservice.hios:Lock screen magazine (HiOS)
+com.transsion.magazineservice.xos:Lock screen magazine (XOS)
+com.transsion.manualguide:User manual
+com.transsion.phonemaster:Phone Master (cleaner)
+com.transsion.plat.appupdate:App updater
+com.transsion.tips:Tips
+com.transsion.wezone:WeZone
+com.transsion.aiwallpaper:AI wallpaper
+com.transsion.avatar:Avatar
+com.transsion.beezedit:Video editor
+com.transsion.iotservice:IoT service
+com.transsion.statisticalsales:Sales statistics
+com.transsion.stasticalsales:Sales statistics (old)
+com.transsion.teop:Usage statistics
+com.transsion.uxdetector:UX detector
 "
 
 CAUTION_PACKAGES="
@@ -72,6 +92,8 @@ com.google.android.googlequicksearchbox:Google Search
 com.google.android.inputmethod.latin:Gboard
 com.google.android.calendar:Google Calendar
 com.mediatek.mtklogger:System logger
+com.transsion.fmradio:FM Radio
+com.transsion.smartmessage:Smart message
 "
 
 DANGEROUS_PACKAGES="

@@ -48,7 +48,6 @@ com.google.android.youtube:YouTube
 com.google.android.keep:Google Keep
 com.google.ar.lens:Google Lens
 com.verizon.mips.services:Verizon Services
-com.verizon.obdm:Verizon Device Management
 com.verizon.services:Verizon Services
 com.vzw.hss.myverizon:My Verizon
 com.vcast.mediamanager:Verizon Media Manager
@@ -74,6 +73,20 @@ com.microsoft.office.powerpoint:Microsoft PowerPoint
 com.microsoft.office.word:Microsoft Word
 com.microsoft.skydrive:OneDrive
 com.skype.raider:Skype
+com.motorola.android.fmradio:FM Radio
+com.motorola.email:Motorola Email
+com.motorola.mototour:Moto tour
+com.motorola.genie:Moto help
+com.motorola.discovery:Moto app discovery
+com.motorola.spaces:Moto Spaces
+com.motorola.mobiledesktop:Ready For desktop
+com.motorola.demo.env:Retail demo
+com.motorola.handwritingcalculator:Handwriting calculator
+com.motorola.livewallpaper3:Live wallpapers
+com.motorola.bug2go:Bug2Go (bug reports)
+com.motorola.iqimotmetrics:IQI metrics
+com.motorola.lifetimedata:Lifetime data stats
+com.motorola.wifi.motowifimetrics:Wi-Fi metrics
 "
 
 CAUTION_PACKAGES="
@@ -85,7 +98,14 @@ com.google.android.apps.maps:Google Maps
 com.google.android.gm:Gmail
 com.google.android.googlequicksearchbox:Google Search
 com.google.android.inputmethod.latin:Gboard
+com.verizon.obdm:Verizon Device Management
 com.vzw.apnlib:Verizon APN Library
+com.motorola.fmplayer:FM Radio player
+com.motorola.audiorecorder:Audio recorder
+com.motorola.securevault:Secure folder
+com.motorola.photoeditor:Photo editor
+com.motorola.screenshoteditor:Screenshot editor
+com.motorola.brapps:Brazil preloaded apps
 "
 
 DANGEROUS_PACKAGES="

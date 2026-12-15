@@ -31,7 +31,7 @@ class NothingRemover(BloatwareRemover):
                     {"name": "com.google.android.youtube", "description": "YouTube", "risk": "safe"},
                     {"name": "com.google.android.keep", "description": "Google Keep", "risk": "safe"},
                     {"name": "com.google.ar.lens", "description": "Google Lens", "risk": "safe"},
-                    {"name": "com.google.android.apps.wellbeing", "description": "Digital Wellbeing", "risk": "safe"},
+                    {"name": "com.google.android.apps.wellbeing", "description": "Digital Wellbeing", "risk": "caution"},
                 ],
                 "google_caution": [
                     {"name": "com.google.android.apps.maps", "description": "Google Maps", "risk": "caution"},
@@ -47,7 +47,7 @@ class NothingRemover(BloatwareRemover):
                 ],
                 "android_safe": [
                     {"name": "com.android.bips", "description": "Built-in Print Service", "risk": "caution"},
-                    {"name": "com.android.bookmarkprovider", "description": "Bookmark Provider", "risk": "safe"},
+                    {"name": "com.android.bookmarkprovider", "description": "Bookmark Provider", "risk": "caution"},
                     {"name": "com.android.printspooler", "description": "Print Spooler", "risk": "caution"},
                     {"name": "com.android.wallpaperbackup", "description": "Wallpaper Backup", "risk": "safe"},
                     {"name": "com.android.wallpapercropper", "description": "Wallpaper Cropper", "risk": "safe"},
@@ -67,6 +67,16 @@ class NothingRemover(BloatwareRemover):
                     {"name": "com.netflix.mediaclient", "description": "Netflix (if pre-installed)", "risk": "safe"},
                     {"name": "com.spotify.music", "description": "Spotify (if pre-installed)", "risk": "safe"},
                     {"name": "com.twitter.android", "description": "Twitter (if pre-installed)", "risk": "safe"},
+                ],
+                "nothing_apps": [
+                    {"name": "com.nothing.soundrecorder", "description": "Sound recorder", "risk": "caution"},
+                    {"name": "com.nothing.experimental", "description": "Nothing experimental features", "risk": "safe"},
+                    {"name": "com.nothing.applocker", "description": "App locker", "risk": "safe"},
+                    {"name": "com.nothing.cardservice", "description": "Card service", "risk": "caution"},
+                ],
+                "telemetry": [
+                    {"name": "com.nothing.experience", "description": "Experience/feedback program", "risk": "safe"},
+                    {"name": "com.nothing.logkit", "description": "Log collection", "risk": "safe"},
                 ],
             }
         }

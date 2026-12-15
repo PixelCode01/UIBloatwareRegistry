@@ -104,12 +104,14 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.google.android.apps.tachyon` - Google Duo
 - `com.google.android.feedback` - Google Feedback
 - `com.google.android.music` - Google Play Music
-- `com.google.android.printservice.recommendation` - Mobile Printing
 - `com.google.android.syncadapters.calendar` - Calendar sync
 - `com.google.android.syncadapters.contacts` - Contacts sync
 - `com.google.android.videos` - Google Play Movies & TV
 - `com.google.android.youtube` - YouTube
 - `com.google.ar.lens` - Google Lens
+
+### Use Caution
+- `com.google.android.printservice.recommendation` - Mobile Printing
 
 ## Google Caution
 

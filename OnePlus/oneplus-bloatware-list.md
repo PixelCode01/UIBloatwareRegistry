@@ -141,12 +141,12 @@ Each package is categorized by risk level and includes descriptions to help you 
 *Android Safe applications*
 
 ### Safe to Remove
-- `com.android.bookmarkprovider` - Bookmark provider
 - `com.android.wallpaperbackup` - Wallpaper backup
 - `com.android.wallpapercropper` - Wallpaper cropper
 
 ### Use Caution
 - `com.android.bips` - Built-in Print Service
+- `com.android.bookmarkprovider` - Bookmark provider
 - `com.android.printspooler` - Print spooler
 
 ## Android Caution

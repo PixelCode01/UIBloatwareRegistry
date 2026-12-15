@@ -45,7 +45,7 @@ class OppoRemover(BloatwareRemover):
                 ],
                 "telemetry": [
                     {"name": "com.heytap.openid", "description": "HeyTap OpenID (ad identifier)", "risk": "safe"},
-                    {"name": "com.nearme.statistics.rom", "description": "ColorOS usage statistics", "risk": "safe"},
+                    {"name": "com.nearme.statistics.rom", "description": "ColorOS usage statistics", "risk": "caution"},
                 ],
                 "third_party": [
                     {"name": "com.facebook.appmanager", "description": "Facebook App Manager", "risk": "safe"},

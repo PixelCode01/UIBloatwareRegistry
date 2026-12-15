@@ -79,6 +79,32 @@ class TecnoRemover(BloatwareRemover):
                     {"name": "com.opera.browser", "description": "Opera Browser", "risk": "safe"},
                     {"name": "com.opera.mini.native", "description": "Opera Mini", "risk": "safe"},
                 ],
+                "transsion_apps": [
+                    {"name": "com.transsion.carlcare", "description": "Carlcare (service centre app)", "risk": "safe"},
+                    {"name": "com.transsion.childmode", "description": "Kids mode", "risk": "safe"},
+                    {"name": "com.transsion.datatransfer", "description": "Phone clone / data transfer", "risk": "safe"},
+                    {"name": "com.transsion.fmradio", "description": "FM Radio", "risk": "caution"},
+                    {"name": "com.transsion.health", "description": "Health", "risk": "safe"},
+                    {"name": "com.transsion.hiparty", "description": "HiParty", "risk": "safe"},
+                    {"name": "com.transsion.magazineservice.hios", "description": "Lock screen magazine (HiOS)", "risk": "safe"},
+                    {"name": "com.transsion.magazineservice.xos", "description": "Lock screen magazine (XOS)", "risk": "safe"},
+                    {"name": "com.transsion.manualguide", "description": "User manual", "risk": "safe"},
+                    {"name": "com.transsion.phonemaster", "description": "Phone Master (cleaner)", "risk": "safe"},
+                    {"name": "com.transsion.plat.appupdate", "description": "App updater", "risk": "safe"},
+                    {"name": "com.transsion.smartmessage", "description": "Smart message", "risk": "caution"},
+                    {"name": "com.transsion.tips", "description": "Tips", "risk": "safe"},
+                    {"name": "com.transsion.wezone", "description": "WeZone", "risk": "safe"},
+                    {"name": "com.transsion.aiwallpaper", "description": "AI wallpaper", "risk": "safe"},
+                    {"name": "com.transsion.avatar", "description": "Avatar", "risk": "safe"},
+                    {"name": "com.transsion.beezedit", "description": "Video editor", "risk": "safe"},
+                    {"name": "com.transsion.iotservice", "description": "IoT service", "risk": "safe"},
+                ],
+                "telemetry": [
+                    {"name": "com.transsion.statisticalsales", "description": "Sales statistics", "risk": "safe"},
+                    {"name": "com.transsion.stasticalsales", "description": "Sales statistics (old)", "risk": "safe"},
+                    {"name": "com.transsion.teop", "description": "Usage statistics", "risk": "safe"},
+                    {"name": "com.transsion.uxdetector", "description": "UX detector", "risk": "safe"},
+                ],
             }
         }
 

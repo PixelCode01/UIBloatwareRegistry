@@ -46,7 +46,6 @@ com.coloros.ocrscanner:Scanner
 com.coloros.phonemanager:Phone Manager
 com.oplus.games:Games
 com.heytap.openid:HeyTap OpenID (ad identifier)
-com.nearme.statistics.rom:ColorOS usage statistics
 com.facebook.appmanager:Facebook App Manager
 com.facebook.services:Facebook Services
 com.facebook.system:Facebook App Installer
@@ -59,6 +58,7 @@ com.coloros.soundrecorder:Sound Recorder
 com.coloros.filemanager:File Manager
 com.coloros.assistantscreen:Smart Assistant screen
 com.coloros.oshare:OShare
+com.nearme.statistics.rom:ColorOS usage statistics
 "
 
 DANGEROUS_PACKAGES="

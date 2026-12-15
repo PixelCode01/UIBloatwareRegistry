@@ -53,6 +53,8 @@ Each package is categorized by risk level and includes descriptions to help you 
 
 ### Safe to Remove
 - `com.heytap.openid` - HeyTap OpenID (ad identifier)
+
+### Use Caution
 - `com.nearme.statistics.rom` - ColorOS usage statistics
 
 ## Preinstalled Third-Party Apps

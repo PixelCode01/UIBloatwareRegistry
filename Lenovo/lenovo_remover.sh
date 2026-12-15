@@ -26,9 +26,29 @@ print_header() {
 
 SAFE_PACKAGES="
 com.lenovo.anyshare.gps:SHAREit file transfer
+com.lenovo.leos.appstore:Lenovo App Store
+com.lenovo.leos.cloud.sync:Lenovo cloud sync
+com.lenovo.levoice.caption:Live captions (Lenovo)
+com.lenovo.levoice_agent:Lenovo voice assistant
+com.lenovo.levoice_notes:Voice notes
+com.lenovo.weathercenter:Weather
+com.zui.browser:ZUI Browser
+com.zui.wallet:Wallet
+com.zui.game.service:Game service
+com.zui.gallery:Gallery
+com.zui.tassistent:Tablet assistant
+com.zui.continuity:Cross-device continuity
+com.zui.antitheft:Anti-theft
+com.zui.davdroid:CalDAV/CardDAV sync
+com.zui.bugtogo:Bug report tool
+com.zui.userexperience:User experience program
+com.zui.xlog:System log collector
 "
 
 CAUTION_PACKAGES="
+com.zui.weather:ZUI Weather
+com.zui.filemanager:File Manager
+com.zui.deskclock:Clock
 "
 
 DANGEROUS_PACKAGES="

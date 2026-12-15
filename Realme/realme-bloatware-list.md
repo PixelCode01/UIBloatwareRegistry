@@ -15,15 +15,15 @@ Each package is categorized by risk level and includes descriptions to help you 
 *Android Safe applications*
 
 ### Safe to Remove
-- `com.android.bookmarkprovider` - Browser bookmark storage
 - `com.android.calllogbackup` - Call log backup service
 - `com.android.providers.partnerbookmarks` - Chrome bookmarks
-- `com.android.sharedstoragebackup` - Shared storage backup
 - `com.android.wallpaperbackup` - Wallpaper backup service
 
 ### Use Caution
 - `com.android.bips` - Built-in Print Service
+- `com.android.bookmarkprovider` - Browser bookmark storage
 - `com.android.printspooler` - Mobile printing service
+- `com.android.sharedstoragebackup` - Shared storage backup
 
 ### Dangerous to Remove
 - `com.android.statementservice` - Digital asset links
@@ -52,7 +52,6 @@ Each package is categorized by risk level and includes descriptions to help you 
 
 ### Safe to Remove
 - `com.caf.fmradio` - FM Radio application
-- `com.coloros.activation` - Device activation service
 - `com.coloros.avastofferwall` - Avast promotional content
 - `com.coloros.childrenspace` - Kids Space mode
 - `com.coloros.compass2` - Compass application
@@ -62,7 +61,6 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.coloros.healthcheck` - Device health checker
 - `com.coloros.ocrscanner` - OCR text scanner
 - `com.coloros.oppomultiapp` - App cloning feature
-- `com.coloros.oshare` - Oppo Share file sharing
 - `com.coloros.phonenoareainquire` - Phone number area inquiry
 - `com.coloros.safesdkproxy` - Phone Cleaner (contains tracking)
 - `com.coloros.sauhelper` - SAU helper service
@@ -74,10 +72,12 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.coloros.video` - Video player
 - `com.coloros.wallet` - Digital wallet
 - `com.coloros.widget.smallweather` - Weather widget
-- `com.coloros.wifibackuprestore` - WiFi backup service
 
 ### Use Caution
+- `com.coloros.activation` - Device activation service
 - `com.coloros.athena` - System optimization service
+- `com.coloros.oshare` - Oppo Share file sharing
+- `com.coloros.wifibackuprestore` - WiFi backup service
 
 ### Dangerous to Remove
 - `com.coloros.bootreg` - Boot registration service
@@ -116,9 +116,7 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.google.android.apps.docs` - Google Drive
 - `com.google.android.apps.magazines` - Google News
 - `com.google.android.apps.photos` - Google Photos
-- `com.google.android.apps.restore` - Google Restore
 - `com.google.android.apps.tachyon` - Google Duo
-- `com.google.android.apps.wellbeing` - Digital Wellbeing
 - `com.google.android.apps.youtube.music` - YouTube Music
 - `com.google.android.feedback` - Google Feedback
 - `com.google.android.keep` - Google Keep
@@ -126,6 +124,10 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.google.android.videos` - Google Play Movies & TV
 - `com.google.android.youtube` - YouTube
 - `com.google.ar.core` - Google Play Services for AR
+
+### Use Caution
+- `com.google.android.apps.restore` - Google Restore
+- `com.google.android.apps.wellbeing` - Digital Wellbeing
 
 ## Google Caution
 

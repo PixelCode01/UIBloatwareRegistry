@@ -27,11 +27,40 @@ print_header() {
 SAFE_PACKAGES="
 com.infinix.xshare:XShare transfer
 com.transsion.calculator:Palm Calculator
+com.transsion.aivoiceassistant:AI voice assistant
+com.transsion.carlcare:Carlcare (service centre app)
+com.transsion.childmode:Kids mode
+com.transsion.datatransfer:Phone clone / data transfer
+com.transsion.health:Health
+com.transsion.healthlife:Health Life
+com.transsion.hiparty:HiParty
+com.transsion.magazineservice.hios:Lock screen magazine (HiOS)
+com.transsion.magazineservice.xos:Lock screen magazine (XOS)
+com.transsion.manualguide:User manual
+com.transsion.phonemaster:Phone Master (cleaner)
+com.transsion.plat.appupdate:App updater
+com.transsion.soundrecorder:Sound recorder
+com.transsion.tips:Tips
+com.transsion.wezone:WeZone
+com.transsion.aiwallpaper:AI wallpaper
+com.transsion.avatar:Avatar
+com.transsion.beezedit:Video editor
+com.transsion.notebook:Notes
+com.transsion.iotservice:IoT service
+com.transsion.letswitch:LetSwitch (data transfer)
+com.transsion.infinix.xclub:XClub (Infinix community)
+com.transsion.statisticalsales:Sales statistics
+com.transsion.stasticalsales:Sales statistics (old)
+com.transsion.teop:Usage statistics
+com.transsion.uxdetector:UX detector
 "
 
 CAUTION_PACKAGES="
 com.transsion.smartpanel:Smart panel overlay
 com.transsion.phoenix:Phoenix browser
+com.transsion.fmradio:FM Radio
+com.transsion.smartmessage:Smart message
+com.transsion.calendar:Calendar
 "
 
 DANGEROUS_PACKAGES="

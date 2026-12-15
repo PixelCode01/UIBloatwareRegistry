@@ -32,6 +32,38 @@ Each package is categorized by risk level and includes descriptions to help you 
 ### Use Caution
 - `com.netflix.partner.activation` - Netflix activation
 
+## ASUS Apps
+
+*ASUS Apps applications*
+
+### Safe to Remove
+- `com.asus.tips` - Tips
+- `com.asus.ia.asusapp` - MyASUS
+- `com.asus.weathertime` - Weather & clock widget
+- `com.asus.calculator` - Calculator
+- `com.asus.soundrecorder` - Sound recorder
+- `com.asus.livedemoservice` - Retail demo service
+- `com.asus.easylauncher` - Easy Mode launcher
+- `com.asus.zenmotion` - ZenMotion gestures
+- `com.asus.smartreading` - Smart reading
+- `com.asus.openbeta2` - Beta program
+- `com.asus.gallery` - Gallery
+- `com.asus.imagesearch` - Image search
+- `com.asus.taskwidget` - Task widget
+
+### Use Caution
+- `com.asus.screenrecorder` - Screen recorder
+- `com.asus.deskclock` - Clock
+
+## Telemetry & Analytics
+
+*Telemetry & Analytics applications*
+
+### Safe to Remove
+- `com.asus.userfeedback` - MyASUS feedback
+- `com.asus.loguploader` - Log uploader
+- `com.asus.loguploaderproxy` - Log uploader proxy
+
 ## Removal Notes
 
 - Always create a backup before removing any packages

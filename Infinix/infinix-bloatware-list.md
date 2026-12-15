@@ -34,6 +34,49 @@ Each package is categorized by risk level and includes descriptions to help you 
 ### Safe to Remove
 - `com.transsion.calculator` - Palm Calculator
 
+## Transsion Apps
+
+*Transsion Apps applications*
+
+### Safe to Remove
+- `com.transsion.aivoiceassistant` - AI voice assistant
+- `com.transsion.carlcare` - Carlcare (service centre app)
+- `com.transsion.childmode` - Kids mode
+- `com.transsion.datatransfer` - Phone clone / data transfer
+- `com.transsion.health` - Health
+- `com.transsion.healthlife` - Health Life
+- `com.transsion.hiparty` - HiParty
+- `com.transsion.magazineservice.hios` - Lock screen magazine (HiOS)
+- `com.transsion.magazineservice.xos` - Lock screen magazine (XOS)
+- `com.transsion.manualguide` - User manual
+- `com.transsion.phonemaster` - Phone Master (cleaner)
+- `com.transsion.plat.appupdate` - App updater
+- `com.transsion.soundrecorder` - Sound recorder
+- `com.transsion.tips` - Tips
+- `com.transsion.wezone` - WeZone
+- `com.transsion.aiwallpaper` - AI wallpaper
+- `com.transsion.avatar` - Avatar
+- `com.transsion.beezedit` - Video editor
+- `com.transsion.notebook` - Notes
+- `com.transsion.iotservice` - IoT service
+- `com.transsion.letswitch` - LetSwitch (data transfer)
+- `com.transsion.infinix.xclub` - XClub (Infinix community)
+
+### Use Caution
+- `com.transsion.fmradio` - FM Radio
+- `com.transsion.smartmessage` - Smart message
+- `com.transsion.calendar` - Calendar
+
+## Telemetry & Analytics
+
+*Telemetry & Analytics applications*
+
+### Safe to Remove
+- `com.transsion.statisticalsales` - Sales statistics
+- `com.transsion.stasticalsales` - Sales statistics (old)
+- `com.transsion.teop` - Usage statistics
+- `com.transsion.uxdetector` - UX detector
+
 ## Removal Notes
 
 - Always create a backup before removing any packages

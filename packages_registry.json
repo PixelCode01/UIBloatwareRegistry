@@ -855,7 +855,7 @@
             {
               "name": "com.nearme.statistics.rom",
               "description": "ColorOS usage statistics",
-              "risk": "safe"
+              "risk": "caution"
             }
           ]
         },
@@ -1231,7 +1231,7 @@
             {
               "name": "com.google.android.printservice.recommendation",
               "description": "Mobile Printing",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.google.android.syncadapters.calendar",
@@ -1382,7 +1382,7 @@
             {
               "name": "com.android.bookmarkprovider",
               "description": "Browser bookmark storage",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.android.calllogbackup",
@@ -1402,7 +1402,7 @@
             {
               "name": "com.android.sharedstoragebackup",
               "description": "Shared storage backup",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.android.statementservice",
@@ -1470,7 +1470,7 @@
             {
               "name": "com.coloros.activation",
               "description": "Device activation service",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.coloros.avastofferwall",
@@ -1530,7 +1530,7 @@
             {
               "name": "com.coloros.oshare",
               "description": "Oppo Share file sharing",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.coloros.phonenoareainquire",
@@ -1595,7 +1595,7 @@
             {
               "name": "com.coloros.wifibackuprestore",
               "description": "WiFi backup service",
-              "risk": "safe"
+              "risk": "caution"
             }
           ]
         },
@@ -1698,7 +1698,7 @@
             {
               "name": "com.google.android.apps.restore",
               "description": "Google Restore",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.google.android.apps.tachyon",
@@ -1708,7 +1708,7 @@
             {
               "name": "com.google.android.apps.wellbeing",
               "description": "Digital Wellbeing",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.google.android.apps.youtube.music",
@@ -2083,6 +2083,128 @@
             {
               "name": "com.opera.mini.native",
               "description": "Opera Mini",
+              "risk": "safe"
+            }
+          ]
+        },
+        "transsion_apps": {
+          "name": "Transsion Apps",
+          "description": "Transsion Apps applications",
+          "packages": [
+            {
+              "name": "com.transsion.carlcare",
+              "description": "Carlcare (service centre app)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.childmode",
+              "description": "Kids mode",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.datatransfer",
+              "description": "Phone clone / data transfer",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.fmradio",
+              "description": "FM Radio",
+              "risk": "caution"
+            },
+            {
+              "name": "com.transsion.health",
+              "description": "Health",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.hiparty",
+              "description": "HiParty",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.magazineservice.hios",
+              "description": "Lock screen magazine (HiOS)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.magazineservice.xos",
+              "description": "Lock screen magazine (XOS)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.manualguide",
+              "description": "User manual",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.phonemaster",
+              "description": "Phone Master (cleaner)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.plat.appupdate",
+              "description": "App updater",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.smartmessage",
+              "description": "Smart message",
+              "risk": "caution"
+            },
+            {
+              "name": "com.transsion.tips",
+              "description": "Tips",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.wezone",
+              "description": "WeZone",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.aiwallpaper",
+              "description": "AI wallpaper",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.avatar",
+              "description": "Avatar",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.beezedit",
+              "description": "Video editor",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.iotservice",
+              "description": "IoT service",
+              "risk": "safe"
+            }
+          ]
+        },
+        "telemetry": {
+          "name": "Telemetry & Analytics",
+          "description": "Telemetry & Analytics applications",
+          "packages": [
+            {
+              "name": "com.transsion.statisticalsales",
+              "description": "Sales statistics",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.stasticalsales",
+              "description": "Sales statistics (old)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.teop",
+              "description": "Usage statistics",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.uxdetector",
+              "description": "UX detector",
               "risk": "safe"
             }
           ]
@@ -2474,7 +2596,7 @@
             {
               "name": "com.android.bookmarkprovider",
               "description": "Bookmark provider",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.android.printspooler",
@@ -3317,7 +3439,7 @@
             {
               "name": "com.verizon.obdm",
               "description": "Verizon Device Management",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.verizon.services",
@@ -3462,6 +3584,118 @@
               "risk": "safe"
             }
           ]
+        },
+        "motorola_apps": {
+          "name": "Motorola Apps",
+          "description": "Motorola Apps applications",
+          "packages": [
+            {
+              "name": "com.motorola.android.fmradio",
+              "description": "FM Radio",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.fmplayer",
+              "description": "FM Radio player",
+              "risk": "caution"
+            },
+            {
+              "name": "com.motorola.audiorecorder",
+              "description": "Audio recorder",
+              "risk": "caution"
+            },
+            {
+              "name": "com.motorola.email",
+              "description": "Motorola Email",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.mototour",
+              "description": "Moto tour",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.genie",
+              "description": "Moto help",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.discovery",
+              "description": "Moto app discovery",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.spaces",
+              "description": "Moto Spaces",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.securevault",
+              "description": "Secure folder",
+              "risk": "caution"
+            },
+            {
+              "name": "com.motorola.photoeditor",
+              "description": "Photo editor",
+              "risk": "caution"
+            },
+            {
+              "name": "com.motorola.screenshoteditor",
+              "description": "Screenshot editor",
+              "risk": "caution"
+            },
+            {
+              "name": "com.motorola.mobiledesktop",
+              "description": "Ready For desktop",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.demo.env",
+              "description": "Retail demo",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.brapps",
+              "description": "Brazil preloaded apps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.motorola.handwritingcalculator",
+              "description": "Handwriting calculator",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.livewallpaper3",
+              "description": "Live wallpapers",
+              "risk": "safe"
+            }
+          ]
+        },
+        "telemetry": {
+          "name": "Telemetry & Analytics",
+          "description": "Telemetry & Analytics applications",
+          "packages": [
+            {
+              "name": "com.motorola.bug2go",
+              "description": "Bug2Go (bug reports)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.iqimotmetrics",
+              "description": "IQI metrics",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.lifetimedata",
+              "description": "Lifetime data stats",
+              "risk": "safe"
+            },
+            {
+              "name": "com.motorola.wifi.motowifimetrics",
+              "description": "Wi-Fi metrics",
+              "risk": "safe"
+            }
+          ]
         }
       }
     },
@@ -3547,7 +3781,7 @@
             {
               "name": "com.google.android.apps.wellbeing",
               "description": "Digital Wellbeing",
-              "risk": "safe"
+              "risk": "caution"
             }
           ]
         },
@@ -3615,7 +3849,7 @@
             {
               "name": "com.android.bookmarkprovider",
               "description": "Bookmark Provider",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.android.printspooler",
@@ -3701,6 +3935,48 @@
               "risk": "safe"
             }
           ]
+        },
+        "nothing_apps": {
+          "name": "Nothing Apps",
+          "description": "Nothing Apps applications",
+          "packages": [
+            {
+              "name": "com.nothing.soundrecorder",
+              "description": "Sound recorder",
+              "risk": "caution"
+            },
+            {
+              "name": "com.nothing.experimental",
+              "description": "Nothing experimental features",
+              "risk": "safe"
+            },
+            {
+              "name": "com.nothing.applocker",
+              "description": "App locker",
+              "risk": "safe"
+            },
+            {
+              "name": "com.nothing.cardservice",
+              "description": "Card service",
+              "risk": "caution"
+            }
+          ]
+        },
+        "telemetry": {
+          "name": "Telemetry & Analytics",
+          "description": "Telemetry & Analytics applications",
+          "packages": [
+            {
+              "name": "com.nothing.experience",
+              "description": "Experience/feedback program",
+              "risk": "safe"
+            },
+            {
+              "name": "com.nothing.logkit",
+              "description": "Log collection",
+              "risk": "safe"
+            }
+          ]
         }
       }
     },
@@ -3746,6 +4022,108 @@
               "name": "com.netflix.partner.activation",
               "description": "Netflix activation",
               "risk": "caution"
+            }
+          ]
+        },
+        "asus_apps": {
+          "name": "ASUS Apps",
+          "description": "ASUS Apps applications",
+          "packages": [
+            {
+              "name": "com.asus.tips",
+              "description": "Tips",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.ia.asusapp",
+              "description": "MyASUS",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.weathertime",
+              "description": "Weather & clock widget",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.calculator",
+              "description": "Calculator",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.soundrecorder",
+              "description": "Sound recorder",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.screenrecorder",
+              "description": "Screen recorder",
+              "risk": "caution"
+            },
+            {
+              "name": "com.asus.livedemoservice",
+              "description": "Retail demo service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.easylauncher",
+              "description": "Easy Mode launcher",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.zenmotion",
+              "description": "ZenMotion gestures",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.smartreading",
+              "description": "Smart reading",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.openbeta2",
+              "description": "Beta program",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.gallery",
+              "description": "Gallery",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.deskclock",
+              "description": "Clock",
+              "risk": "caution"
+            },
+            {
+              "name": "com.asus.imagesearch",
+              "description": "Image search",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.taskwidget",
+              "description": "Task widget",
+              "risk": "safe"
+            }
+          ]
+        },
+        "telemetry": {
+          "name": "Telemetry & Analytics",
+          "description": "Telemetry & Analytics applications",
+          "packages": [
+            {
+              "name": "com.asus.userfeedback",
+              "description": "MyASUS feedback",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.loguploader",
+              "description": "Log uploader",
+              "risk": "safe"
+            },
+            {
+              "name": "com.asus.loguploaderproxy",
+              "description": "Log uploader proxy",
+              "risk": "safe"
             }
           ]
         }
@@ -3811,6 +4189,137 @@
               "risk": "safe"
             }
           ]
+        },
+        "google_apps": {
+          "name": "Google Apps",
+          "description": "Google Apps applications",
+          "packages": [
+            {
+              "name": "com.google.android.apps.books",
+              "description": "Google Play Books",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.magazines",
+              "description": "Google News",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.docs.editors.docs",
+              "description": "Google Docs editor",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.docs.editors.sheets",
+              "description": "Google Sheets",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.docs.editors.slides",
+              "description": "Google Slides",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.fitness",
+              "description": "Google Fit",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.kids.familylink",
+              "description": "Family Link",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.meetings",
+              "description": "Google Meet",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.subscriptions.red",
+              "description": "Google One",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.tasks",
+              "description": "Google Tasks",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.tips",
+              "description": "Pixel Tips",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.translate",
+              "description": "Google Translate",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.youtube.kids",
+              "description": "YouTube Kids",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.chromecast.app",
+              "description": "Google Home",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.walletnfcrel",
+              "description": "Google Wallet",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.nbu.files",
+              "description": "Files by Google",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.recorder",
+              "description": "Recorder",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.pixel.support",
+              "description": "Pixel support",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.safetyhub",
+              "description": "Personal Safety",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.santatracker",
+              "description": "Santa Tracker",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.cultural",
+              "description": "Arts & Culture",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.dynamite",
+              "description": "Google Chat",
+              "risk": "safe"
+            },
+            {
+              "name": "com.google.android.apps.maps",
+              "description": "Google Maps",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.photos",
+              "description": "Google Photos",
+              "risk": "caution"
+            },
+            {
+              "name": "com.google.android.apps.weather",
+              "description": "Weather",
+              "risk": "safe"
+            }
+          ]
         }
       }
     },
@@ -3854,6 +4363,163 @@
               "risk": "safe"
             }
           ]
+        },
+        "transsion_apps": {
+          "name": "Transsion Apps",
+          "description": "Transsion Apps applications",
+          "packages": [
+            {
+              "name": "com.transsion.aivoiceassistant",
+              "description": "AI voice assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.carlcare",
+              "description": "Carlcare (service centre app)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.childmode",
+              "description": "Kids mode",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.datatransfer",
+              "description": "Phone clone / data transfer",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.fmradio",
+              "description": "FM Radio",
+              "risk": "caution"
+            },
+            {
+              "name": "com.transsion.health",
+              "description": "Health",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.healthlife",
+              "description": "Health Life",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.hiparty",
+              "description": "HiParty",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.magazineservice.hios",
+              "description": "Lock screen magazine (HiOS)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.magazineservice.xos",
+              "description": "Lock screen magazine (XOS)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.manualguide",
+              "description": "User manual",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.phonemaster",
+              "description": "Phone Master (cleaner)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.plat.appupdate",
+              "description": "App updater",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.smartmessage",
+              "description": "Smart message",
+              "risk": "caution"
+            },
+            {
+              "name": "com.transsion.soundrecorder",
+              "description": "Sound recorder",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.tips",
+              "description": "Tips",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.wezone",
+              "description": "WeZone",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.aiwallpaper",
+              "description": "AI wallpaper",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.avatar",
+              "description": "Avatar",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.beezedit",
+              "description": "Video editor",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.notebook",
+              "description": "Notes",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.calendar",
+              "description": "Calendar",
+              "risk": "caution"
+            },
+            {
+              "name": "com.transsion.iotservice",
+              "description": "IoT service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.letswitch",
+              "description": "LetSwitch (data transfer)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.infinix.xclub",
+              "description": "XClub (Infinix community)",
+              "risk": "safe"
+            }
+          ]
+        },
+        "telemetry": {
+          "name": "Telemetry & Analytics",
+          "description": "Telemetry & Analytics applications",
+          "packages": [
+            {
+              "name": "com.transsion.statisticalsales",
+              "description": "Sales statistics",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.stasticalsales",
+              "description": "Sales statistics (old)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.teop",
+              "description": "Usage statistics",
+              "risk": "safe"
+            },
+            {
+              "name": "com.transsion.uxdetector",
+              "description": "UX detector",
+              "risk": "safe"
+            }
+          ]
         }
       }
     },
@@ -3867,6 +4533,118 @@
             {
               "name": "com.lenovo.anyshare.gps",
               "description": "SHAREit file transfer",
+              "risk": "safe"
+            }
+          ]
+        },
+        "lenovo_apps": {
+          "name": "Lenovo / ZUI Apps",
+          "description": "Lenovo / ZUI Apps applications",
+          "packages": [
+            {
+              "name": "com.lenovo.leos.appstore",
+              "description": "Lenovo App Store",
+              "risk": "safe"
+            },
+            {
+              "name": "com.lenovo.leos.cloud.sync",
+              "description": "Lenovo cloud sync",
+              "risk": "safe"
+            },
+            {
+              "name": "com.lenovo.levoice.caption",
+              "description": "Live captions (Lenovo)",
+              "risk": "safe"
+            },
+            {
+              "name": "com.lenovo.levoice_agent",
+              "description": "Lenovo voice assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.lenovo.levoice_notes",
+              "description": "Voice notes",
+              "risk": "safe"
+            },
+            {
+              "name": "com.lenovo.weathercenter",
+              "description": "Weather",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.browser",
+              "description": "ZUI Browser",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.weather",
+              "description": "ZUI Weather",
+              "risk": "caution"
+            },
+            {
+              "name": "com.zui.wallet",
+              "description": "Wallet",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.game.service",
+              "description": "Game service",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.filemanager",
+              "description": "File Manager",
+              "risk": "caution"
+            },
+            {
+              "name": "com.zui.gallery",
+              "description": "Gallery",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.deskclock",
+              "description": "Clock",
+              "risk": "caution"
+            },
+            {
+              "name": "com.zui.tassistent",
+              "description": "Tablet assistant",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.continuity",
+              "description": "Cross-device continuity",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.antitheft",
+              "description": "Anti-theft",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.davdroid",
+              "description": "CalDAV/CardDAV sync",
+              "risk": "safe"
+            }
+          ]
+        },
+        "telemetry": {
+          "name": "Telemetry & Analytics",
+          "description": "Telemetry & Analytics applications",
+          "packages": [
+            {
+              "name": "com.zui.bugtogo",
+              "description": "Bug report tool",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.userexperience",
+              "description": "User experience program",
+              "risk": "safe"
+            },
+            {
+              "name": "com.zui.xlog",
+              "description": "System log collector",
               "risk": "safe"
             }
           ]

@@ -35,8 +35,6 @@ com.google.android.videos:Google Play Movies
 com.google.android.youtube:YouTube
 com.google.android.keep:Google Keep
 com.google.ar.lens:Google Lens
-com.google.android.apps.wellbeing:Digital Wellbeing
-com.android.bookmarkprovider:Bookmark Provider
 com.android.wallpaperbackup:Wallpaper Backup
 com.android.wallpapercropper:Wallpaper Cropper
 com.facebook.katana:Facebook (if pre-installed)
@@ -45,20 +43,28 @@ com.instagram.android:Instagram (if pre-installed)
 com.netflix.mediaclient:Netflix (if pre-installed)
 com.spotify.music:Spotify (if pre-installed)
 com.twitter.android:Twitter (if pre-installed)
+com.nothing.experimental:Nothing experimental features
+com.nothing.applocker:App locker
+com.nothing.experience:Experience/feedback program
+com.nothing.logkit:Log collection
 "
 
 CAUTION_PACKAGES="
 com.nothing.launcher:Nothing Launcher (if using alternative)
 com.nothing.smartcenter:Nothing Smart Center
+com.google.android.apps.wellbeing:Digital Wellbeing
 com.google.android.apps.maps:Google Maps
 com.google.android.gm:Gmail
 com.google.android.googlequicksearchbox:Google Search
 com.google.android.inputmethod.latin:Gboard
 com.google.android.calendar:Google Calendar
 com.android.bips:Built-in Print Service
+com.android.bookmarkprovider:Bookmark Provider
 com.android.printspooler:Print Spooler
 com.android.chrome:Chrome Browser
 com.android.mms.service:MMS Service
+com.nothing.soundrecorder:Sound recorder
+com.nothing.cardservice:Card service
 "
 
 DANGEROUS_PACKAGES="

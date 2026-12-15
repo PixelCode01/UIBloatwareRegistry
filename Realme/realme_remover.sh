@@ -25,13 +25,10 @@ print_header() {
 }
 
 SAFE_PACKAGES="
-com.android.bookmarkprovider:Browser bookmark storage
 com.android.calllogbackup:Call log backup service
 com.android.providers.partnerbookmarks:Chrome bookmarks
-com.android.sharedstoragebackup:Shared storage backup
 com.android.wallpaperbackup:Wallpaper backup service
 com.caf.fmradio:FM Radio application
-com.coloros.activation:Device activation service
 com.coloros.avastofferwall:Avast promotional content
 com.coloros.childrenspace:Kids Space mode
 com.coloros.compass2:Compass application
@@ -41,7 +38,6 @@ com.coloros.gamespaceui:Game Space UI
 com.coloros.healthcheck:Device health checker
 com.coloros.ocrscanner:OCR text scanner
 com.coloros.oppomultiapp:App cloning feature
-com.coloros.oshare:Oppo Share file sharing
 com.coloros.phonenoareainquire:Phone number area inquiry
 com.coloros.safesdkproxy:Phone Cleaner (contains tracking)
 com.coloros.sauhelper:SAU helper service
@@ -53,16 +49,13 @@ com.coloros.translate.engine:Translation service
 com.coloros.video:Video player
 com.coloros.wallet:Digital wallet
 com.coloros.widget.smallweather:Weather widget
-com.coloros.wifibackuprestore:WiFi backup service
 com.facebook.appmanager:Facebook App Manager
 com.facebook.services:Facebook Services
 com.facebook.system:Facebook System Service
 com.google.android.apps.docs:Google Drive
 com.google.android.apps.magazines:Google News
 com.google.android.apps.photos:Google Photos
-com.google.android.apps.restore:Google Restore
 com.google.android.apps.tachyon:Google Duo
-com.google.android.apps.wellbeing:Digital Wellbeing
 com.google.android.apps.youtube.music:YouTube Music
 com.google.android.feedback:Google Feedback
 com.google.android.keep:Google Keep
@@ -74,11 +67,16 @@ com.google.ar.core:Google Play Services for AR
 
 CAUTION_PACKAGES="
 com.android.bips:Built-in Print Service
+com.android.bookmarkprovider:Browser bookmark storage
 com.android.printspooler:Mobile printing service
+com.android.sharedstoragebackup:Shared storage backup
 com.android.chrome:Google Chrome browser
 com.android.mms:SMS/MMS messaging
 com.android.mms.service:SMS/MMS service
+com.coloros.activation:Device activation service
 com.coloros.athena:System optimization service
+com.coloros.oshare:Oppo Share file sharing
+com.coloros.wifibackuprestore:WiFi backup service
 com.coloros.appmanager:App Manager
 com.coloros.assistantscreen:Smart Assistant
 com.coloros.backuprestore:Clone Phone backup
@@ -89,6 +87,8 @@ com.coloros.floatassistant:Floating assistant
 com.coloros.phonemanager:Phone Manager
 com.coloros.securepay:Secure payment service
 com.coloros.soundrecorder:Voice recorder
+com.google.android.apps.restore:Google Restore
+com.google.android.apps.wellbeing:Digital Wellbeing
 com.google.android.apps.maps:Google Maps
 com.google.android.calendar:Google Calendar
 com.google.android.gm:Gmail

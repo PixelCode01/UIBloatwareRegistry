@@ -41,6 +41,8 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.google.android.youtube` - YouTube
 - `com.google.android.keep` - Google Keep
 - `com.google.ar.lens` - Google Lens
+
+### Use Caution
 - `com.google.android.apps.wellbeing` - Digital Wellbeing
 
 ## Google Caution
@@ -68,12 +70,12 @@ Each package is categorized by risk level and includes descriptions to help you 
 *Android Safe applications*
 
 ### Safe to Remove
-- `com.android.bookmarkprovider` - Bookmark Provider
 - `com.android.wallpaperbackup` - Wallpaper Backup
 - `com.android.wallpapercropper` - Wallpaper Cropper
 
 ### Use Caution
 - `com.android.bips` - Built-in Print Service
+- `com.android.bookmarkprovider` - Bookmark Provider
 - `com.android.printspooler` - Print Spooler
 
 ## Android Caution
@@ -103,6 +105,26 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.netflix.mediaclient` - Netflix (if pre-installed)
 - `com.spotify.music` - Spotify (if pre-installed)
 - `com.twitter.android` - Twitter (if pre-installed)
+
+## Nothing Apps
+
+*Nothing Apps applications*
+
+### Safe to Remove
+- `com.nothing.experimental` - Nothing experimental features
+- `com.nothing.applocker` - App locker
+
+### Use Caution
+- `com.nothing.soundrecorder` - Sound recorder
+- `com.nothing.cardservice` - Card service
+
+## Telemetry & Analytics
+
+*Telemetry & Analytics applications*
+
+### Safe to Remove
+- `com.nothing.experience` - Experience/feedback program
+- `com.nothing.logkit` - Log collection
 
 ## Removal Notes
 

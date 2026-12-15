@@ -86,7 +86,7 @@ class VivoRemover(BloatwareRemover):
                     {"name": "com.google.android.apps.tachyon", "description": "Google Duo", "risk": "safe"},
                     {"name": "com.google.android.feedback", "description": "Google Feedback", "risk": "safe"},
                     {"name": "com.google.android.music", "description": "Google Play Music", "risk": "safe"},
-                    {"name": "com.google.android.printservice.recommendation", "description": "Mobile Printing", "risk": "safe"},
+                    {"name": "com.google.android.printservice.recommendation", "description": "Mobile Printing", "risk": "caution"},
                     {"name": "com.google.android.syncadapters.calendar", "description": "Calendar sync", "risk": "safe"},
                     {"name": "com.google.android.syncadapters.contacts", "description": "Contacts sync", "risk": "safe"},
                     {"name": "com.google.android.videos", "description": "Google Play Movies & TV", "risk": "safe"},

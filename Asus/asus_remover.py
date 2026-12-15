@@ -24,6 +24,28 @@ class AsusRemover(BloatwareRemover):
                     {"name": "com.instagram.android", "description": "Instagram client", "risk": "safe"},
                     {"name": "com.netflix.partner.activation", "description": "Netflix activation", "risk": "caution"},
                 ],
+                "asus_apps": [
+                    {"name": "com.asus.tips", "description": "Tips", "risk": "safe"},
+                    {"name": "com.asus.ia.asusapp", "description": "MyASUS", "risk": "safe"},
+                    {"name": "com.asus.weathertime", "description": "Weather & clock widget", "risk": "safe"},
+                    {"name": "com.asus.calculator", "description": "Calculator", "risk": "safe"},
+                    {"name": "com.asus.soundrecorder", "description": "Sound recorder", "risk": "safe"},
+                    {"name": "com.asus.screenrecorder", "description": "Screen recorder", "risk": "caution"},
+                    {"name": "com.asus.livedemoservice", "description": "Retail demo service", "risk": "safe"},
+                    {"name": "com.asus.easylauncher", "description": "Easy Mode launcher", "risk": "safe"},
+                    {"name": "com.asus.zenmotion", "description": "ZenMotion gestures", "risk": "safe"},
+                    {"name": "com.asus.smartreading", "description": "Smart reading", "risk": "safe"},
+                    {"name": "com.asus.openbeta2", "description": "Beta program", "risk": "safe"},
+                    {"name": "com.asus.gallery", "description": "Gallery", "risk": "safe"},
+                    {"name": "com.asus.deskclock", "description": "Clock", "risk": "caution"},
+                    {"name": "com.asus.imagesearch", "description": "Image search", "risk": "safe"},
+                    {"name": "com.asus.taskwidget", "description": "Task widget", "risk": "safe"},
+                ],
+                "telemetry": [
+                    {"name": "com.asus.userfeedback", "description": "MyASUS feedback", "risk": "safe"},
+                    {"name": "com.asus.loguploader", "description": "Log uploader", "risk": "safe"},
+                    {"name": "com.asus.loguploaderproxy", "description": "Log uploader proxy", "risk": "safe"},
+                ],
             }
         }
 
