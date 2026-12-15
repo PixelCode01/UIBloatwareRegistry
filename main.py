@@ -6,6 +6,8 @@ import sys
 from device_detector import DeviceDetector
 from core.adb_utils import DEFAULT_TCPIP_PORT
 from core.generic_remover import GenericRemover
+from core.package_registry import PackageRegistry
+from core.report import build_report, format_summary, write_report
 
 try:
     from version import get_version
@@ -21,6 +23,13 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         choices=sorted(DeviceDetector.REMOVERS) + ["generic"],
         help="Use this brand's package list instead of the detected one (handy with --test); "
              "'generic' tries the mode used for phones without a list"
+    )
+    parser.add_argument(
+        "--report",
+        nargs="?",
+        const="-",
+        metavar="FILE",
+        help="print which listed packages are installed and exit; give a .md or .json file to save it"
     )
     parser.add_argument("--wifi", action="store_true", help="Prompt for Wi-Fi ADB connection before detection")
     parser.add_argument("--wifi-endpoint", help="Connect to a Wi-Fi ADB endpoint (IP:port)")
@@ -59,6 +68,26 @@ def run_generic_menu(remover) -> None:
             break
         else:
             print("Invalid choice. Please select 1, 2, 3 or 4.")
+
+
+def run_report(args, detector, device_info, remover) -> None:
+    if remover is None:
+        brand_label = (device_info.get('manufacturer') or 'Generic').title()
+        remover = GenericRemover(brand_label, test_mode=args.test)
+    remover.test_mode = remover.test_mode or args.test
+    remover.configure_adb(detector.adb_path, detector.device_serial)
+
+    installed = remover.get_installed_packages()
+    if not installed:
+        print("Couldn't read the installed packages.")
+        return
+
+    brand = None if args.brand == 'generic' else device_info.get('detected_brand')
+    report = build_report(installed, PackageRegistry().registry_data, brand, device_info)
+    print(format_summary(report))
+    if args.report != '-':
+        write_report(report, args.report)
+        print(f"\nReport saved to {args.report}")
 
 
 def main():
@@ -108,6 +137,10 @@ def main():
             print("You can now connect from the same network using the device's IP address.")
 
     remover = None if args.brand == 'generic' else detector.get_supported_remover()
+
+    if args.report:
+        run_report(args, detector, device_info, remover)
+        return
 
     if not remover:
         # No curated list for this brand, but the generic modes still work.

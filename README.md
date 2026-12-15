@@ -54,6 +54,7 @@ Enter your selection: 12,15-18
 
 Options:
 
+- `--report` prints how many listed apps are installed, split by risk, and exits without changing anything. `--report phone.md` or `--report phone.json` also saves the full list. Packages are matched against every brand's list, since apps like Facebook and Netflix show up on many phones.
 - `--test` runs without a phone and makes no changes. Add `--brand xiaomi` (or `--brand generic`) to try another brand's list.
 - `--wifi`, `--wifi-endpoint`, `--wifi-pair`, `--wifi-code` and `--enable-tcpip` connect over Wi-Fi. See [WIFI_ADB_GUIDE.md](WIFI_ADB_GUIDE.md).
 
