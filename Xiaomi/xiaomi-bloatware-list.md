@@ -40,13 +40,6 @@ Each package is categorized by risk level and includes descriptions to help you 
 - `com.google.android.gm` - Gmail
 - `com.google.android.youtube` - YouTube
 
-## Test Category
-
-*Test Category applications*
-
-### Safe to Remove
-- `com.test.endtoend` - End to End Test
-
 ## Removal Notes
 
 - Always create a backup before removing any packages

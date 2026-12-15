@@ -51,9 +51,6 @@ class SamsungRemover(BloatwareRemover):
                     {"name": "com.google.android.music", "description": "Google Play Music", "risk": "safe"},
                     {"name": "com.google.android.youtube", "description": "YouTube", "risk": "caution"},
                 ],
-                "test_category": [
-                    {"name": "com.test.app", "description": "Test Application", "risk": "safe"},
-                ],
             }
         }
 
