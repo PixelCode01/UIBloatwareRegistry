@@ -128,7 +128,7 @@ See [WIFI_ADB_GUIDE.md](WIFI_ADB_GUIDE.md) for a complete walk-through, pairing 
 
 - **Risk levels**: Apps marked as SAFE, CAUTION, or DANGEROUS
 - **Backups**: Creates restore points before removing anything
-- **Test mode**: Try it without a phone using `python main.py --test`
+- **Test mode**: Try it without a phone using `python main.py --test` (add `--brand oneplus` etc. to pick a brand)
 - **App names**: Shows "Facebook" instead of cryptic package names
 
 ## Example
@@ -183,6 +183,8 @@ Use this data for:
 ```bash
 python -m unittest discover -s tests -v   # run the test suite
 python main.py --test                     # click through the menus without a phone
+python main.py --test --brand xiaomi      # same, with another brand's package list
+python scripts/build_exe.py               # build the standalone executable (pip install -r requirements-build.txt first)
 python scripts/generate_brand_files.py --all  # regenerate brand files after editing packages_registry.json
 ```
 
