@@ -40,15 +40,21 @@ class BloatwareRemover(ABC):
         self._last_wifi_endpoint = None
         
     def _setup_logging(self) -> logging.Logger:
-        logging.basicConfig(
-            level=logging.INFO,
-            format='%(asctime)s - %(levelname)s - %(message)s',
-            handlers=[
-                logging.FileHandler(f'{self.brand.lower()}_removal.log'),
-                logging.StreamHandler()
-            ]
-        )
-        return logging.getLogger(f'{self.brand}Remover')
+        # basicConfig() only configures the root logger once, so with several
+        # removers in one process every brand ended up writing to the first
+        # brand's log file. Give each brand its own logger instead.
+        logger = logging.getLogger(f'{self.brand}Remover')
+        if not logger.handlers:
+            logger.setLevel(logging.INFO)
+            logger.propagate = False
+            formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
+            for handler in (
+                logging.FileHandler(f'{self.brand.lower()}_removal.log', delay=True),
+                logging.StreamHandler(),
+            ):
+                handler.setFormatter(formatter)
+                logger.addHandler(handler)
+        return logger
     
     def _load_packages(self) -> Dict:
         if self.use_registry and REGISTRY_AVAILABLE:
