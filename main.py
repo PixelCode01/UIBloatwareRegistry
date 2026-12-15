@@ -15,6 +15,11 @@ except ImportError:
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Android Bloatware Remover")
     parser.add_argument("--test", "-t", action="store_true", help="Run without executing adb commands")
+    parser.add_argument(
+        "--brand",
+        choices=sorted(DeviceDetector.REMOVERS),
+        help="Use this brand's package list instead of the detected one (handy with --test)"
+    )
     parser.add_argument("--wifi", action="store_true", help="Prompt for Wi-Fi ADB connection before detection")
     parser.add_argument("--wifi-endpoint", help="Connect to a Wi-Fi ADB endpoint (IP:port)")
     parser.add_argument("--wifi-pair", help="Pairing IP:port for Wi-Fi debugging")
@@ -64,6 +69,9 @@ def main():
             print("\nTip: Use --test flag to run in test mode without a device")
         return
     
+    if args.brand:
+        device_info['detected_brand'] = args.brand
+
     detector.print_device_info()
     print()
     
