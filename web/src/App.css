@@ -55,6 +55,14 @@
   color: var(--risk-high);
 }
 
+.no-results p {
+  margin: 0.25rem 0;
+}
+
+.no-results a {
+  color: var(--primary-color);
+}
+
 .no-results {
   background: var(--surface);
   border-radius: 8px;

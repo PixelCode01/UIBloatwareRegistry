@@ -71,3 +71,19 @@ export async function copyText(text) {
     return ok;
   }
 }
+
+const NEW_ISSUE = 'https://github.com/PixelCode01/UIBloatwareRegistry/issues/new';
+const PACKAGE_NAME = /^[A-Za-z][\w]*(\.[A-Za-z_][\w]*)+$/;
+
+// Link to the "New Package Entry" form, filled in with what was searched for
+// when it looks like a package name, and the brand when exactly one is picked.
+export function suggestPackageUrl(query, brands = []) {
+  const params = new URLSearchParams({ template: 'new_package_entry.yml' });
+  const name = query.trim();
+  if (PACKAGE_NAME.test(name)) {
+    params.set('package_name', name);
+    params.set('title', `[NEW PACKAGE]: ${name}`);
+  }
+  if (brands.length === 1) params.set('brand', brands[0]);
+  return `${NEW_ISSUE}?${params}`;
+}

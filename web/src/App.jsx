@@ -4,7 +4,7 @@ import SearchBar from './components/SearchBar';
 import FilterPanel from './components/FilterPanel';
 import PackageCard from './components/PackageCard';
 import CopyButton from './components/CopyButton';
-import { listFileFor, scriptFor, uniquePackages } from './lib/commands';
+import { listFileFor, scriptFor, suggestPackageUrl, uniquePackages } from './lib/commands';
 import './App.css';
 
 // Search and filters live in the URL so a filtered view can be shared.
@@ -179,7 +179,15 @@ function App() {
 
           {filteredPackages.length === 0 && (
             <div className="no-results">
-              No packages found matching your criteria.
+              <p>No packages found matching your criteria.</p>
+              {searchQuery.trim() && (
+                <p>
+                  Know it's bloatware?{' '}
+                  <a href={suggestPackageUrl(searchQuery, selectedBrands)} target="_blank" rel="noopener noreferrer">
+                    Suggest it for the registry
+                  </a>
+                </p>
+              )}
             </div>
           )}
 

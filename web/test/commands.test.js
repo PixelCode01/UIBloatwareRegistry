@@ -34,3 +34,14 @@ test('list file works with --remove-file: one package per line, notes after #', 
   const body = text.split('\n').filter(l => l && !l.startsWith('#'));
   assert.deepEqual(body, ['com.a  # DANGEROUS: Core service', 'com.b  # CAUTION: Samsung Pay']);
 });
+
+test('suggest link fills in a package name and a single brand', async () => {
+  const { suggestPackageUrl } = await import('../src/lib/commands.js');
+  const url = new URL(suggestPackageUrl(' com.miui.extra ', ['Xiaomi']));
+  assert.equal(url.searchParams.get('template'), 'new_package_entry.yml');
+  assert.equal(url.searchParams.get('package_name'), 'com.miui.extra');
+  assert.equal(url.searchParams.get('brand'), 'Xiaomi');
+  const plain = new URL(suggestPackageUrl('weather app', ['Xiaomi', 'Oppo']));
+  assert.equal(plain.searchParams.get('package_name'), null);
+  assert.equal(plain.searchParams.get('brand'), null);
+});
