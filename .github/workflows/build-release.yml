@@ -19,8 +19,11 @@ jobs:
     outputs:
       tag_name: ${{ steps.meta.outputs.tag_name }}
       should_release: ${{ steps.meta.outputs.should_release }}
+      refresh: ${{ steps.meta.outputs.refresh }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Determine release tag
         id: meta
@@ -40,10 +43,22 @@ jobs:
           echo "tag_name=${tag_name}" >> "$GITHUB_OUTPUT"
 
           git fetch --tags --quiet
-          if git show-ref --tags --quiet "refs/tags/${tag_name}"; then
-            echo "should_release=false" >> "$GITHUB_OUTPUT"
-          else
+          if ! git show-ref --tags --quiet "refs/tags/${tag_name}"; then
             echo "should_release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # The version is already released. Editing the release notes (or a
+          # manual run) rebuilds it from this commit and replaces its files,
+          # so fixes can ship without a new version number.
+          before="${{ github.event.before }}"
+          if [[ "${GITHUB_EVENT_NAME}" == workflow_dispatch ]] \
+             || { git cat-file -e "${before}^{commit}" 2>/dev/null \
+                  && git diff --name-only "$before" HEAD | grep -qx .github/release-notes.md; }; then
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
           fi
 
   build:
@@ -168,7 +183,14 @@ jobs:
           echo "Generated hashes:"
           cat HASHES.md
 
-      - name: Create Release
+      - name: Move the tag to this commit
+        if: needs.prepare.outputs.refresh == 'true'
+        run: |
+          tag="${{ needs.prepare.outputs.tag_name }}"
+          git tag -f "$tag" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$tag"
+
+      - name: Create or update release
         uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
