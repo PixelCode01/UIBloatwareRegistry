@@ -87,3 +87,10 @@ export function suggestPackageUrl(query, brands = []) {
   if (brands.length === 1) params.set('brand', brands[0]);
   return `${NEW_ISSUE}?${params}`;
 }
+
+// Puts the selected packages back, e.g. after removing too much.
+export function restoreScriptFor(packages) {
+  const lines = ['# Restores packages removed with pm uninstall --user 0'];
+  for (const pkg of uniquePackages(packages)) lines.push(restoreCommand(pkg.package));
+  return lines.join('\n') + '\n';
+}

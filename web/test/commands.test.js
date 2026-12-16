@@ -45,3 +45,9 @@ test('suggest link fills in a package name and a single brand', async () => {
   assert.equal(plain.searchParams.get('package_name'), null);
   assert.equal(plain.searchParams.get('brand'), null);
 });
+
+test('restore script lists each package once', async () => {
+  const { restoreScriptFor } = await import('../src/lib/commands.js');
+  const lines = restoreScriptFor([pkg('com.a', 'Google', 'safe'), pkg('com.a', 'Samsung', 'caution'), pkg('com.b', 'Google', 'dangerous')]).trim().split('\n');
+  assert.deepEqual(lines.slice(1), ['adb shell cmd package install-existing com.a', 'adb shell cmd package install-existing com.b']);
+});

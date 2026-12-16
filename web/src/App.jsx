@@ -4,7 +4,7 @@ import SearchBar from './components/SearchBar';
 import FilterPanel from './components/FilterPanel';
 import PackageCard from './components/PackageCard';
 import CopyButton from './components/CopyButton';
-import { listFileFor, scriptFor, suggestPackageUrl, uniquePackages } from './lib/commands';
+import { listFileFor, restoreScriptFor, scriptFor, suggestPackageUrl, uniquePackages } from './lib/commands';
 import './App.css';
 
 // Search and filters live in the URL so a filtered view can be shared.
@@ -195,6 +195,7 @@ function App() {
             <div className="selection-bar" role="region" aria-label="Selected packages">
               <span>{pickedPackages.length} selected</span>
               <CopyButton text={scriptFor(pickedPackages)} label="Copy adb commands" />
+              <CopyButton text={restoreScriptFor(pickedPackages)} label="Copy restore commands" className="secondary" />
               <button type="button" className="copy-button secondary"
                 onClick={() => downloadText(listFileFor(pickedPackages), 'bloatware-list.txt')}>
                 Download list for --remove-file
