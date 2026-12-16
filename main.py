@@ -50,6 +50,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     batch.add_argument("--allow-caution", action="store_true", help="also remove packages marked CAUTION")
     batch.add_argument("--allow-dangerous", action="store_true", help="also remove packages marked DANGEROUS")
     batch.add_argument("--yes", "-y", action="store_true", help="don't ask for confirmation")
+    restore = parser.add_argument_group("putting removed packages back without the menus")
+    restore.add_argument("--restore", metavar="PKGS", help="comma-separated package names to restore")
+    restore.add_argument("--restore-file", metavar="FILE", help="file with package names, in any format --remove-file takes")
+    restore.add_argument("--restore-all", action="store_true",
+                         help="restore everything this tool has removed from the connected phone")
     return parser.parse_args(argv)
 
 
@@ -148,6 +153,44 @@ def run_batch(args, detector, device_info, remover) -> int:
     return 0
 
 
+def run_restore(args, detector, device_info, remover) -> int:
+    """--restore / --restore-file / --restore-all. Returns the process exit code."""
+    from core.batch import PackageListError, parse_package_text, read_package_list
+
+    if remover is None:
+        brand_label = (device_info.get('manufacturer') or 'Generic').title()
+        remover = GenericRemover(brand_label, test_mode=args.test)
+    remover.test_mode = remover.test_mode or args.test
+    remover.configure_adb(detector.adb_path, detector.device_serial)
+
+    try:
+        packages = parse_package_text(args.restore.replace(",", " ")) if args.restore else []
+        if args.restore_file:
+            packages += [p for p in read_package_list(args.restore_file) if p not in packages]
+    except PackageListError as exc:
+        print(exc)
+        return 2
+    if args.restore_all:
+        history = [e['package'] for e in remover.history.for_device(remover.device_serial)]
+        if not history:
+            print("No removals recorded for this phone.")
+        packages += [p for p in history if p not in packages]
+    if not packages:
+        if not args.restore_all:
+            print("No package names found.")
+            return 2
+        return 0
+
+    # Restoring only puts back apps that are still on the system image, so
+    # it doesn't need the risk checks or a confirmation.
+    failed = [pkg for pkg in packages if not remover.restore_package(pkg)]
+    print(f"Restored {len(packages) - len(failed)} of {len(packages)}.")
+    if failed:
+        print("Not restored: " + ", ".join(failed) + " (not on this phone's system image, or see the log file)")
+        return 1
+    return 0
+
+
 def main():
     args = parse_args(sys.argv[1:])
 
@@ -202,6 +245,9 @@ def main():
 
     if args.remove or args.remove_file:
         sys.exit(run_batch(args, detector, device_info, remover))
+
+    if args.restore or args.restore_file or args.restore_all:
+        sys.exit(run_restore(args, detector, device_info, remover))
 
     if not remover:
         # No curated list for this brand, but the generic modes still work.

@@ -60,6 +60,7 @@ Options:
 
 - `--report` prints how many listed apps are installed, split by risk, and exits without changing anything. `--report phone.md` or `--report phone.json` also saves the full list. Packages are matched against every brand's list, since apps like Facebook and Netflix show up on many phones.
 - `--remove com.a,com.b` or `--remove-file list.txt` removes a list without the menus. The file can be plain package names, a script copied from the web explorer, or a backup `.json` this tool wrote, so you can repeat one phone's cleanup on another. Packages that aren't installed are skipped, CAUTION and DANGEROUS ones need `--allow-caution` / `--allow-dangerous`, and a few core system packages are never removed. Add `--yes` to skip the confirmation (required when not running in a terminal). The exit code is 0 on success, 1 if a removal failed and 2 for bad input.
+- `--restore com.a,com.b`, `--restore-file list.txt` or `--restore-all` puts packages back the same way. `--restore-all` restores everything this tool has removed from the connected phone. Only apps that are still on the phone's system image can come back.
 - `--test` runs without a phone and makes no changes. Add `--brand xiaomi` (or `--brand generic`) to try another brand's list.
 - `--wifi`, `--wifi-endpoint`, `--wifi-pair`, `--wifi-code` and `--enable-tcpip` connect over Wi-Fi. See [WIFI_ADB_GUIDE.md](WIFI_ADB_GUIDE.md).
 

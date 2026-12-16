@@ -85,3 +85,15 @@ class CliTests(unittest.TestCase):
     def test_bad_input_exits_two(self) -> None:
         self.assertEqual(self.run_cli("--remove", "nonsense", "--yes").returncode, 2)
         self.assertEqual(self.run_cli("--remove-file", "/nope/list.txt", "--yes").returncode, 2)
+
+    def test_restore(self) -> None:
+        res = self.run_cli("--restore", "com.facebook.katana, com.samsung.android.spay")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn("Would restore package: com.facebook.katana", res.stdout)
+        self.assertIn("Would restore package: com.samsung.android.spay", res.stdout)
+        self.assertIn("Restored 2 of 2", res.stdout)
+        self.assertEqual(self.run_cli("--restore", "nonsense").returncode, 2)
+        res = self.run_cli("--restore-all")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn("No removals recorded", res.stdout)
+
