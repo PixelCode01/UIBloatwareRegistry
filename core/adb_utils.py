@@ -116,6 +116,10 @@ def _iter_adb_candidates(preferred: Optional[str] = None) -> Iterable[Path]:
 
 
 def _platform_tools_directory() -> Path:
+    # In the PyInstaller build __file__ is inside a temporary folder that is
+    # deleted on exit, so keep the download next to the executable instead.
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent / "platform-tools"
     return Path(__file__).resolve().parent.parent / "platform-tools"
 
 

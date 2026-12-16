@@ -45,3 +45,17 @@ class ParseDevicesOutputTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlatformToolsLocationTests(unittest.TestCase):
+    def test_frozen_build_keeps_download_next_to_executable(self) -> None:
+        from core import adb_utils
+        with mock.patch.object(adb_utils.sys, "frozen", True, create=True), \
+             mock.patch.object(adb_utils.sys, "executable", "/opt/tool/android-bloatware-remover"):
+            self.assertEqual(adb_utils._platform_tools_directory(),
+                             adb_utils.Path("/opt/tool/platform-tools").resolve())
+
+    def test_source_checkout_uses_project_folder(self) -> None:
+        from core import adb_utils
+        expected = adb_utils.Path(adb_utils.__file__).resolve().parent.parent / "platform-tools"
+        self.assertEqual(adb_utils._platform_tools_directory(), expected)
