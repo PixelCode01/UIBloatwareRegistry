@@ -379,7 +379,15 @@ class BloatwareRemover(ABC):
                 'com.facebook.katana': 'Facebook',
                 'com.instagram.android': 'Instagram'
             }
-            app_label = app_names.get(package_name, f"Test App ({package_name.split('.')[-1]})")
+            # no device to ask, so use the registry's description as the label
+            descriptions = {
+                info['name']: info.get('description', '')
+                for package_list in self.packages.get('categories', {}).values()
+                for info in package_list
+            }
+            app_label = (app_names.get(package_name)
+                         or descriptions.get(package_name)
+                         or f"Test App ({package_name.split('.')[-1]})")
             self._app_name_cache[package_name] = app_label
             return app_label
         

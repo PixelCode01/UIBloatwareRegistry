@@ -101,9 +101,9 @@ class DeviceDetector:
             if self.test_mode:
                 print("TEST MODE: Using mock device information")
                 self.device_info = {
-                    'brand': 'test_brand',
-                    'model': 'test_model',
-                    'manufacturer': 'test_manufacturer',
+                    'brand': 'samsung',
+                    'model': 'SM-A546B (sample)',
+                    'manufacturer': 'samsung',
                     'detected_brand': 'samsung'
                 }
                 self.device_serial = None
