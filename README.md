@@ -9,6 +9,10 @@ Other phones work too. Without a list you can still go through every installed a
 
 You can browse all the lists in the [web explorer](https://pixelcode01.github.io/UIBloatwareRegistry/).
 
+![Checking a phone with --report, then going through packages one by one](docs/demo.gif)
+
+![Web explorer filtered to Samsung, safe, "facebook"](docs/explorer.png)
+
 ## Quick start
 
 1. Turn on USB debugging: Settings → About phone → tap Build number 7 times, then Settings → Developer options → USB debugging.
