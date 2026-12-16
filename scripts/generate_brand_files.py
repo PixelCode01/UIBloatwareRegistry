@@ -213,10 +213,8 @@ def generate_markdown(brand: str, brand_data: Dict, packages_by_category: Dict, 
     lines = []
     lines.append(f"# {brand_name} Bloatware Package List")
     lines.append("")
-    lines.append(f"This document contains a comprehensive list of bloatware packages found on {brand_name} devices.")
-    lines.append("Each package is categorized by risk level and includes descriptions to help you make informed removal decisions.")
-    lines.append("")
-    lines.append("**Auto-generated from packages_registry.json**")
+    lines.append(f"Preinstalled packages found on {brand_name} phones, grouped by category and risk.")
+    lines.append("Generated from `packages_registry.json`; edit that file, not this one.")
     lines.append("")
     lines.append("## Risk Levels")
     lines.append("- **SAFE**: Can be removed without affecting core functionality")

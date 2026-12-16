@@ -1,9 +1,7 @@
 # Lenovo Bloatware Package List
 
-This document contains a comprehensive list of bloatware packages found on Lenovo devices.
-Each package is categorized by risk level and includes descriptions to help you make informed removal decisions.
-
-**Auto-generated from packages_registry.json**
+Preinstalled packages found on Lenovo phones, grouped by category and risk.
+Generated from `packages_registry.json`; edit that file, not this one.
 
 ## Risk Levels
 - **SAFE**: Can be removed without affecting core functionality

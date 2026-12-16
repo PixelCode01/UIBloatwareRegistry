@@ -1,103 +1,30 @@
-# Security Information
+# Security
 
-## Windows Defender False Positives
+## Windows Defender warnings
 
-### Why does Windows Defender flag this as a virus?
+Windows Defender and some other antivirus tools flag the Windows release. The executable is built with PyInstaller, which packs Python and the program into one unsigned file, and antivirus heuristics often treat files like that as suspicious. It's a false positive, but you don't have to take that on trust:
 
-This is a **false positive** that commonly occurs with PyInstaller executables. Here's why:
+- Each release has a `HASHES.md` with SHA-256 hashes. Compare with `Get-FileHash -Algorithm SHA256 android-bloatware-remover-windows.exe`.
+- The release is built by the public "Build and Release" GitHub Actions workflow from the tagged source, so you can read exactly what went into it.
+- You can upload the file to VirusTotal to see what other scanners say.
+- Or skip the executable: run `python main.py` from a clone, or build it yourself with `pip install -r requirements-build.txt` and `python scripts/build_exe.py`.
 
-1. **PyInstaller behavior**: PyInstaller bundles Python and all dependencies into a single executable, which can trigger heuristic detection
-2. **Unsigned executable**: The executable isn't code-signed with a certificate, making Windows more suspicious
-3. **ADB interaction**: The tool interacts with ADB (Android Debug Bridge), which antivirus software may flag as suspicious
-4. **New executable**: Windows Defender is more likely to flag new, uncommon executables
+If you trust the file and Defender blocks it, add an exclusion for it under Windows Security > Virus & threat protection > Manage settings > Exclusions.
 
-### Is it actually safe?
+## What the tool does
 
-**Yes, it's completely safe.** Here's how you can verify:
+It sends nothing anywhere. The only download it ever does is Google's Android platform tools (from `dl.google.com`), and only when it can't find `adb` on your computer. On the phone it uses:
 
-1. **Source code is open**: All source code is available in this repository for inspection
-2. **Build process is transparent**: GitHub Actions builds are public and auditable
-3. **No network activity**: The tool only communicates with your connected Android device via ADB
-4. **No system modifications**: Only removes apps you explicitly select
-
-### How to use safely
-
-#### Option 1: Add Windows Defender Exception
-1. Open Windows Security
-2. Go to "Virus & threat protection"
-3. Click "Manage settings" under "Virus & threat protection settings"
-4. Click "Add or remove exclusions"
-5. Add the downloaded executable file
-
-#### Option 2: Use Python Source (Recommended for paranoid users)
-Instead of the executable, run from source:
 ```bash
-git clone https://github.com/PixelCode01/UIBloatwareRegistry.git
-cd UIBloatwareRegistry
-python main.py
+adb devices
+adb shell getprop ro.product.brand
+adb shell pm list packages --user 0
+adb shell pm uninstall --user 0 <package>          # remove for your user
+adb shell cmd package install-existing <package>   # restore
 ```
 
-#### Option 3: Build Your Own Executable
-```bash
-git clone https://github.com/PixelCode01/UIBloatwareRegistry.git
-cd UIBloatwareRegistry
-pip install -r requirements-build.txt
-python scripts/build_exe.py
-```
+On your computer it writes a log file, `removed_packages.json` and any backup files you ask for, all in the folder you run it from.
 
-### Verification Steps
+## Reporting a vulnerability
 
-1. **Check file hash**: Compare with hashes provided in releases
-2. **Scan with multiple engines**: Use VirusTotal.com to scan with 60+ antivirus engines
-3. **Review source code**: Inspect the code before running
-4. **Test in VM**: Run in a virtual machine first if concerned
-
-## Reporting Security Issues
-
-If you find a legitimate security issue, please:
-
-1. **Do NOT** open a public issue
-2. Email security concerns to the repository owner
-3. Provide detailed information about the vulnerability
-4. Allow time for the issue to be addressed before public disclosure
-
-## Code Signing
-
-We are working on implementing code signing to reduce false positives. This requires:
-- Purchasing a code signing certificate
-- Setting up automated signing in the build process
-- Establishing trust with certificate authorities
-
-## Best Practices for Users
-
-1. **Always download from official releases**: Only download from GitHub releases page
-2. **Verify checksums**: Compare file hashes when provided
-3. **Use test mode first**: Run with `--test` flag to verify functionality
-4. **Keep backups**: Always backup your device before removing apps
-5. **Review what you're removing**: Understand each package before removal
-
-## Technical Details
-
-### What the tool does:
-- Connects to Android devices via ADB
-- Lists installed packages
-- Removes selected packages using `adb shell pm uninstall`
-- Creates backup files locally
-- Logs operations for troubleshooting
-
-### What the tool does NOT do:
-- Access the internet (except for ADB communication)
-- Modify system files on your computer
-- Install anything on your computer
-- Send data to external servers
-- Access personal files or data
-
-### ADB Commands Used:
-```bash
-adb devices                           # List connected devices
-adb shell getprop ro.product.brand    # Get device brand
-adb shell pm list packages            # List installed packages
-adb shell pm uninstall --user 0 <pkg> # Remove package
-```
-
-All commands are standard ADB operations used by Android developers worldwide.
+Please don't open a public issue for a security problem. Use **Report a vulnerability** on the repository's Security tab if it's available, or open an issue asking for a private contact without including the details.

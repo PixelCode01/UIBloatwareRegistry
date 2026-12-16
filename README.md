@@ -16,7 +16,7 @@ You can browse all the lists in the [web explorer](https://pixelcode01.github.io
    `android-bloatware-remover-windows.exe`, `android-bloatware-remover-linux` or `android-bloatware-remover-macos`.
 3. Plug in the phone, run the file and accept the debugging prompt on the phone.
 
-The tool needs `adb`. If it can't find it, put the `platform-tools` folder next to the executable or set `ADB_PATH` to the full path of `adb`.
+The tool needs `adb`. If it can't find one, it downloads Google's platform tools into a `platform-tools` folder next to the program. To use your own, put it on your PATH or set `ADB_PATH` to the full path of `adb`.
 
 Windows Defender sometimes flags PyInstaller builds. That's a false positive; [SECURITY.md](SECURITY.md) explains how to check the file, or you can run from source instead.
 
@@ -72,7 +72,7 @@ A factory reset also brings everything back, and some apps return after system u
 
 ### Without a computer (Shizuku)
 
-Each brand folder has a shell script, for example `Samsung/samsung_remover.sh`. Install [Shizuku](https://github.com/RikkaApps/Shizuku/releases), then run the script from a terminal app that works with it. [Honor/SHIZUKU_USAGE.md](Honor/SHIZUKU_USAGE.md) has the setup steps; they're the same for every brand.
+Each brand folder has a shell script, for example `Samsung/samsung_remover.sh`. Install [Shizuku](https://github.com/RikkaApps/Shizuku/releases), then run the script from a terminal app that works with it. [SHIZUKU.md](SHIZUKU.md) has the setup steps.
 
 ## Before you remove things
 
