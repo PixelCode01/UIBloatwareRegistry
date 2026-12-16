@@ -87,9 +87,13 @@ class BloatwareRemover(ABC):
             logger.setLevel(logging.INFO)
             logger.propagate = False
             formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
+            # The menus already print progress, so the console only gets
+            # warnings and errors; the log file keeps everything.
+            console = logging.StreamHandler()
+            console.setLevel(logging.WARNING)
             for handler in (
                 logging.FileHandler(f'{self.brand.lower()}_removal.log', delay=True),
-                logging.StreamHandler(),
+                console,
             ):
                 handler.setFormatter(formatter)
                 logger.addHandler(handler)
