@@ -37,7 +37,7 @@ The tool detects the phone's brand and shows a menu:
 1. **Interactive** - goes through the known bloatware for your brand one package at a time
 2. **All apps** - lists everything installed with its risk level, you pick by number (`1,3,5-8`)
 3. **Manual** - search by package name (`com.facebook.katana`) or app name (`facebook`)
-4. **Remove all** - removes the whole list for your brand at once
+4. **Remove all** - removes every installed SAFE package on your brand's list, and CAUTION ones if you say so. DANGEROUS packages are never removed in bulk
 5. **Restore** - puts back apps you removed earlier
 
 ```

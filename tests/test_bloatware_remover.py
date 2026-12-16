@@ -135,3 +135,46 @@ class UninstallAndRestoreTests(unittest.TestCase):
              mock.patch("builtins.print"):
             self.remover.restore_removed_packages()
         self.assertEqual(sorted(c.args[0] for c in restore.call_args_list), ["com.a", "com.b"])
+
+
+class BulkRemovalTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.remover = GenericRemover("Test")
+        self.remover.packages = {'categories': {
+            'social': [
+                {'name': 'com.safe.a', 'risk': 'safe'},
+                {'name': 'com.caution.b', 'risk': 'caution'},
+                {'name': 'com.danger.c', 'risk': 'dangerous'},
+                {'name': 'com.safe.missing', 'risk': 'safe'},
+            ],
+            'other': [{'name': 'com.safe.a', 'risk': 'safe'}],
+        }}
+        self.installed = ['com.safe.a', 'com.caution.b', 'com.danger.c', 'com.user.app']
+
+    def test_safe_only_skips_caution_dangerous_and_missing(self) -> None:
+        result = self.remover.bulk_removal_candidates(self.installed, include_caution=False)
+        self.assertEqual(result['remove'], ['com.safe.a'])
+        self.assertEqual(result['skipped_caution'], ['com.caution.b'])
+        self.assertEqual(result['skipped_dangerous'], ['com.danger.c'])
+
+    def test_caution_included_on_request_but_never_dangerous(self) -> None:
+        result = self.remover.bulk_removal_candidates(self.installed, include_caution=True)
+        self.assertEqual(result['remove'], ['com.safe.a', 'com.caution.b'])
+        self.assertEqual(result['skipped_dangerous'], ['com.danger.c'])
+
+    def run_menu(self, answers):
+        with mock.patch.object(self.remover, "check_device_connection", return_value=True), \
+             mock.patch.object(self.remover, "get_installed_packages", return_value=self.installed), \
+             mock.patch.object(self.remover, "remove_packages") as remove, \
+             mock.patch("builtins.input", side_effect=answers), \
+             mock.patch("builtins.print"):
+            self.remover.remove_all_listed()
+        return remove
+
+    def test_menu_removes_selection_after_confirmation(self) -> None:
+        remove = self.run_menu(["y", "n", "yes"])
+        remove.assert_called_once_with(['com.safe.a', 'com.caution.b'], skip_connection_check=True)
+
+    def test_menu_cancel(self) -> None:
+        remove = self.run_menu(["n", "n", "no"])
+        remove.assert_not_called()

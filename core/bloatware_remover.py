@@ -640,6 +640,64 @@ class BloatwareRemover(ABC):
         elif self.test_mode:
             print("No actual changes were made - this was a test run")
     
+    def bulk_removal_candidates(self, installed: List[str], include_caution: bool) -> Dict[str, List[str]]:
+        """Split the listed packages that are installed by risk.
+
+        Returns {'remove': [...], 'skipped_dangerous': [...], 'skipped_caution': [...]}.
+        Dangerous packages are never removed in bulk.
+        """
+        installed_set = set(installed)
+        result = {'remove': [], 'skipped_caution': [], 'skipped_dangerous': []}
+        seen = set()
+        for package_list in self.packages.get('categories', {}).values():
+            for info in package_list:
+                name = info['name']
+                if name in seen or name not in installed_set or name in CORE_SYSTEM_PACKAGES:
+                    continue
+                seen.add(name)
+                risk = info.get('risk', 'caution')
+                if risk == 'safe' or (risk == 'caution' and include_caution):
+                    result['remove'].append(name)
+                elif risk == 'caution':
+                    result['skipped_caution'].append(name)
+                else:
+                    result['skipped_dangerous'].append(name)
+        return result
+
+    def remove_all_listed(self) -> None:
+        """Remove every installed SAFE package on the brand list, and CAUTION ones if asked."""
+        if not self.check_device_connection():
+            return
+        installed = self.get_installed_packages()
+        if not installed:
+            print("Could not read the installed packages.")
+            return
+
+        safe_only = self.bulk_removal_candidates(installed, include_caution=False)
+        n_safe = len(safe_only['remove'])
+        n_caution = len(safe_only['skipped_caution'])
+        n_dangerous = len(safe_only['skipped_dangerous'])
+        print(f"Installed from the {self.brand} list: {n_safe} safe, {n_caution} caution, {n_dangerous} dangerous.")
+        if n_dangerous:
+            print("Dangerous packages are never removed in bulk. Pick them one by one in option 1 or 2 if you need to.")
+
+        include_caution = False
+        if n_caution:
+            include_caution = input("Also remove the CAUTION packages? (y/N): ").lower().strip() == 'y'
+        packages = self.bulk_removal_candidates(installed, include_caution)['remove']
+        if not packages:
+            print("Nothing to remove.")
+            return
+
+        mode_text = "TEST MODE: " if self.test_mode else ""
+        print(f"{mode_text}{len(packages)} packages will be removed.")
+        if input("Create backup before removal? (y/n): ").lower().strip() == 'y':
+            self.backup_packages(packages)
+        if input("Type 'yes' to remove them: ").lower().strip() != 'yes':
+            print("Operation cancelled.")
+            return
+        self.remove_packages(packages, skip_connection_check=True)
+
     def _get_all_packages(self) -> List[str]:
         all_packages = []
         categories = self.packages.get('categories', {})

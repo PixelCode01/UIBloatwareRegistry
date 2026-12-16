@@ -166,7 +166,7 @@ def main():
     print("1. Interactive removal (recommended for beginners)")
     print("2. List all apps and select what to remove")
     print("3. Manually remove by package or app name")
-    print("4. Remove all configured packages (advanced users)")
+    print("4. Remove all safe packages on the list (caution ones optional)")
     print("5. Restore removed apps")
     print("6. Exit")
     
@@ -186,18 +186,7 @@ def main():
             remover.manual_package_removal()
             break
         elif choice == '4':
-            warning_text = "TEST MODE: This will simulate removing" if args.test else "WARNING: This will remove"
-            print(f"{warning_text} ALL configured bloatware packages.")
-            if not args.test:
-                print("This action cannot be easily undone.")
-            
-            confirm_text = "yes" if not args.test else "y"
-            confirm = input(f"Are you sure you want to continue? (type '{confirm_text}' to confirm): ")
-            
-            if (args.test and confirm.lower() == 'y') or (not args.test and confirm.lower() == 'yes'):
-                remover.remove_packages()
-            else:
-                print("Operation cancelled.")
+            remover.remove_all_listed()
             break
         elif choice == '5':
             remover.restore_removed_packages()
