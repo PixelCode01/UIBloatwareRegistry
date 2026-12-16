@@ -42,6 +42,14 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         default=DEFAULT_TCPIP_PORT,
         help=f"Port to use when enabling TCP/IP mode (default {DEFAULT_TCPIP_PORT})"
     )
+    batch = parser.add_argument_group("removing a list of packages without the menus")
+    batch.add_argument("--remove", metavar="PKGS", help="comma-separated package names to remove")
+    batch.add_argument("--remove-file", metavar="FILE",
+                       help="file with package names: a plain list, a script copied from the web explorer, "
+                            "or a backup .json written by this tool")
+    batch.add_argument("--allow-caution", action="store_true", help="also remove packages marked CAUTION")
+    batch.add_argument("--allow-dangerous", action="store_true", help="also remove packages marked DANGEROUS")
+    batch.add_argument("--yes", "-y", action="store_true", help="don't ask for confirmation")
     return parser.parse_args(argv)
 
 
@@ -88,6 +96,56 @@ def run_report(args, detector, device_info, remover) -> None:
     if args.report != '-':
         write_report(report, args.report)
         print(f"\nReport saved to {args.report}")
+
+
+def run_batch(args, detector, device_info, remover) -> int:
+    """--remove / --remove-file. Returns the process exit code."""
+    from core.batch import PackageListError, describe_plan, parse_package_text, plan_removal, read_package_list, risk_lookup
+    from core.bloatware_remover import CORE_SYSTEM_PACKAGES
+
+    try:
+        packages = parse_package_text(args.remove.replace(",", " ")) if args.remove else []
+        if args.remove_file:
+            packages += [p for p in read_package_list(args.remove_file) if p not in packages]
+    except PackageListError as exc:
+        print(exc)
+        return 2
+    if not packages:
+        print("No package names found.")
+        return 2
+
+    if remover is None:
+        brand_label = (device_info.get('manufacturer') or 'Generic').title()
+        remover = GenericRemover(brand_label, test_mode=args.test)
+    remover.test_mode = remover.test_mode or args.test
+    remover.configure_adb(detector.adb_path, detector.device_serial)
+
+    installed = remover.get_installed_packages()
+    if args.test:
+        installed = sorted(set(installed) | set(packages))  # no phone: pretend everything given is installed
+    if not installed:
+        print("Couldn't read the installed packages.")
+        return 1
+
+    plan = plan_removal(packages, installed, risk_lookup(PackageRegistry().registry_data),
+                        CORE_SYSTEM_PACKAGES, args.allow_caution, args.allow_dangerous)
+    print("\n".join(describe_plan(plan)))
+    if not plan["remove"]:
+        return 0
+    if not args.yes:
+        if not sys.stdin.isatty():
+            print("Not a terminal: pass --yes to remove without confirmation.")
+            return 2
+        if input("Type 'yes' to remove them: ").strip().lower() != "yes":
+            print("Cancelled.")
+            return 0
+
+    failed = [pkg for pkg in plan["remove"] if not remover.uninstall_package(pkg)]
+    print(f"Removed {len(plan['remove']) - len(failed)} of {len(plan['remove'])}.")
+    if failed:
+        print("Failed: " + ", ".join(failed) + " (details in the log file)")
+        return 1
+    return 0
 
 
 def main():
@@ -141,6 +199,9 @@ def main():
     if args.report:
         run_report(args, detector, device_info, remover)
         return
+
+    if args.remove or args.remove_file:
+        sys.exit(run_batch(args, detector, device_info, remover))
 
     if not remover:
         # No curated list for this brand, but the generic modes still work.
