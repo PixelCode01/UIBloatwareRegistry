@@ -1,16 +1,13 @@
-## What's new
+## What's fixed
 
-**See what's on a phone before removing anything**
-- `--report` lists how many apps from the registry are installed, split into safe, caution and dangerous, then exits without changing anything.
-- `--report phone.md` or `--report phone.json` saves the full list with descriptions.
-- Installed apps are matched against every brand's list, not just the phone's own, since apps like Facebook and Netflix are preinstalled on many brands.
+**Remove all is safer**
+- It used to run the uninstall on every package in your brand's list, including the ones marked dangerous.
+- Now it only removes installed packages marked safe. It shows how many safe, caution and dangerous packages are installed, asks whether to include the caution ones, and offers a backup before it starts.
+- Dangerous packages are never removed in bulk. You can still pick them one by one in interactive mode or the app list.
+- Packages that aren't installed are skipped instead of being counted as failures.
 
-**Interactive mode**
-- Only lists packages that are actually installed, and shows your position (`12/72`).
-- Type `q` to stop going through the list and go straight to the summary.
-
-**Other**
-- Shorter README with a quick start.
+**Quieter output**
+- Log lines no longer repeat every message on screen. The full log is still written to `<brand>_removal.log`.
 
 ## Downloads
 
