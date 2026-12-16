@@ -2,6 +2,7 @@
 
 - `--remove` and `--remove-file` remove a list of packages without the menus, for example a list copied from the web explorer. Caution and dangerous packages are skipped unless you pass `--allow-caution` or `--allow-dangerous`, and it asks before removing unless you pass `--yes`.
 - `--restore`, `--restore-file` and `--restore-all` put packages back without the menus. `--restore-all` restores everything this tool removed from the connected phone.
+- `--remove-safe` removes everything the brand's list marks SAFE (add `--allow-caution` for CAUTION too), with the usual checks and confirmation.
 - Test mode shows a realistic sample device and app names from the registry.
 
 ## What's fixed
