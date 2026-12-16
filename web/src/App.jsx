@@ -4,7 +4,7 @@ import SearchBar from './components/SearchBar';
 import FilterPanel from './components/FilterPanel';
 import PackageCard from './components/PackageCard';
 import CopyButton from './components/CopyButton';
-import { scriptFor } from './lib/commands';
+import { scriptFor, uniquePackages } from './lib/commands';
 import './App.css';
 
 // Search and filters live in the URL so a filtered view can be shared.
@@ -74,6 +74,8 @@ function App() {
     });
   }, [packages, searchQuery, selectedBrands, selectedRisks]);
 
+  const uniqueCount = useMemo(() => uniquePackages(filteredPackages).length, [filteredPackages]);
+
   if (loading) {
     return (
       <div className="app">
@@ -118,7 +120,7 @@ function App() {
             {filteredPackages.length > 0 && (
               <CopyButton
                 text={scriptFor(filteredPackages)}
-                label={`Copy commands for these ${filteredPackages.length}`}
+                label={`Copy commands for ${uniqueCount} package${uniqueCount !== 1 ? 's' : ''}`}
                 className="secondary"
               />
             )}

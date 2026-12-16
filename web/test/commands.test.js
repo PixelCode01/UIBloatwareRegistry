@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { scriptFor, uniquePackages } from '../src/lib/commands.js';
+
+const pkg = (name, brand, risk, description = '') => ({ package: name, brand, risk, description });
+
+test('a package listed by several brands keeps its highest risk', () => {
+  const list = [pkg('com.a', 'Google', 'safe'), pkg('com.a', 'Samsung', 'caution'), pkg('com.b', 'Google', 'safe')];
+  assert.deepEqual(uniquePackages(list).map(p => [p.package, p.risk]), [['com.a', 'caution'], ['com.b', 'safe']]);
+});
+
+test('dangerous packages are commented out in the script', () => {
+  const script = scriptFor([
+    pkg('com.safe', 'Google', 'safe'),
+    pkg('com.risky', 'Google', 'dangerous', 'Breaks the launcher'),
+  ]);
+  const lines = script.trim().split('\n');
+  assert.ok(lines.includes('adb shell pm uninstall --user 0 com.safe'));
+  assert.ok(lines.includes('# adb shell pm uninstall --user 0 com.risky  # DANGEROUS: Breaks the launcher'));
+  assert.ok(lines.some(l => l.startsWith('# Dangerous packages are commented out')));
+});
+
+test('no dangerous note when there is nothing dangerous', () => {
+  assert.ok(!scriptFor([pkg('com.safe', 'Google', 'safe')]).includes('commented out'));
+});
