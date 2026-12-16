@@ -39,6 +39,21 @@ export function scriptFor(packages) {
   return lines.join('\n') + '\n';
 }
 
+// A list for `main.py --remove-file`. Risk notes go after a #, which the
+// CLI ignores; it still asks for --allow-caution / --allow-dangerous itself.
+export function listFileFor(packages) {
+  const lines = [
+    '# Package list from the UI Bloatware Registry explorer',
+    '# Remove with: python main.py --remove-file this-file.txt',
+    '',
+  ];
+  for (const pkg of uniquePackages(packages)) {
+    const note = pkg.risk === 'safe' ? '' : `  # ${pkg.risk.toUpperCase()}: ${pkg.description || ''}`.trimEnd();
+    lines.push(pkg.package + note);
+  }
+  return lines.join('\n') + '\n';
+}
+
 export async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);

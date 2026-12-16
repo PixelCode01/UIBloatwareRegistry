@@ -4,7 +4,7 @@ import SearchBar from './components/SearchBar';
 import FilterPanel from './components/FilterPanel';
 import PackageCard from './components/PackageCard';
 import CopyButton from './components/CopyButton';
-import { scriptFor, uniquePackages } from './lib/commands';
+import { listFileFor, scriptFor, uniquePackages } from './lib/commands';
 import './App.css';
 
 // Search and filters live in the URL so a filtered view can be shared.
@@ -23,6 +23,27 @@ function writeParams({ q, brands, risks }) {
   window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
 }
 
+// Packages picked one by one, kept between visits.
+const PICKED_KEY = 'uibr-picked';
+
+function readPicked() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PICKED_KEY) || '[]');
+    return new Set(Array.isArray(saved) ? saved.filter(name => typeof name === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function downloadText(text, filename) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 function App() {
   const [packages, setPackages] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -31,6 +52,21 @@ function App() {
   const [searchQuery, setSearchQuery] = useState(initial.q);
   const [selectedBrands, setSelectedBrands] = useState(initial.brands);
   const [selectedRisks, setSelectedRisks] = useState(initial.risks);
+  const [picked, setPicked] = useState(readPicked);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PICKED_KEY, JSON.stringify([...picked]));
+    } catch {
+      // private mode or storage full: the selection just isn't kept
+    }
+  }, [picked]);
+
+  const togglePicked = (name) => setPicked(prev => {
+    const next = new Set(prev);
+    next.has(name) ? next.delete(name) : next.add(name);
+    return next;
+  });
 
   useEffect(() => {
     writeParams({ q: searchQuery, brands: selectedBrands, risks: selectedRisks });
@@ -75,6 +111,10 @@ function App() {
   }, [packages, searchQuery, selectedBrands, selectedRisks]);
 
   const uniqueCount = useMemo(() => uniquePackages(filteredPackages).length, [filteredPackages]);
+  const pickedPackages = useMemo(
+    () => uniquePackages(packages.filter(pkg => picked.has(pkg.package))),
+    [packages, picked]
+  );
 
   if (loading) {
     return (
@@ -128,13 +168,32 @@ function App() {
 
           <div className="package-grid">
             {filteredPackages.map((pkg, index) => (
-              <PackageCard key={`${pkg.brand}-${pkg.package}-${index}`} package={pkg} />
+              <PackageCard
+                key={`${pkg.brand}-${pkg.package}-${index}`}
+                package={pkg}
+                selected={picked.has(pkg.package)}
+                onToggle={togglePicked}
+              />
             ))}
           </div>
 
           {filteredPackages.length === 0 && (
             <div className="no-results">
               No packages found matching your criteria.
+            </div>
+          )}
+
+          {pickedPackages.length > 0 && (
+            <div className="selection-bar" role="region" aria-label="Selected packages">
+              <span>{pickedPackages.length} selected</span>
+              <CopyButton text={scriptFor(pickedPackages)} label="Copy adb commands" />
+              <button type="button" className="copy-button secondary"
+                onClick={() => downloadText(listFileFor(pickedPackages), 'bloatware-list.txt')}>
+                Download list for --remove-file
+              </button>
+              <button type="button" className="copy-button secondary" onClick={() => setPicked(new Set())}>
+                Clear
+              </button>
             </div>
           )}
         </div>

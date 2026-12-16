@@ -85,3 +85,23 @@
     grid-template-columns: 1fr;
   }
 }
+
+.selection-bar {
+  position: sticky;
+  bottom: 1rem;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+}
+
+.selection-bar span {
+  margin-right: auto;
+}

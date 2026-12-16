@@ -23,3 +23,14 @@ test('dangerous packages are commented out in the script', () => {
 test('no dangerous note when there is nothing dangerous', () => {
   assert.ok(!scriptFor([pkg('com.safe', 'Google', 'safe')]).includes('commented out'));
 });
+
+test('list file works with --remove-file: one package per line, notes after #', async () => {
+  const { listFileFor } = await import('../src/lib/commands.js');
+  const text = listFileFor([
+    pkg('com.a', 'Google', 'safe'),
+    pkg('com.b', 'Samsung', 'caution', 'Samsung Pay'),
+    pkg('com.a', 'Xiaomi', 'dangerous', 'Core service'),
+  ]);
+  const body = text.split('\n').filter(l => l && !l.startsWith('#'));
+  assert.deepEqual(body, ['com.a  # DANGEROUS: Core service', 'com.b  # CAUTION: Samsung Pay']);
+});

@@ -7,7 +7,7 @@ Package lists: Samsung, Xiaomi/Redmi/POCO, Oppo, Vivo/iQOO, Realme, Tecno, OnePl
 
 Other phones work too. Without a list you can still go through every installed app and pick what to remove, or remove a package by name.
 
-You can browse all the lists in the [web explorer](https://pixelcode01.github.io/UIBloatwareRegistry/).
+You can browse all the lists in the [web explorer](https://pixelcode01.github.io/UIBloatwareRegistry/). Tick the packages you want gone and download them as a list for `--remove-file`, or copy the adb commands.
 
 ![Checking a phone with --report, then going through packages one by one](docs/demo.gif)
 
