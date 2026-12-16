@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:49:04.810637+00:00",
+  "generated_at": "2026-12-16T18:30:08.153448+00:00",
   "package_count": 785,
   "brands": [
     "Asus",
@@ -222,8 +222,8 @@
       "platform": "Asus",
       "package": "com.netflix.partner.activation",
       "description": "Netflix activation",
-      "risk": "caution",
-      "risk_score": 2,
+      "risk": "safe",
+      "risk_score": 1,
       "category": "Preloads",
       "category_slug": "preloads",
       "category_group": "oem_tool"
@@ -1707,8 +1707,8 @@
       "platform": "Infinix",
       "package": "com.transsion.calculator",
       "description": "Palm Calculator",
-      "risk": "safe",
-      "risk_score": 1,
+      "risk": "caution",
+      "risk_score": 2,
       "category": "Ads",
       "category_slug": "ads",
       "category_group": "adware"
@@ -2026,8 +2026,8 @@
       "platform": "Infinix",
       "package": "com.transsion.soundrecorder",
       "description": "Sound recorder",
-      "risk": "safe",
-      "risk_score": 1,
+      "risk": "caution",
+      "risk_score": 2,
       "category": "Transsion Apps",
       "category_slug": "transsion_apps",
       "category_group": "oem_tool"
@@ -4457,8 +4457,8 @@
       "platform": "Oppo",
       "package": "com.coloros.backuprestore",
       "description": "Backup & Restore",
-      "risk": "safe",
-      "risk_score": 1,
+      "risk": "caution",
+      "risk_score": 2,
       "category": "System Apps",
       "category_slug": "system_apps",
       "category_group": "oem_tool"
@@ -4468,8 +4468,8 @@
       "platform": "Oppo",
       "package": "com.coloros.calculator",
       "description": "Calculator",
-      "risk": "safe",
-      "risk_score": 1,
+      "risk": "caution",
+      "risk_score": 2,
       "category": "System Apps",
       "category_slug": "system_apps",
       "category_group": "oem_tool"
@@ -4512,8 +4512,8 @@
       "platform": "Oppo",
       "package": "com.coloros.floatassistant",
       "description": "Assistive Ball",
-      "risk": "safe",
-      "risk_score": 1,
+      "risk": "caution",
+      "risk_score": 2,
       "category": "System Apps",
       "category_slug": "system_apps",
       "category_group": "oem_tool"
@@ -4556,8 +4556,8 @@
       "platform": "Oppo",
       "package": "com.coloros.phonemanager",
       "description": "Phone Manager",
-      "risk": "safe",
-      "risk_score": 1,
+      "risk": "caution",
+      "risk_score": 2,
       "category": "System Apps",
       "category_slug": "system_apps",
       "category_group": "oem_tool"
@@ -5370,8 +5370,8 @@
       "platform": "Realme",
       "package": "com.coloros.compass2",
       "description": "Compass application",
-      "risk": "safe",
-      "risk_score": 1,
+      "risk": "caution",
+      "risk_score": 2,
       "category": "Realme Safe",
       "category_slug": "realme_safe",
       "category_group": "oem_tool"
@@ -5777,8 +5777,8 @@
       "platform": "Samsung",
       "package": "com.google.android.youtube",
       "description": "YouTube",
-      "risk": "caution",
-      "risk_score": 2,
+      "risk": "safe",
+      "risk_score": 1,
       "category": "Google Apps",
       "category_slug": "google_apps",
       "category_group": "telemetry"
@@ -8164,8 +8164,8 @@
       "platform": "Xiaomi",
       "package": "com.google.android.youtube",
       "description": "YouTube",
-      "risk": "caution",
-      "risk_score": 2,
+      "risk": "safe",
+      "risk_score": 1,
       "category": "Google Apps",
       "category_slug": "google_apps",
       "category_group": "oem_tool"

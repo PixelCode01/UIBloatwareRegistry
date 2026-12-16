@@ -28,6 +28,7 @@ SAFE_PACKAGES="
 com.asus.filemanager:Asus File Manager
 com.facebook.katana:Facebook client
 com.instagram.android:Instagram client
+com.netflix.partner.activation:Netflix activation
 com.asus.tips:Tips
 com.asus.ia.asusapp:MyASUS
 com.asus.weathertime:Weather & clock widget
@@ -49,7 +50,6 @@ com.asus.loguploaderproxy:Log uploader proxy
 CAUTION_PACKAGES="
 com.asus.launcher:ZenUI launcher
 com.asus.mobilemanager:Mobile Manager optimizer
-com.netflix.partner.activation:Netflix activation
 com.asus.screenrecorder:Screen recorder
 com.asus.deskclock:Clock
 "

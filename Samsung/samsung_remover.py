@@ -82,7 +82,7 @@ class SamsungRemover(BloatwareRemover):
                     {"name": "com.google.android.apps.photos", "description": "Google Photos", "risk": "safe"},
                     {"name": "com.google.android.gm", "description": "Gmail", "risk": "caution"},
                     {"name": "com.google.android.music", "description": "Google Play Music", "risk": "safe"},
-                    {"name": "com.google.android.youtube", "description": "YouTube", "risk": "caution"},
+                    {"name": "com.google.android.youtube", "description": "YouTube", "risk": "safe"},
                 ],
                 "telemetry": [
                     {"name": "com.samsung.android.rubin.app", "description": "Customization Service (usage tracking)", "risk": "safe"},

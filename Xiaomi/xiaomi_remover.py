@@ -58,7 +58,7 @@ class XiaomiRemover(BloatwareRemover):
                     {"name": "com.google.android.apps.meetings", "description": "Google Meet", "risk": "safe"},
                     {"name": "com.google.android.gm", "description": "Gmail", "risk": "caution"},
                     {"name": "com.google.android.music", "description": "Google Play Music", "risk": "safe"},
-                    {"name": "com.google.android.youtube", "description": "YouTube", "risk": "caution"},
+                    {"name": "com.google.android.youtube", "description": "YouTube", "risk": "safe"},
                 ],
                 "telemetry": [
                     {"name": "com.miui.analytics", "description": "MIUI Analytics", "risk": "safe"},

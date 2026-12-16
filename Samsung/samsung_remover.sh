@@ -68,6 +68,7 @@ com.att.myWireless:myAT&T
 com.google.android.apps.docs:Google Docs
 com.google.android.apps.photos:Google Photos
 com.google.android.music:Google Play Music
+com.google.android.youtube:YouTube
 com.samsung.android.rubin.app:Customization Service (usage tracking)
 com.facebook.appmanager:Facebook App Manager
 com.facebook.services:Facebook Services
@@ -96,7 +97,6 @@ com.samsung.android.samsungpass:Samsung Pass
 com.samsung.vvm:Visual Voicemail
 com.google.android.apps.maps:Google Maps
 com.google.android.gm:Gmail
-com.google.android.youtube:YouTube
 com.samsung.android.dqagent:Device quality agent
 "
 

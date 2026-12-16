@@ -332,7 +332,7 @@
             {
               "name": "com.google.android.youtube",
               "description": "YouTube",
-              "risk": "caution"
+              "risk": "safe"
             }
           ]
         },
@@ -631,7 +631,7 @@
             {
               "name": "com.google.android.youtube",
               "description": "YouTube",
-              "risk": "caution"
+              "risk": "safe"
             }
           ]
         },
@@ -784,7 +784,7 @@
             {
               "name": "com.coloros.backuprestore",
               "description": "Backup & Restore",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.coloros.oshare",
@@ -794,7 +794,7 @@
             {
               "name": "com.coloros.calculator",
               "description": "Calculator",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.coloros.weather2",
@@ -824,7 +824,7 @@
             {
               "name": "com.coloros.floatassistant",
               "description": "Assistive Ball",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.coloros.ocrscanner",
@@ -834,7 +834,7 @@
             {
               "name": "com.coloros.phonemanager",
               "description": "Phone Manager",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.oplus.games",
@@ -1495,7 +1495,7 @@
             {
               "name": "com.coloros.compass2",
               "description": "Compass application",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.coloros.focusmode",
@@ -4021,7 +4021,7 @@
             {
               "name": "com.netflix.partner.activation",
               "description": "Netflix activation",
-              "risk": "caution"
+              "risk": "safe"
             }
           ]
         },
@@ -4360,7 +4360,7 @@
             {
               "name": "com.transsion.calculator",
               "description": "Palm Calculator",
-              "risk": "safe"
+              "risk": "caution"
             }
           ]
         },
@@ -4441,7 +4441,7 @@
             {
               "name": "com.transsion.soundrecorder",
               "description": "Sound recorder",
-              "risk": "safe"
+              "risk": "caution"
             },
             {
               "name": "com.transsion.tips",

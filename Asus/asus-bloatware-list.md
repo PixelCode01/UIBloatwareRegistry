@@ -26,8 +26,6 @@ Generated from `packages_registry.json`; edit that file, not this one.
 ### Safe to Remove
 - `com.facebook.katana` - Facebook client
 - `com.instagram.android` - Instagram client
-
-### Use Caution
 - `com.netflix.partner.activation` - Netflix activation
 
 ## ASUS Apps

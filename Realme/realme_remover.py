@@ -41,7 +41,7 @@ class RealmeRemover(BloatwareRemover):
                     {"name": "com.coloros.athena", "description": "System optimization service", "risk": "caution"},
                     {"name": "com.coloros.bootreg", "description": "Boot registration service", "risk": "dangerous"},
                     {"name": "com.coloros.childrenspace", "description": "Kids Space mode", "risk": "safe"},
-                    {"name": "com.coloros.compass2", "description": "Compass application", "risk": "safe"},
+                    {"name": "com.coloros.compass2", "description": "Compass application", "risk": "caution"},
                     {"name": "com.coloros.focusmode", "description": "Focus Mode for productivity", "risk": "safe"},
                     {"name": "com.coloros.gamespace", "description": "Game Space", "risk": "safe"},
                     {"name": "com.coloros.gamespaceui", "description": "Game Space UI", "risk": "safe"},

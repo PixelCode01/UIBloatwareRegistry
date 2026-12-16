@@ -22,7 +22,7 @@ class AsusRemover(BloatwareRemover):
                 "preloads": [
                     {"name": "com.facebook.katana", "description": "Facebook client", "risk": "safe"},
                     {"name": "com.instagram.android", "description": "Instagram client", "risk": "safe"},
-                    {"name": "com.netflix.partner.activation", "description": "Netflix activation", "risk": "caution"},
+                    {"name": "com.netflix.partner.activation", "description": "Netflix activation", "risk": "safe"},
                 ],
                 "asus_apps": [
                     {"name": "com.asus.tips", "description": "Tips", "risk": "safe"},

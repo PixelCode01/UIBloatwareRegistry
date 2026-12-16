@@ -106,11 +106,11 @@ Generated from `packages_registry.json`; edit that file, not this one.
 - `com.google.android.apps.docs` - Google Docs
 - `com.google.android.apps.photos` - Google Photos
 - `com.google.android.music` - Google Play Music
+- `com.google.android.youtube` - YouTube
 
 ### Use Caution
 - `com.google.android.apps.maps` - Google Maps
 - `com.google.android.gm` - Gmail
-- `com.google.android.youtube` - YouTube
 
 ## Telemetry & Analytics
 

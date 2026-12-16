@@ -26,7 +26,6 @@ print_header() {
 
 SAFE_PACKAGES="
 com.infinix.xshare:XShare transfer
-com.transsion.calculator:Palm Calculator
 com.transsion.aivoiceassistant:AI voice assistant
 com.transsion.carlcare:Carlcare (service centre app)
 com.transsion.childmode:Kids mode
@@ -39,7 +38,6 @@ com.transsion.magazineservice.xos:Lock screen magazine (XOS)
 com.transsion.manualguide:User manual
 com.transsion.phonemaster:Phone Master (cleaner)
 com.transsion.plat.appupdate:App updater
-com.transsion.soundrecorder:Sound recorder
 com.transsion.tips:Tips
 com.transsion.wezone:WeZone
 com.transsion.aiwallpaper:AI wallpaper
@@ -58,8 +56,10 @@ com.transsion.uxdetector:UX detector
 CAUTION_PACKAGES="
 com.transsion.smartpanel:Smart panel overlay
 com.transsion.phoenix:Phoenix browser
+com.transsion.calculator:Palm Calculator
 com.transsion.fmradio:FM Radio
 com.transsion.smartmessage:Smart message
+com.transsion.soundrecorder:Sound recorder
 com.transsion.calendar:Calendar
 "
 

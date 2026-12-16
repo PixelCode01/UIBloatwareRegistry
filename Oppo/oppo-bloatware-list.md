@@ -23,15 +23,11 @@ Generated from `packages_registry.json`; edit that file, not this one.
 - `com.nearme.gamecenter` - Game Center
 - `com.coloros.gamespaceui` - Game Space
 - `com.coloros.childrenspace` - Kid Space
-- `com.coloros.backuprestore` - Backup & Restore
-- `com.coloros.calculator` - Calculator
 - `com.coloros.video` - Video player
 - `com.oppo.music` - Music
 - `com.oppo.quicksearchbox` - Global search
 - `com.coloros.smartsidebar` - Smart Sidebar
-- `com.coloros.floatassistant` - Assistive Ball
 - `com.coloros.ocrscanner` - Scanner
-- `com.coloros.phonemanager` - Phone Manager
 - `com.oplus.games` - Games
 
 ### Use Caution
@@ -40,7 +36,11 @@ Generated from `packages_registry.json`; edit that file, not this one.
 - `com.coloros.soundrecorder` - Sound Recorder
 - `com.coloros.filemanager` - File Manager
 - `com.coloros.assistantscreen` - Smart Assistant screen
+- `com.coloros.backuprestore` - Backup & Restore
 - `com.coloros.oshare` - OShare
+- `com.coloros.calculator` - Calculator
+- `com.coloros.floatassistant` - Assistive Ball
+- `com.coloros.phonemanager` - Phone Manager
 
 ### Dangerous to Remove
 - `com.coloros.weather2` - Weather

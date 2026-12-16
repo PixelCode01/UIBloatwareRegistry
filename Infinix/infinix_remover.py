@@ -22,7 +22,7 @@ class InfinixRemover(BloatwareRemover):
                     {"name": "com.transsion.phoenix", "description": "Phoenix browser", "risk": "caution"},
                 ],
                 "ads": [
-                    {"name": "com.transsion.calculator", "description": "Palm Calculator", "risk": "safe"},
+                    {"name": "com.transsion.calculator", "description": "Palm Calculator", "risk": "caution"},
                 ],
                 "transsion_apps": [
                     {"name": "com.transsion.aivoiceassistant", "description": "AI voice assistant", "risk": "safe"},
@@ -39,7 +39,7 @@ class InfinixRemover(BloatwareRemover):
                     {"name": "com.transsion.phonemaster", "description": "Phone Master (cleaner)", "risk": "safe"},
                     {"name": "com.transsion.plat.appupdate", "description": "App updater", "risk": "safe"},
                     {"name": "com.transsion.smartmessage", "description": "Smart message", "risk": "caution"},
-                    {"name": "com.transsion.soundrecorder", "description": "Sound recorder", "risk": "safe"},
+                    {"name": "com.transsion.soundrecorder", "description": "Sound recorder", "risk": "caution"},
                     {"name": "com.transsion.tips", "description": "Tips", "risk": "safe"},
                     {"name": "com.transsion.wezone", "description": "WeZone", "risk": "safe"},
                     {"name": "com.transsion.aiwallpaper", "description": "AI wallpaper", "risk": "safe"},

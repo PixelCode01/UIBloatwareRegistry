@@ -60,6 +60,7 @@ com.google.android.apps.docs:Google Docs
 com.google.android.apps.photos:Google Photos
 com.google.android.apps.meetings:Google Meet
 com.google.android.music:Google Play Music
+com.google.android.youtube:YouTube
 com.miui.analytics:MIUI Analytics
 com.miui.msa.global:MIUI System Ads
 com.miui.daemon:MIUI daemon (usage stats)
@@ -76,7 +77,6 @@ com.mi.android.globalFileexplorer:Mi File Manager
 com.milink.service:MiLink (casting)
 com.google.android.apps.maps:Google Maps
 com.google.android.gm:Gmail
-com.google.android.youtube:YouTube
 "
 
 DANGEROUS_PACKAGES="

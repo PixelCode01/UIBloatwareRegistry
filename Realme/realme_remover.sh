@@ -31,7 +31,6 @@ com.android.wallpaperbackup:Wallpaper backup service
 com.caf.fmradio:FM Radio application
 com.coloros.avastofferwall:Avast promotional content
 com.coloros.childrenspace:Kids Space mode
-com.coloros.compass2:Compass application
 com.coloros.focusmode:Focus Mode for productivity
 com.coloros.gamespace:Game Space
 com.coloros.gamespaceui:Game Space UI
@@ -75,6 +74,7 @@ com.android.mms:SMS/MMS messaging
 com.android.mms.service:SMS/MMS service
 com.coloros.activation:Device activation service
 com.coloros.athena:System optimization service
+com.coloros.compass2:Compass application
 com.coloros.oshare:Oppo Share file sharing
 com.coloros.wifibackuprestore:WiFi backup service
 com.coloros.appmanager:App Manager

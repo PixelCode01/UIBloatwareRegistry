@@ -52,7 +52,6 @@ Generated from `packages_registry.json`; edit that file, not this one.
 - `com.caf.fmradio` - FM Radio application
 - `com.coloros.avastofferwall` - Avast promotional content
 - `com.coloros.childrenspace` - Kids Space mode
-- `com.coloros.compass2` - Compass application
 - `com.coloros.focusmode` - Focus Mode for productivity
 - `com.coloros.gamespace` - Game Space
 - `com.coloros.gamespaceui` - Game Space UI
@@ -74,6 +73,7 @@ Generated from `packages_registry.json`; edit that file, not this one.
 ### Use Caution
 - `com.coloros.activation` - Device activation service
 - `com.coloros.athena` - System optimization service
+- `com.coloros.compass2` - Compass application
 - `com.coloros.oshare` - Oppo Share file sharing
 - `com.coloros.wifibackuprestore` - WiFi backup service
 

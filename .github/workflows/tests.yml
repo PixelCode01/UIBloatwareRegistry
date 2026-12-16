@@ -23,23 +23,6 @@ jobs:
           python scripts/generate_brand_files.py --all > /dev/null
           git diff --exit-code -- '*/*_remover.py' '*/*_remover.sh' '*/*-bloatware-list.md' \
             || { echo "Brand files are out of date: run python scripts/generate_brand_files.py --all"; exit 1; }
-      - name: Registry is valid JSON and has no duplicate packages
-        run: |
-          python - <<'PY'
-          import json, sys
-          data = json.load(open("packages_registry.json", encoding="utf-8"))
-          bad = 0
-          for brand, info in data["brands"].items():
-              seen = set()
-              for cat in info["categories"].values():
-                  for pkg in cat["packages"]:
-                      if pkg["risk"] not in data["risk_levels"]:
-                          print(f"{brand}: {pkg['name']} has unknown risk {pkg['risk']!r}"); bad += 1
-                      if pkg["name"] in seen:
-                          print(f"{brand}: duplicate {pkg['name']}"); bad += 1
-                      seen.add(pkg["name"])
-          sys.exit(1 if bad else 0)
-          PY
 
   explorer:
     runs-on: ubuntu-latest

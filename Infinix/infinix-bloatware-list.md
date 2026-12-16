@@ -29,7 +29,7 @@ Generated from `packages_registry.json`; edit that file, not this one.
 
 *Ads applications*
 
-### Safe to Remove
+### Use Caution
 - `com.transsion.calculator` - Palm Calculator
 
 ## Transsion Apps
@@ -49,7 +49,6 @@ Generated from `packages_registry.json`; edit that file, not this one.
 - `com.transsion.manualguide` - User manual
 - `com.transsion.phonemaster` - Phone Master (cleaner)
 - `com.transsion.plat.appupdate` - App updater
-- `com.transsion.soundrecorder` - Sound recorder
 - `com.transsion.tips` - Tips
 - `com.transsion.wezone` - WeZone
 - `com.transsion.aiwallpaper` - AI wallpaper
@@ -63,6 +62,7 @@ Generated from `packages_registry.json`; edit that file, not this one.
 ### Use Caution
 - `com.transsion.fmradio` - FM Radio
 - `com.transsion.smartmessage` - Smart message
+- `com.transsion.soundrecorder` - Sound recorder
 - `com.transsion.calendar` - Calendar
 
 ## Telemetry & Analytics
