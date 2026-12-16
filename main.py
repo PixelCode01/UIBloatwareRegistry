@@ -47,6 +47,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     batch.add_argument("--remove-file", metavar="FILE",
                        help="file with package names: a plain list, a script copied from the web explorer, "
                             "or a backup .json written by this tool")
+    batch.add_argument("--remove-safe", action="store_true",
+                       help="every package the list marks SAFE for this phone's brand "
+                            "(with --allow-caution, CAUTION ones too)")
     batch.add_argument("--allow-caution", action="store_true", help="also remove packages marked CAUTION")
     batch.add_argument("--allow-dangerous", action="store_true", help="also remove packages marked DANGEROUS")
     batch.add_argument("--yes", "-y", action="store_true", help="don't ask for confirmation")
@@ -104,7 +107,7 @@ def run_report(args, detector, device_info, remover) -> None:
 
 
 def run_batch(args, detector, device_info, remover) -> int:
-    """--remove / --remove-file. Returns the process exit code."""
+    """--remove / --remove-file / --remove-safe. Returns the process exit code."""
     from core.batch import PackageListError, describe_plan, parse_package_text, plan_removal, read_package_list, risk_lookup
     from core.bloatware_remover import CORE_SYSTEM_PACKAGES
 
@@ -115,6 +118,14 @@ def run_batch(args, detector, device_info, remover) -> int:
     except PackageListError as exc:
         print(exc)
         return 2
+    if args.remove_safe:
+        if remover is None:
+            print("There's no list for this brand, so --remove-safe has nothing to pick from.")
+            return 2
+        wanted = {"safe", "caution"} if args.allow_caution else {"safe"}
+        brand_packages = PackageRegistry().get_all_packages_flat(remover.brand.lower())
+        packages += [p["name"] for p in brand_packages
+                     if p.get("risk") in wanted and p["name"] not in packages]
     if not packages:
         print("No package names found.")
         return 2
@@ -243,7 +254,7 @@ def main():
         run_report(args, detector, device_info, remover)
         return
 
-    if args.remove or args.remove_file:
+    if args.remove or args.remove_file or args.remove_safe:
         sys.exit(run_batch(args, detector, device_info, remover))
 
     if args.restore or args.restore_file or args.restore_all:

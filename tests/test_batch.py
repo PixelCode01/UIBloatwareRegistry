@@ -86,6 +86,23 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.run_cli("--remove", "nonsense", "--yes").returncode, 2)
         self.assertEqual(self.run_cli("--remove-file", "/nope/list.txt", "--yes").returncode, 2)
 
+    def test_remove_safe_takes_only_safe_packages_of_the_brand(self) -> None:
+        with open(os.path.join(ROOT, "packages_registry.json")) as f:
+            data = json.load(f)
+        samsung = {p["name"] for c in data["brands"]["samsung"]["categories"].values() for p in c["packages"]}
+        risk = risk_lookup(data)  # a package keeps the highest risk any brand gives it
+
+        def removed(res):
+            return {line.split("Would remove package: ", 1)[1] for line in res.stdout.splitlines()
+                    if "Would remove package: " in line}
+
+        res = self.run_cli("--remove-safe", "--yes")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertEqual(removed(res), {p for p in samsung if risk[p] == "safe"})
+        res = self.run_cli("--remove-safe", "--allow-caution", "--yes")
+        self.assertEqual(removed(res), {p for p in samsung if risk[p] in ("safe", "caution")})
+        self.assertTrue(removed(res) - {p for p in samsung if risk[p] == "safe"})
+
     def test_restore(self) -> None:
         res = self.run_cli("--restore", "com.facebook.katana, com.samsung.android.spay")
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
