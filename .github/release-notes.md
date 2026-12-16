@@ -7,6 +7,8 @@
 
 - If `adb` isn't installed, the program downloads Google's platform tools. The release executables saved them in a temporary folder that's deleted on exit, so they were downloaded again every time. They're now kept in a `platform-tools` folder next to the executable.
 
+- A package now has the same risk level on every brand. Utility apps (calculator, compass, recorder, backup) are rated caution everywhere, YouTube and the Netflix activation stub safe.
+
 1.7.1 also made **Remove all** safer: it only removes installed packages marked safe, asks before including caution ones, and never removes dangerous ones in bulk.
 
 ## Downloads
