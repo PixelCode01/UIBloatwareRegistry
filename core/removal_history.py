@@ -2,7 +2,8 @@
 
 `pm uninstall --user 0` only removes an app for the current user; the APK stays
 on the system partition and `cmd package install-existing` brings it back. To
-offer that, every successful removal is written to a small JSON file.
+offer that, every successful removal is written to a small JSON file. Packages
+turned off with `pm disable-user` are recorded too and come back with `pm enable`.
 """
 import datetime
 import json
@@ -32,7 +33,7 @@ class RemovalHistory:
             json.dump(entries, f, indent=2)
         os.replace(tmp_path, self.path)
 
-    def record(self, package: str, brand: str, device: Optional[str] = None) -> None:
+    def record(self, package: str, brand: str, device: Optional[str] = None, method: str = "uninstall") -> None:
         # Keep one entry per package and device, with the latest removal time.
         entries = [e for e in self.load() if not (e["package"] == package and e.get("device") == device)]
         entries.append({
@@ -40,6 +41,7 @@ class RemovalHistory:
             "brand": brand,
             "device": device,
             "removed_at": datetime.datetime.now().isoformat(timespec="seconds"),
+            "method": method,
         })
         self._save(entries)
 
@@ -53,3 +55,13 @@ class RemovalHistory:
         """Entries for this device, plus ones recorded without a serial. Newest first."""
         entries = [e for e in self.load() if device is None or e.get("device") in (device, None)]
         return sorted(entries, key=lambda e: e.get("removed_at", ""), reverse=True)
+
+    def method_for(self, package: str, device: Optional[str]) -> str:
+        """How the package was taken off this phone: "uninstall" or "disable".
+
+        Entries written before disabling existed have no method; they were uninstalls.
+        """
+        for entry in self.for_device(device):
+            if entry["package"] == package:
+                return entry.get("method") or "uninstall"
+        return "uninstall"

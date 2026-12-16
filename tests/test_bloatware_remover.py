@@ -121,6 +121,31 @@ class UninstallAndRestoreTests(unittest.TestCase):
             self.assertTrue(self.remover.restore_package("com.x"))
         self.assertEqual(self.calls[1][:3], ["shell", "pm", "install-existing"])
 
+    def test_disable_mode_turns_the_package_off_and_restore_turns_it_on(self) -> None:
+        self.remover.disable_only = True
+        with self.fake_adb([FakeResult("Package com.x new state: disabled-user")]):
+            self.assertTrue(self.remover.uninstall_package("com.x"))
+        self.assertEqual(self.calls[0], ["shell", "pm", "disable-user", "--user", "0", "com.x"])
+        self.assertEqual(self.remover.history.method_for("com.x", "SER1"), "disable")
+
+        self.remover.disable_only = False  # restore goes by the history, not the current mode
+        with self.fake_adb([FakeResult("Package com.x new state: enabled")]):
+            self.assertTrue(self.remover.restore_package("com.x"))
+        self.assertEqual(self.calls[1], ["shell", "pm", "enable", "--user", "0", "com.x"])
+        self.assertEqual(self.remover.history.load(), [])
+
+    def test_failed_disable_is_not_recorded(self) -> None:
+        self.remover.disable_only = True
+        with self.fake_adb([FakeResult("", "Exception: Cannot disable a protected package", returncode=255)]):
+            self.assertFalse(self.remover.uninstall_package("com.android.phone"))
+        self.assertEqual(self.remover.history.load(), [])
+
+    def test_old_history_entries_count_as_uninstalls(self) -> None:
+        import json
+        with open(self.remover.history.path, "w") as f:
+            json.dump([{"package": "com.x", "brand": "Test", "device": "SER1"}], f)
+        self.assertEqual(self.remover.history.method_for("com.x", "SER1"), "uninstall")
+
     def test_restore_failure(self) -> None:
         with self.fake_adb([FakeResult("Error: package com.nope doesn't exist", returncode=1)]):
             self.assertFalse(self.remover.restore_package("com.nope"))

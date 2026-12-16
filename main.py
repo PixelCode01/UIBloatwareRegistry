@@ -52,6 +52,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                             "(with --allow-caution, CAUTION ones too)")
     batch.add_argument("--allow-caution", action="store_true", help="also remove packages marked CAUTION")
     batch.add_argument("--allow-dangerous", action="store_true", help="also remove packages marked DANGEROUS")
+    batch.add_argument("--disable", action="store_true",
+                       help="turn packages off (pm disable-user) instead of uninstalling them; also applies to the menus")
     batch.add_argument("--yes", "-y", action="store_true", help="don't ask for confirmation")
     restore = parser.add_argument_group("putting removed packages back without the menus")
     restore.add_argument("--restore", metavar="PKGS", help="comma-separated package names to restore")
@@ -134,7 +136,9 @@ def run_batch(args, detector, device_info, remover) -> int:
         brand_label = (device_info.get('manufacturer') or 'Generic').title()
         remover = GenericRemover(brand_label, test_mode=args.test)
     remover.test_mode = remover.test_mode or args.test
+    remover.disable_only = args.disable
     remover.configure_adb(detector.adb_path, detector.device_serial)
+    verb = "disable" if args.disable else "remove"
 
     installed = remover.get_installed_packages()
     if args.test:
@@ -145,19 +149,19 @@ def run_batch(args, detector, device_info, remover) -> int:
 
     plan = plan_removal(packages, installed, risk_lookup(PackageRegistry().registry_data),
                         CORE_SYSTEM_PACKAGES, args.allow_caution, args.allow_dangerous)
-    print("\n".join(describe_plan(plan)))
+    print("\n".join(describe_plan(plan, verb)))
     if not plan["remove"]:
         return 0
     if not args.yes:
         if not sys.stdin.isatty():
             print("Not a terminal: pass --yes to remove without confirmation.")
             return 2
-        if input("Type 'yes' to remove them: ").strip().lower() != "yes":
+        if input(f"Type 'yes' to {verb} them: ").strip().lower() != "yes":
             print("Cancelled.")
             return 0
 
     failed = [pkg for pkg in plan["remove"] if not remover.uninstall_package(pkg)]
-    print(f"Removed {len(plan['remove']) - len(failed)} of {len(plan['remove'])}.")
+    print(f"{verb.capitalize()}d {len(plan['remove']) - len(failed)} of {len(plan['remove'])}.")
     if failed:
         print("Failed: " + ", ".join(failed) + " (details in the log file)")
         return 1
@@ -268,16 +272,20 @@ def main():
         print("Phones with a ready-made list: " + ", ".join(DeviceDetector.supported_brands()))
         print()
         remover = GenericRemover(brand_label, test_mode=args.test)
+        remover.disable_only = args.disable
         remover.configure_adb(detector.adb_path, detector.device_serial)
         run_generic_menu(remover)
         return
 
     if args.test:
         remover.test_mode = True
+    remover.disable_only = args.disable
 
     brand_name = device_info.get('detected_brand', 'Unknown').title()
     mode_text = " (TEST MODE)" if args.test else ""
     print(f"Starting {brand_name} bloatware removal{mode_text}...")
+    if args.disable:
+        print("Packages will be disabled (pm disable-user), not uninstalled. Restore turns them back on.")
     print()
 
     print("Available options:")

@@ -69,6 +69,8 @@ class BloatwareRemover(ABC):
         self.brand = brand
         self.config_file = config_file or f"{brand.lower()}_config.json"
         self.test_mode = test_mode
+        # Turn packages off with `pm disable-user` instead of uninstalling them.
+        self.disable_only = False
         self.use_registry = use_registry and REGISTRY_AVAILABLE
         self.logger = self._setup_logging()
         self.packages = self._load_packages()
@@ -313,20 +315,21 @@ class BloatwareRemover(ABC):
         return packages
     
     def uninstall_package(self, package: str) -> bool:
+        verb = 'disable' if self.disable_only else 'remove'
         if self.test_mode:
-            print(f"TEST MODE: Would remove package: {package}")
-            self.logger.info(f"TEST MODE: Would remove package: {package}")
+            print(f"TEST MODE: Would {verb} package: {package}")
+            self.logger.info(f"TEST MODE: Would {verb} package: {package}")
             return True
 
         if not self.device_serial and not self.check_device_connection():
             return False
 
+        if self.disable_only:
+            command = ['shell', 'pm', 'disable-user', '--user', '0', package]
+        else:
+            command = ['shell', 'pm', 'uninstall', '--user', '0', package]
         try:
-            result = self._run_adb(
-                ['shell', 'pm', 'uninstall', '--user', '0', package],
-                check=False,
-                timeout=60
-            )
+            result = self._run_adb(command, check=False, timeout=60)
         except (ADBCommandError, DeviceSelectionError) as exc:
             self.logger.error("Error removing %s: %s", package, exc)
             return False
@@ -334,15 +337,21 @@ class BloatwareRemover(ABC):
         stdout = (result.stdout or "").strip().lower()
         stderr = (result.stderr or "").strip()
 
-        if result.returncode == 0 and ('success' in stdout or not stdout):
-            self.logger.info("Successfully removed: %s", package)
+        if self.disable_only:
+            # Prints "Package <name> new state: disabled-user"
+            ok = result.returncode == 0 and 'disabled-user' in stdout
+        else:
+            ok = result.returncode == 0 and ('success' in stdout or not stdout)
+        if ok:
+            self.logger.info("Successfully %sd: %s", verb, package)
             try:
-                self.history.record(package, self.brand, self.device_serial)
+                self.history.record(package, self.brand, self.device_serial,
+                                    method='disable' if self.disable_only else 'uninstall')
             except OSError as exc:
                 self.logger.warning("Could not update removal history: %s", exc)
             return True
 
-        self.logger.warning("Failed to remove %s - %s", package, stderr or stdout or "Unknown error")
+        self.logger.warning("Failed to %s %s - %s", verb, package, stderr or stdout or "Unknown error")
         return False
     
     def backup_packages(self, packages: List[str]) -> bool:
@@ -943,6 +952,20 @@ class BloatwareRemover(ABC):
             return True
 
         if not self.device_serial and not self.check_device_connection():
+            return False
+
+        if self.history.method_for(package, self.device_serial) == 'disable':
+            try:
+                result = self._run_adb(['shell', 'pm', 'enable', '--user', '0', package], check=False, timeout=60)
+            except (ADBCommandError, DeviceSelectionError) as exc:
+                self.logger.error("Error enabling %s: %s", package, exc)
+                return False
+            output = f"{result.stdout or ''} {result.stderr or ''}".strip()
+            if result.returncode == 0 and 'new state: enabled' in output.lower():
+                self.logger.info("Enabled again: %s", package)
+                self.history.forget(package, self.device_serial)
+                return True
+            self.logger.warning("Failed to enable %s - %s", package, output or "Unknown error")
             return False
 
         for command in (['shell', 'cmd', 'package', 'install-existing', '--user', '0', package],

@@ -96,14 +96,14 @@ def plan_removal(packages: Iterable[str], installed: Iterable[str], risks: Dict[
     return plan
 
 
-def describe_plan(plan: Dict[str, List[str]]) -> List[str]:
-    lines = [f"{len(plan['remove'])} to remove"]
+def describe_plan(plan: Dict[str, List[str]], verb: str = "remove") -> List[str]:
+    lines = [f"{len(plan['remove'])} to {verb}"]
     notes = [
         ("not_installed", "not installed, skipped"),
         ("caution", "CAUTION, skipped (add --allow-caution)"),
         ("dangerous", "DANGEROUS, skipped (add --allow-dangerous)"),
         ("core", "core system packages, never removed"),
-        ("unlisted", "not in the registry, will be removed as given"),
+        ("unlisted", f"not in the registry, will be {verb}d as given"),
     ]
     for key, text in notes:
         if plan[key]:

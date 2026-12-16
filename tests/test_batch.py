@@ -76,6 +76,14 @@ class CliTests(unittest.TestCase):
         self.assertNotIn("Would remove package: com.samsung.android.spay", res.stdout)
         self.assertIn("DANGEROUS, skipped", res.stdout)
 
+    def test_disable_flag_disables_instead_of_removing(self) -> None:
+        res = self.run_cli("--remove", "com.facebook.katana,com.samsung.android.spay", "--disable", "--yes")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn("1 to disable", res.stdout)
+        self.assertIn("Would disable package: com.facebook.katana", res.stdout)
+        self.assertNotIn("Would remove", res.stdout)
+        self.assertIn("Disabled 1 of 1.", res.stdout)
+
     def test_refuses_without_yes_when_not_a_terminal(self) -> None:
         res = self.run_cli("--remove", "com.facebook.katana")
         self.assertEqual(res.returncode, 2)
