@@ -1,3 +1,8 @@
+## What's new
+
+- `--remove` and `--remove-file` remove a list of packages without the menus, for example a list copied from the web explorer. Caution and dangerous packages are skipped unless you pass `--allow-caution` or `--allow-dangerous`, and it asks before removing unless you pass `--yes`.
+- Test mode shows a realistic sample device and app names from the registry.
+
 ## What's fixed
 
 - If `adb` isn't installed, the program downloads Google's platform tools. The release executables saved them in a temporary folder that's deleted on exit, so they were downloaded again every time. They're now kept in a `platform-tools` folder next to the executable.
