@@ -51,3 +51,11 @@ test('restore script lists each package once', async () => {
   const lines = restoreScriptFor([pkg('com.a', 'Google', 'safe'), pkg('com.a', 'Samsung', 'caution'), pkg('com.b', 'Google', 'dangerous')]).trim().split('\n');
   assert.deepEqual(lines.slice(1), ['adb shell cmd package install-existing com.a', 'adb shell cmd package install-existing com.b']);
 });
+
+test('disable script uses pm disable-user and explains pm enable', () => {
+  const script = scriptFor([pkg('com.a', 'Samsung', 'safe'), pkg('com.d', 'Samsung', 'dangerous')], { disable: true });
+  assert.ok(script.includes('adb shell pm disable-user --user 0 com.a'));
+  assert.ok(script.includes('# adb shell pm disable-user --user 0 com.d'));
+  assert.ok(script.includes('adb shell pm enable <package>'));
+  assert.ok(!script.includes('pm uninstall'));
+});

@@ -195,6 +195,7 @@ function App() {
             <div className="selection-bar" role="region" aria-label="Selected packages">
               <span>{pickedPackages.length} selected</span>
               <CopyButton text={scriptFor(pickedPackages)} label="Copy adb commands" />
+              <CopyButton text={scriptFor(pickedPackages, { disable: true })} label="Copy disable commands" className="secondary" />
               <CopyButton text={restoreScriptFor(pickedPackages)} label="Copy restore commands" className="secondary" />
               <button type="button" className="copy-button secondary"
                 onClick={() => downloadText(listFileFor(pickedPackages), 'bloatware-list.txt')}>
