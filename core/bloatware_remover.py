@@ -314,6 +314,18 @@ class BloatwareRemover(ABC):
         ]
         return packages
     
+    def get_disabled_packages(self) -> List[str]:
+        """Packages that are installed but turned off (pm disable-user)."""
+        if self.test_mode:
+            return []
+        try:
+            result = self._run_adb(['shell', 'pm', 'list', 'packages', '-d', '--user', '0'], check=False, timeout=60)
+        except (ADBCommandError, DeviceSelectionError) as exc:
+            self.logger.warning("Could not list disabled packages: %s", exc)
+            return []
+        return [line.replace('package:', '').strip() for line in (result.stdout or '').split('\n')
+                if line.startswith('package:')]
+
     def uninstall_package(self, package: str) -> bool:
         verb = 'disable' if self.disable_only else 'remove'
         if self.test_mode:

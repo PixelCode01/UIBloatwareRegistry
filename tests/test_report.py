@@ -49,6 +49,16 @@ class ReportTests(unittest.TestCase):
         self.assertIn('# Bloatware report: samsung S23', md)
         self.assertIn('Phone \\| dialer', md)
 
+    def test_disabled_apps_are_listed_apart(self):
+        report = build_report(['com.samsung.bixby', 'com.facebook.katana'], REGISTRY, 'samsung',
+                              disabled=['com.facebook.katana', 'com.not.installed'])
+        self.assertEqual([e['package'] for e in report['packages']], ['com.samsung.bixby'])
+        self.assertEqual(report['by_risk']['safe'], 1)
+        self.assertEqual([e['package'] for e in report['disabled']], ['com.facebook.katana'])
+        self.assertIn('1 already disabled', format_summary(report))
+        self.assertIn('- `com.facebook.katana` (safe)', to_markdown(report))
+        self.assertNotIn('already disabled', format_summary(self.report))
+
     def test_write_json_and_markdown(self):
         with tempfile.TemporaryDirectory() as tmp:
             json_path = os.path.join(tmp, 'r.json')

@@ -31,11 +31,14 @@ def build_index(registry_data: Dict, brand: Optional[str]) -> Dict[str, Dict]:
 
 
 def build_report(installed: Iterable[str], registry_data: Dict, brand: Optional[str],
-                 device: Optional[Dict] = None) -> Dict:
+                 device: Optional[Dict] = None, disabled: Iterable[str] = ()) -> Dict:
     installed = sorted(set(installed))
+    disabled = set(disabled)
     index = build_index(registry_data, brand)
-    matched = [index[p] for p in installed if p in index]
-    matched.sort(key=lambda e: (RISK_ORDER.index(e['risk']) if e['risk'] in RISK_ORDER else 9, e['package']))
+    order = lambda e: (RISK_ORDER.index(e['risk']) if e['risk'] in RISK_ORDER else 9, e['package'])
+    # Disabled apps are still installed, but they're already dealt with.
+    matched = sorted((index[p] for p in installed if p in index and p not in disabled), key=order)
+    already_off = sorted((index[p] for p in installed if p in index and p in disabled), key=order)
     counts = {risk: sum(1 for e in matched if e['risk'] == risk) for risk in RISK_ORDER}
     return {
         'generated_at': datetime.datetime.now().isoformat(timespec='seconds'),
@@ -45,6 +48,7 @@ def build_report(installed: Iterable[str], registry_data: Dict, brand: Optional[
         'listed_count': len(matched),
         'by_risk': counts,
         'packages': matched,
+        'disabled': already_off,
     }
 
 
@@ -56,6 +60,8 @@ def format_summary(report: Dict) -> str:
         f"  {counts['caution']:4d} caution (may break a feature)",
         f"  {counts['dangerous']:4d} dangerous (can break the phone)",
     ]
+    if report.get('disabled'):
+        lines.append(f"  {len(report['disabled']):4d} already disabled (not counted above)")
     safe = [e['package'] for e in report['packages'] if e['risk'] == 'safe']
     if safe:
         lines.append("")
@@ -80,6 +86,9 @@ def to_markdown(report: Dict) -> str:
     for e in report['packages']:
         description = e['description'].replace('|', '\\|')
         lines.append(f"| `{e['package']}` | {e['risk']} | {description} | {e['listed_under']} |")
+    if report.get('disabled'):
+        lines += ["", "Already disabled:", ""]
+        lines += [f"- `{e['package']}` ({e['risk']})" for e in report['disabled']]
     lines += ["", "Remove one with `adb shell pm uninstall --user 0 <package>` and undo with "
               "`adb shell cmd package install-existing <package>`."]
     return "\n".join(lines) + "\n"

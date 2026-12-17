@@ -140,6 +140,11 @@ class UninstallAndRestoreTests(unittest.TestCase):
             self.assertFalse(self.remover.uninstall_package("com.android.phone"))
         self.assertEqual(self.remover.history.load(), [])
 
+    def test_disabled_packages_are_read_from_pm(self) -> None:
+        with self.fake_adb([FakeResult("package:com.a\npackage:com.b\n")]):
+            self.assertEqual(self.remover.get_disabled_packages(), ["com.a", "com.b"])
+        self.assertEqual(self.calls[0], ["shell", "pm", "list", "packages", "-d", "--user", "0"])
+
     def test_old_history_entries_count_as_uninstalls(self) -> None:
         import json
         with open(self.remover.history.path, "w") as f:

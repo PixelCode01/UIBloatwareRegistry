@@ -101,7 +101,8 @@ def run_report(args, detector, device_info, remover) -> None:
         return
 
     brand = None if args.brand == 'generic' else device_info.get('detected_brand')
-    report = build_report(installed, PackageRegistry().registry_data, brand, device_info)
+    report = build_report(installed, PackageRegistry().registry_data, brand, device_info,
+                          disabled=remover.get_disabled_packages())
     print(format_summary(report))
     if args.report != '-':
         write_report(report, args.report)

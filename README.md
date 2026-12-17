@@ -58,7 +58,7 @@ Enter your selection: 12,15-18
 
 Options:
 
-- `--report` prints how many listed apps are installed, split by risk, and exits without changing anything. `--report phone.md` or `--report phone.json` also saves the full list. Packages are matched against every brand's list, since apps like Facebook and Netflix show up on many phones.
+- `--report` prints how many listed apps are installed, split by risk, and exits without changing anything. `--report phone.md` or `--report phone.json` also saves the full list. Packages are matched against every brand's list, since apps like Facebook and Netflix show up on many phones. Apps you've already disabled are listed apart and not counted.
 - `--remove com.a,com.b` or `--remove-file list.txt` removes a list without the menus. The file can be plain package names, a script copied from the web explorer, or a backup `.json` this tool wrote, so you can repeat one phone's cleanup on another. Packages that aren't installed are skipped, CAUTION and DANGEROUS ones need `--allow-caution` / `--allow-dangerous`, and a few core system packages are never removed. Add `--yes` to skip the confirmation (required when not running in a terminal). The exit code is 0 on success, 1 if a removal failed and 2 for bad input.
 - `--remove-safe` removes every package the list marks SAFE for your phone's brand, with the same checks and confirmation. Add `--allow-caution` to include CAUTION ones. A package that another brand rates higher keeps the higher rating.
 - `--disable` turns packages off (`pm disable-user`) instead of uninstalling them, for the menus and the options above. It's the gentler choice, and it works for some system apps that refuse `pm uninstall`. Restoring turns a disabled package back on.
