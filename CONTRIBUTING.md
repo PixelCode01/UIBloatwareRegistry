@@ -65,3 +65,15 @@ Run `python -m unittest discover -s tests` and `python main.py --test --brand sa
 ## Reporting problems
 
 If removing a package caused trouble, open an issue with the "Removal Problem Report" template: the phone, Android version, package, and what broke. That's how risk levels get corrected.
+
+### Check a connected Android device
+
+Connect one phone or emulator and authorize debugging. Check that `adb devices` shows it as `device`. From the repository root run
+
+```bash
+UIBR_TEST_ANDROID=1 python -m unittest tests.test_android -v
+```
+
+In PowerShell set `$env:UIBR_TEST_ANDROID = '1'` before running `python -m unittest tests.test_android -v`.
+
+This read-only test compares a temporary JSON report with Android's installed and disabled packages for user 0. It skips by default.
