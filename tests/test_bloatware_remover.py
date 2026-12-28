@@ -125,11 +125,24 @@ class UninstallAndRestoreTests(unittest.TestCase):
         self.assertEqual(self.calls[0], ["shell", "pm", "list", "packages", "-e", "--user", "0"])
 
     def test_missing_restore_command_blocks_uninstall(self):
-        with self.fake_adb([FakeResult("uninstall"), FakeResult("pm uninstall")]):
+        with self.fake_adb([FakeResult("uninstall"), FakeResult("pm uninstall"),
+                            FakeResult("Unknown command: install-existing", returncode=1)]):
             self.assertFalse(self.remover.uninstall_package("com.x"))
             self.assertFalse(self.remover.uninstall_package("com.y"))
-        self.assertEqual(self.calls, [["shell", "cmd", "package", "help"], ["shell", "pm", "help"]])
+        self.assertEqual(self.calls, [
+            ["shell", "cmd", "package", "help"],
+            ["shell", "pm", "help"],
+            ["shell", "cmd", "package", "install-existing"],
+        ])
         self.assertEqual(self.remover.history.load(), [])
+
+    def test_android_nine_omits_install_existing_from_help(self):
+        with self.fake_adb([FakeResult("uninstall"), FakeResult("pm uninstall"),
+                            FakeResult("", "Error: package name not specified", returncode=1),
+                            FakeResult("Success")]):
+            self.assertTrue(self.remover.uninstall_package("com.x"))
+        self.assertEqual(self.calls[-2], ["shell", "cmd", "package", "install-existing"])
+        self.assertEqual(self.calls[-1], ["shell", "pm", "uninstall", "--user", "0", "com.x"])
 
     def test_pm_restore_support_is_checked_once_per_phone(self):
         with self.fake_adb([FakeResult(""), FakeResult("pm install-existing PACKAGE"),

@@ -341,8 +341,14 @@ class BloatwareRemover(ABC):
                     self._restore_support[self.device_serial] = True
                     break
             else:
-                self._restore_support[self.device_serial] = False
-                print("Could not verify install-existing support. Use --disable to keep apps restorable.")
+                # Android 9 implements install-existing but omits it from help.
+                # Without a package argument it only validates the command.
+                result = self._run_adb(['shell', 'cmd', 'package', 'install-existing'], check=False)
+                message = f"{result.stdout or ''} {result.stderr or ''}".strip().lower()
+                supported = message == "error: package name not specified"
+                self._restore_support[self.device_serial] = supported
+                if not supported:
+                    print("Could not verify install-existing support. Use --disable to keep apps restorable.")
         return self._restore_support[self.device_serial]
 
     def uninstall_package(self, package: str) -> bool:
