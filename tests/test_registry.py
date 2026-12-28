@@ -5,6 +5,9 @@ import unittest
 from collections import defaultdict
 from pathlib import Path
 
+from core.bloatware_remover import CORE_SYSTEM_PACKAGES
+from device_detector import DeviceDetector
+
 REGISTRY = json.loads((Path(__file__).resolve().parent.parent / "packages_registry.json").read_text(encoding="utf-8"))
 PACKAGE_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+")
 
@@ -22,6 +25,26 @@ def entries():
 
 
 class RegistryTest(unittest.TestCase):
+    def test_bulk_menu_respects_all_brand_ratings(self):
+        ratings = defaultdict(set)
+        installed = defaultdict(set)
+        for brand, package in entries():
+            name = package["name"]
+            ratings[name].add(package["risk"])
+            installed[brand].add(name)
+
+        self.assertEqual(set(DeviceDetector.REMOVERS), set(REGISTRY["brands"]))
+        detector = DeviceDetector(test_mode=True)
+        for brand, names in installed.items():
+            detector.device_info = {"detected_brand": brand}
+            remover = detector.get_supported_remover()
+            for caution in (False, True):
+                with self.subTest(brand=brand, include_caution=caution):
+                    allowed = {"safe", "caution"} if caution else {"safe"}
+                    expected = {name for name in names - CORE_SYSTEM_PACKAGES if ratings[name] <= allowed}
+                    plan = remover.bulk_removal_candidates(list(names), include_caution=caution)
+                    self.assertCountEqual(plan["remove"], expected)
+
     def test_packages_are_well_formed(self):
         for brand, package in entries():
             with self.subTest(brand=brand, package=package.get("name")):

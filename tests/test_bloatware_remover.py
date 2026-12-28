@@ -30,6 +30,16 @@ class ParseSelectionTests(unittest.TestCase):
 
 
 class ListAllAppsTests(unittest.TestCase):
+    def test_manual_search_excludes_core_packages_but_keeps_similar_names(self):
+        remover = GenericRemover("Test", test_mode=True)
+        installed = ["com.android.phone", "com.android.phone.extra", "com.android.phone.helper"]
+        with mock.patch.object(remover, "get_installed_packages", return_value=installed), \
+             mock.patch("builtins.input", side_effect=["com.android.phone", "all", "n", "y", "n"]), \
+             mock.patch.object(remover, "remove_packages") as remove:
+            remover.manual_package_removal()
+        remove.assert_called_once()
+        self.assertCountEqual(remove.call_args.args[0], ["com.android.phone.extra", "com.android.phone.helper"])
+
     def test_android_packages_are_listed(self) -> None:
         """Only the exact core packages are hidden, not everything containing 'android'."""
         remover = GenericRemover("Test", test_mode=True)
@@ -150,6 +160,14 @@ class UninstallAndRestoreTests(unittest.TestCase):
             self.assertTrue(self.remover.uninstall_package("com.x"))
             self.assertTrue(self.remover.uninstall_package("com.y"))
         self.assertEqual(self.calls[-1], ["shell", "pm", "uninstall", "--user", "0", "com.y"])
+
+        self.calls.clear()
+        self.remover.configure_adb("adb", "SER2")
+        with self.fake_adb([FakeResult("uninstall"), FakeResult("pm uninstall"),
+                            FakeResult("Unknown command: install-existing", returncode=1)]):
+            self.assertFalse(self.remover.uninstall_package("com.z"))
+        self.assertNotIn(["shell", "pm", "uninstall", "--user", "0", "com.z"], self.calls)
+        self.assertEqual(self.remover.history.for_device("SER2"), [])
 
     def test_stderr_is_not_an_uninstall_success(self):
         with self.fake_adb([FakeResult("install-existing PACKAGE"), FakeResult("", "Failure [not installed for 0]")]):

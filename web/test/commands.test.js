@@ -69,8 +69,17 @@ test('undoing disable enables each app once for user zero', async () => {
 
 test('brand filters cannot hide a higher risk', async () => {
   const { applyHighestRisk } = await import('../src/lib/commands.js');
-  const apps = [pkg('com.a', 'Google', 'safe'), pkg('com.a', 'Samsung', 'caution')];
-  const rated = applyHighestRisk(apps);
-  assert.deepEqual(rated.map(p => p.brand), ['Google', 'Samsung']);
-  assert.deepEqual(rated.map(p => p.risk), ['caution', 'caution']);
+  const apps = [
+    pkg('com.a', 'Google', 'safe'),
+    pkg('com.a', 'Samsung', 'caution'),
+    pkg('com.b', 'Samsung', 'dangerous'),
+    pkg('com.b', 'Google', 'safe'),
+  ];
+  const visible = applyHighestRisk(apps).filter(app => app.brand === 'Google');
+  assert.deepEqual(visible.map(p => p.risk), ['caution', 'dangerous']);
+  for (const disable of [false, true]) {
+    const commands = scriptFor(visible, { disable }).split('\n').filter(line => line.startsWith('adb '));
+    assert.equal(commands.length, 1);
+    assert.match(commands[0], /\bcom\.a\b/);
+  }
 });

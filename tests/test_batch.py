@@ -66,8 +66,12 @@ class PlanTests(unittest.TestCase):
 
 class CliTests(unittest.TestCase):
     def run_cli(self, *args, stdin=""):
-        return subprocess.run([sys.executable, os.path.join(ROOT, "main.py"), "--test", "--brand", "samsung", *args],
-                              input=stdin, capture_output=True, text=True, cwd=tempfile.mkdtemp())
+        with tempfile.TemporaryDirectory() as folder:
+            return subprocess.run(
+                [sys.executable, os.path.join(ROOT, "main.py"), "--test", "--brand", "samsung", *args],
+                input=stdin, capture_output=True, text=True, cwd=folder,
+                env={**os.environ, "UIBR_HISTORY_FILE": os.path.join(folder, "history.json")},
+            )
 
     def test_remove_skips_dangerous_and_exits_zero(self) -> None:
         res = self.run_cli("--remove", "com.facebook.katana,com.samsung.android.spay", "--yes")
@@ -83,6 +87,21 @@ class CliTests(unittest.TestCase):
         self.assertIn("Would disable package: com.facebook.katana", res.stdout)
         self.assertNotIn("Would remove", res.stdout)
         self.assertIn("Disabled 1 of 1.", res.stdout)
+
+    def test_file_and_explicit_packages_are_combined_once(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "apps.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("com.example.one\ncom.example.two\n# com.example.skip\n")
+            for action in ("remove", "restore"):
+                with self.subTest(action=action):
+                    result = self.run_cli(f"--{action}", "com.example.one,com.example.three",
+                                          f"--{action}-file", path, "--yes")
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    prefix = f"TEST MODE: Would {action} package: "
+                    apps = [line.removeprefix(prefix) for line in result.stdout.splitlines()
+                            if line.startswith(prefix)]
+                    self.assertCountEqual(apps, ["com.example.one", "com.example.two", "com.example.three"])
 
     def test_refuses_without_yes_when_not_a_terminal(self) -> None:
         res = self.run_cli("--remove", "com.facebook.katana")

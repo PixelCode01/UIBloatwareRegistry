@@ -2,6 +2,7 @@ import io
 import tempfile
 import unittest
 from pathlib import Path
+from subprocess import CompletedProcess
 from unittest.mock import patch
 
 import main
@@ -54,6 +55,24 @@ class CliSafetyTests(unittest.TestCase):
             main.main()
         self.assertIn("select what to disable", output.getvalue())
 
+    def test_failed_package_query_preserves_previous_report(self):
+        detector = DeviceDetector()
+        detector.device_serial = "phone"
+        remover = GenericRemover()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "report.json"
+            path.write_text("previous report", encoding="utf-8")
+            args = main.parse_args(["--report", str(path)])
+            installed = CompletedProcess([], 0, "package:com.example.app", "")
+            for query in ("installed", "disabled"):
+                responses = [installed] if query == "disabled" else []
+                responses.append(adb.ADBCommandError("Device disconnected"))
+                with self.subTest(query=query), patch.object(remover, "_run_adb", side_effect=responses):
+                    with self.assertRaises(SystemExit) as error:
+                        main.run_report(args, detector, {}, remover)
+                    self.assertNotIn(error.exception.code, (0, None))
+                    self.assertEqual(path.read_text(encoding="utf-8"), "previous report")
+
     def test_report_write_error(self):
         with tempfile.TemporaryDirectory() as folder, \
              patch("sys.argv", ["main.py", "--test", "--report", folder]), \
@@ -63,7 +82,6 @@ class CliSafetyTests(unittest.TestCase):
 
 class ConnectionTests(unittest.TestCase):
     def test_refused_connection_with_zero_exit_status(self):
-        from subprocess import CompletedProcess
         result = CompletedProcess([], 0, "failed to connect: Connection refused", "")
         with patch.object(adb, "run_command", return_value=result), \
              patch.object(adb, "list_devices", return_value=[]) as devices, patch("time.sleep"):
@@ -72,7 +90,6 @@ class ConnectionTests(unittest.TestCase):
         devices.assert_not_called()
 
     def test_offline_target_is_not_ready(self):
-        from subprocess import CompletedProcess
         result = CompletedProcess([], 0, "connected to phone:5555", "")
         device = adb.DeviceState("phone:5555", "offline")
         with patch.object(adb, "run_command", return_value=result), \
@@ -106,6 +123,37 @@ class ConnectionTests(unittest.TestCase):
 
 
 class HistoryTests(unittest.TestCase):
+    def test_restore_all_retries_only_failed_apps_on_this_phone(self):
+        detector = DeviceDetector()
+        detector.device_serial = "first"
+        remover = GenericRemover()
+        args = main.parse_args(["--restore-all"])
+
+        def restore(command, **kwargs):
+            if command[-1] == "com.off":
+                return CompletedProcess(command, 0, "Package com.off new state: enabled", "")
+            return CompletedProcess(command, 1, "", "Error: package unavailable")
+
+        with tempfile.TemporaryDirectory() as folder:
+            history = RemovalHistory(str(Path(folder) / "history.json"))
+            remover.history = history
+            history.record("com.off", "Test", "first", method="disable")
+            history.record("com.gone", "Test", "first")
+            history.record("com.gone", "Test", "second")
+            with patch.object(remover, "_run_adb", side_effect=restore) as run:
+                self.assertEqual(main.run_restore(args, detector, {}, remover), 1)
+                self.assertCountEqual([call.args[0] for call in run.call_args_list], [
+                    ["shell", "pm", "enable", "--user", "0", "com.off"],
+                    ["shell", "cmd", "package", "install-existing", "--user", "0", "com.gone"],
+                ])
+
+            success = CompletedProcess([], 0, "Package com.gone installed for user: 0", "")
+            with patch.object(remover, "_run_adb", return_value=success) as retry:
+                self.assertEqual(main.run_restore(args, detector, {}, remover), 0)
+                retry.assert_called_once()
+                self.assertEqual(retry.call_args.args[0][-1], "com.gone")
+            self.assertEqual([(e["device"], e["package"]) for e in history.load()], [("second", "com.gone")])
+
     def test_no_serial_does_not_select_other_phones(self):
         with tempfile.TemporaryDirectory() as folder:
             history = RemovalHistory(str(Path(folder) / "history.json"))
