@@ -73,8 +73,8 @@ Apps are removed for your user (`pm uninstall --user 0`), or disabled with `--di
 Every removal is recorded in `removed_packages.json` in the folder you run the tool from. **Restore removed apps** shows that list and reinstalls what you pick, or any package name you type. You can do the same by hand:
 
 ```bash
-adb shell cmd package install-existing com.example.app
-adb shell pm enable com.example.app   # for one turned off with --disable
+adb shell cmd package install-existing --user 0 com.example.app
+adb shell pm enable --user 0 com.example.app   # for one turned off with --disable
 ```
 
 A factory reset also brings everything back, and some apps return after system updates.

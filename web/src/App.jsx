@@ -4,7 +4,7 @@ import SearchBar from './components/SearchBar';
 import FilterPanel from './components/FilterPanel';
 import PackageCard from './components/PackageCard';
 import CopyButton from './components/CopyButton';
-import { listFileFor, restoreScriptFor, scriptFor, suggestPackageUrl, uniquePackages } from './lib/commands';
+import { applyHighestRisk, listFileFor, restoreScriptFor, scriptFor, suggestPackageUrl, uniquePackages } from './lib/commands';
 import './App.css';
 
 // Search and filters live in the URL so a filtered view can be shared.
@@ -79,7 +79,7 @@ function App() {
         return res.json();
       })
       .then(data => {
-        setPackages(data.packages || []);
+        setPackages(applyHighestRisk(data.packages || []));
         setLoading(false);
       })
       .catch(err => {
@@ -197,6 +197,7 @@ function App() {
               <CopyButton text={scriptFor(pickedPackages)} label="Copy adb commands" />
               <CopyButton text={scriptFor(pickedPackages, { disable: true })} label="Copy disable commands" className="secondary" />
               <CopyButton text={restoreScriptFor(pickedPackages)} label="Copy restore commands" className="secondary" />
+              <CopyButton text={restoreScriptFor(pickedPackages, { enable: true })} label="Copy enable commands" className="secondary" />
               <button type="button" className="copy-button secondary"
                 onClick={() => downloadText(listFileFor(pickedPackages), 'bloatware-list.txt')}>
                 Download list for --remove-file
