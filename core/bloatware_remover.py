@@ -19,6 +19,7 @@ from .adb_utils import (
     is_wifi_serial,
 )
 
+from .batch import PACKAGE_RE, risk_lookup
 from .removal_history import RemovalHistory
 
 try:
@@ -58,7 +59,7 @@ def parse_selection(text: str, count: int) -> List[int]:
             start, end = (int(part) for part in chunk.split('-', 1))
             if start > end:
                 start, end = end, start
-            indices.update(range(start, end + 1))
+            indices.update(range(max(1, start), min(count, end) + 1))
         else:
             indices.add(int(chunk))
     return sorted(i for i in indices if 1 <= i <= count)
@@ -108,7 +109,11 @@ class BloatwareRemover(ABC):
                 brand_data = registry.get_packages_for_brand(self.brand.lower())
                 if brand_data:
                     self.logger.info(f"Loaded packages from centralized registry for {self.brand}")
-                    return self._convert_registry_format_from_dict(brand_data)
+                    risks = risk_lookup(registry.registry_data)
+                    return {'categories': {
+                        category: [dict(pkg, risk=risks[pkg['name']]) for pkg in packages]
+                        for category, packages in brand_data.items()
+                    }}
             except Exception as e:
                 self.logger.warning(f"Failed to load from registry: {e}, falling back to legacy config")
         
@@ -121,12 +126,6 @@ class BloatwareRemover(ABC):
         except Exception as e:
             self.logger.error(f"Failed to load config: {e}")
             return self._get_default_packages()
-    
-    def _convert_registry_format_from_dict(self, brand_data: Dict) -> Dict:
-        categories = {}
-        for category_id, package_list in brand_data.items():
-            categories[category_id] = package_list
-        return {'categories': categories}
     
     def _convert_registry_format(self, brand_data: Dict) -> Dict:
         categories = {}
@@ -166,6 +165,8 @@ class BloatwareRemover(ABC):
                 devices = list_devices(adb_path)
             except ADBCommandError as exc:
                 self.logger.error("Failed to query devices: %s", exc)
+                if self.device_serial:
+                    return False
                 print("\nADB could not communicate with the device.")
                 print("Please make sure Developer options and USB debugging are enabled, then reconnect the cable.")
                 print("   Enable Developer options: Settings > About phone > tap 'Build number' seven times.")
@@ -183,6 +184,12 @@ class BloatwareRemover(ABC):
                     if decision == 'quit':
                         return False
                     continue
+                return False
+
+            if self.device_serial:
+                if any(d.serial == self.device_serial and d.state == 'device' for d in devices):
+                    return True
+                print("Selected device disconnected. Reconnect it and try again.")
                 return False
 
             if not devices:
@@ -257,13 +264,6 @@ class BloatwareRemover(ABC):
                         continue
                     return False
 
-            if self.device_serial:
-                for device in authorized:
-                    if device.serial == self.device_serial:
-                        return True
-                print("Previously selected device is no longer connected. Please select a device again.")
-                self.device_serial = None
-
             if not authorized:
                 print("No authorised devices were detected after reconnection attempts.")
                 if self._prompt_wifi_connection("Try connecting via Wi-Fi ADB?"):
@@ -301,7 +301,11 @@ class BloatwareRemover(ABC):
             return []
 
         try:
-            result = self._run_adb(['shell', 'pm', 'list', 'packages', '--user', '0'], timeout=60)
+            command = ['shell', 'pm', 'list', 'packages']
+            if self.disable_only:
+                # Leave apps disabled before this run out of the restore history.
+                command.append('-e')
+            result = self._run_adb(command + ['--user', '0'], timeout=60)
         except (ADBCommandError, DeviceSelectionError) as exc:
             self.logger.error("Failed to get installed packages: %s", exc)
             print("Unable to retrieve the package list. Ensure the device stays unlocked and USB debugging remains enabled.")
@@ -314,20 +318,23 @@ class BloatwareRemover(ABC):
         ]
         return packages
     
-    def get_disabled_packages(self) -> List[str]:
+    def get_disabled_packages(self) -> Optional[List[str]]:
         """Packages that are installed but turned off (pm disable-user)."""
         if self.test_mode:
             return []
         try:
-            result = self._run_adb(['shell', 'pm', 'list', 'packages', '-d', '--user', '0'], check=False, timeout=60)
+            result = self._run_adb(['shell', 'pm', 'list', 'packages', '-d', '--user', '0'], check=True, timeout=60)
         except (ADBCommandError, DeviceSelectionError) as exc:
             self.logger.warning("Could not list disabled packages: %s", exc)
-            return []
+            return None
         return [line.replace('package:', '').strip() for line in (result.stdout or '').split('\n')
                 if line.startswith('package:')]
 
     def uninstall_package(self, package: str) -> bool:
-        verb = 'disable' if self.disable_only else 'remove'
+        if package in CORE_SYSTEM_PACKAGES:
+            self.logger.warning("Skipping protected system package %s", package)
+            return False
+        verb = self.action
         if self.test_mode:
             print(f"TEST MODE: Would {verb} package: {package}")
             self.logger.info(f"TEST MODE: Would {verb} package: {package}")
@@ -353,7 +360,7 @@ class BloatwareRemover(ABC):
             # Prints "Package <name> new state: disabled-user"
             ok = result.returncode == 0 and 'disabled-user' in stdout
         else:
-            ok = result.returncode == 0 and ('success' in stdout or not stdout)
+            ok = result.returncode == 0 and 'success' in stdout.splitlines()
         if ok:
             self.logger.info("Successfully %sd: %s", verb, package)
             try:
@@ -526,7 +533,7 @@ class BloatwareRemover(ABC):
             print()
 
         print("=" * 50)
-        print("Now select which apps to remove:")
+        print(f"Now select which apps to {self.action}:")
         print("Enter app numbers separated by commas (e.g., 1,3,5-8,12)")
         print("Or enter 'all' to select all apps")
         print("Or enter 'none' to cancel")
@@ -559,7 +566,7 @@ class BloatwareRemover(ABC):
             selected_packages.append(app['package'])
             selected_apps.append(app)
 
-        print(f"\nSelected {len(selected_packages)} apps for removal:")
+        print(f"\nSelected {len(selected_packages)} apps to {self.action}:")
         print("-" * 50)
 
         for position, app in enumerate(selected_apps, 1):
@@ -570,18 +577,18 @@ class BloatwareRemover(ABC):
             print()
 
         print("=" * 50)
-        if input("Create backup before removal? (y/n): ").lower().strip() == 'y':
+        if input("Create a backup first? (y/n): ").lower().strip() == 'y':
             self.backup_packages(selected_packages)
 
         confirm_text = "yes" if not self.test_mode else "y"
         message = (
-            "TEST MODE: This will simulate removing the selected apps"
+            f"TEST MODE: Would {self.action} the selected apps"
             if self.test_mode
-            else "This will remove the selected apps from the current user"
+            else f"This will {self.action} the selected apps from the current user"
         )
         print(f"\n{message}")
 
-        if input(f"Proceed with removal? (type '{confirm_text}' to confirm): ").lower().strip() == confirm_text:
+        if input(f"Proceed and {self.action} the selected apps? (type '{confirm_text}' to confirm): ").lower().strip() == confirm_text:
             self.remove_packages(selected_packages)
         else:
             print("Removal cancelled")
@@ -606,7 +613,7 @@ class BloatwareRemover(ABC):
             (category, info)
             for category, package_list in categories.items()
             for info in package_list
-            if info['name'] in installed
+            if info['name'] in installed and info['name'] not in CORE_SYSTEM_PACKAGES
         ]
         selected_packages = []
 
@@ -628,23 +635,27 @@ class BloatwareRemover(ABC):
             print(f"  ({position}/{len(candidates)}) {risk_indicator.get(risk_level, '[UNKNOWN]')} {package_name}")
             print(f"    {package_info.get('description', 'No description')}")
 
-            choice = input("    Remove this package? (y/n/q): ").lower().strip()
+            choice = input(f"    {self.action.capitalize()} this package? (y/n/q): ").lower().strip()
             if choice == 'q':
                 break
             if choice == 'y':
                 selected_packages.append(package_name)
 
         if selected_packages:
-            print(f"\nSelected {len(selected_packages)} packages for removal")
+            print(f"\nSelected {len(selected_packages)} packages to {self.action}")
             
-            if input("Create backup before removal? (y/n): ").lower().strip() == 'y':
+            if input("Create a backup first? (y/n): ").lower().strip() == 'y':
                 self.backup_packages(selected_packages)
             
-            if input("Proceed with removal? (y/n): ").lower().strip() == 'y':
+            if input(f"Proceed and {self.action} the selected apps? (y/n): ").lower().strip() == 'y':
                 self.remove_packages(selected_packages)
         else:
-            print("No packages selected for removal")
+            print("No packages selected")
     
+    @property
+    def action(self) -> str:
+        return "disable" if self.disable_only else "remove"
+
     def remove_packages(self, packages: List[str] = None, skip_connection_check: bool = False) -> None:
         if not skip_connection_check and not self.check_device_connection():
             return
@@ -653,7 +664,7 @@ class BloatwareRemover(ABC):
             packages = self._get_all_packages()
         
         mode_text = "TEST MODE: " if self.test_mode else ""
-        print(f"{mode_text}Starting removal of {len(packages)} packages...")
+        print(f"{mode_text}Preparing to {self.action} {len(packages)} packages...")
         
         success_count = 0
         failed_count = 0
@@ -664,9 +675,9 @@ class BloatwareRemover(ABC):
             else:
                 failed_count += 1
         
-        print(f"\n{mode_text}Removal complete:")
-        print(f"  Successfully removed: {success_count}")
-        print(f"  Failed to remove: {failed_count}")
+        print(f"\n{mode_text}Done:")
+        print(f"  Successfully {self.action}d: {success_count}")
+        print(f"  Failed to {self.action}: {failed_count}")
         
         if failed_count > 0 and not self.test_mode:
             print("Check the log file for details on failed removals")
@@ -716,17 +727,17 @@ class BloatwareRemover(ABC):
 
         include_caution = False
         if n_caution:
-            include_caution = input("Also remove the CAUTION packages? (y/N): ").lower().strip() == 'y'
+            include_caution = input(f"Also {self.action} the CAUTION packages? (y/N): ").lower().strip() == 'y'
         packages = self.bulk_removal_candidates(installed, include_caution)['remove']
         if not packages:
             print("Nothing to remove.")
             return
 
         mode_text = "TEST MODE: " if self.test_mode else ""
-        print(f"{mode_text}{len(packages)} packages will be removed.")
-        if input("Create backup before removal? (y/n): ").lower().strip() == 'y':
+        print(f"{mode_text}{len(packages)} packages will be {self.action}d.")
+        if input("Create a backup first? (y/n): ").lower().strip() == 'y':
             self.backup_packages(packages)
-        if input("Type 'yes' to remove them: ").lower().strip() != 'yes':
+        if input(f"Type 'yes' to {self.action} them: ").lower().strip() != 'yes':
             print("Operation cancelled.")
             return
         self.remove_packages(packages, skip_connection_check=True)
@@ -867,7 +878,7 @@ class BloatwareRemover(ABC):
                 print(exc.stderr.strip())
             return False
         except DeviceSelectionError as exc:
-            print("Connected but the device did not appear in the adb list.")
+            print(str(exc))
             if exc.devices:
                 print("Currently visible devices:")
                 for device_state in exc.devices:
@@ -957,6 +968,12 @@ class BloatwareRemover(ABC):
             check=check
         )
 
+    def _forget_restored(self, package: str) -> None:
+        try:
+            self.history.forget(package, self.device_serial)
+        except OSError as exc:
+            self.logger.warning("Restored %s but could not update removal history: %s", package, exc)
+
     def restore_package(self, package: str) -> bool:
         """Reinstall a package that was removed for the current user."""
         if self.test_mode:
@@ -975,7 +992,7 @@ class BloatwareRemover(ABC):
             output = f"{result.stdout or ''} {result.stderr or ''}".strip()
             if result.returncode == 0 and 'new state: enabled' in output.lower():
                 self.logger.info("Enabled again: %s", package)
-                self.history.forget(package, self.device_serial)
+                self._forget_restored(package)
                 return True
             self.logger.warning("Failed to enable %s - %s", package, output or "Unknown error")
             return False
@@ -991,7 +1008,7 @@ class BloatwareRemover(ABC):
             output = f"{result.stdout or ''} {result.stderr or ''}".strip()
             if result.returncode == 0 and 'installed for user' in output.lower():
                 self.logger.info("Restored: %s", package)
-                self.history.forget(package, self.device_serial)
+                self._forget_restored(package)
                 return True
             # Older Android versions don't have `cmd package`; try pm instead.
             if 'unknown command' not in output.lower() and "can't find service" not in output.lower():
@@ -1012,10 +1029,11 @@ class BloatwareRemover(ABC):
 
         entries = self.history.for_device(self.device_serial)
         if entries:
-            print("Apps removed with this tool:")
+            print("Apps removed or disabled with this tool:")
             for position, entry in enumerate(entries, 1):
                 when = entry.get('removed_at', '').replace('T', ' ')
-                print(f"{position:3d}. {entry['package']}  (removed {when})")
+                action = "disabled" if entry.get("method") == "disable" else "removed"
+                print(f"{position:3d}. {entry['package']}  ({action} {when})")
             print()
             print("Enter numbers (1,3,5-8), 'all', a package name, or 'back'.")
         else:
@@ -1028,6 +1046,9 @@ class BloatwareRemover(ABC):
                 return
 
             if '.' in choice or not entries:
+                if not PACKAGE_RE.fullmatch(choice):
+                    print("Enter a package name such as com.example.app.")
+                    continue
                 packages = [choice]
             else:
                 try:
@@ -1090,6 +1111,8 @@ class BloatwareRemover(ABC):
             lowered_query = query.lower()
 
             for package in installed_packages:
+                if package in CORE_SYSTEM_PACKAGES:
+                    continue
                 app_label = self.get_app_name(package)
                 if lowered_query in package.lower() or lowered_query in app_label.lower():
                     if package in seen:
@@ -1121,7 +1144,7 @@ class BloatwareRemover(ABC):
             if len(matches) == 1:
                 selected_packages = [matches[0]['package']]
             else:
-                print("Select apps to remove by entering numbers, ranges (1-3), or 'all'.")
+                print(f"Select apps to {self.action} by entering numbers, ranges (1-3), or 'all'.")
                 print("Type 'back' to search again without removing anything.")
 
                 while True:
@@ -1151,17 +1174,17 @@ class BloatwareRemover(ABC):
                 continue
 
             print("=" * 50)
-            if input("Create backup before removal? (y/n): ").lower().strip() == 'y':
+            if input("Create a backup first? (y/n): ").lower().strip() == 'y':
                 self.backup_packages(selected_packages)
 
             confirm_text = "yes" if not self.test_mode else "y"
             warning_text = (
-                "TEST MODE: This will simulate removing the selected apps"
+                f"TEST MODE: Would {self.action} the selected apps"
                 if self.test_mode else
-                "This will remove the selected apps from the current user"
+                f"This will {self.action} the selected apps from the current user"
             )
             print(f"\n{warning_text}")
-            if input(f"Proceed with removal? (type '{confirm_text}' to confirm): ").lower().strip() == confirm_text:
+            if input(f"Proceed and {self.action} the selected apps? (type '{confirm_text}' to confirm): ").lower().strip() == confirm_text:
                 self.remove_packages(selected_packages, skip_connection_check=True)
 
                 if input("Remove another app? (y/n): ").lower().strip() == 'y':

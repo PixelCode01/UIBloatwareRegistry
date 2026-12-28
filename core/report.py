@@ -8,12 +8,15 @@ import datetime
 import json
 from typing import Dict, Iterable, List, Optional
 
+from .batch import risk_lookup
+
 RISK_ORDER = ['safe', 'caution', 'dangerous']
 
 
 def build_index(registry_data: Dict, brand: Optional[str]) -> Dict[str, Dict]:
     """package name -> entry, with the phone's own brand taking priority."""
     index: Dict[str, Dict] = {}
+    risks = risk_lookup(registry_data)
     brands = registry_data.get('brands', {})
     order = ([brand] if brand in brands else []) + [b for b in brands if b != brand]
     for brand_id in order:
@@ -23,7 +26,7 @@ def build_index(registry_data: Dict, brand: Optional[str]) -> Dict[str, Dict]:
                 index.setdefault(pkg['name'], {
                     'package': pkg['name'],
                     'description': pkg.get('description', ''),
-                    'risk': pkg.get('risk', 'unknown'),
+                    'risk': risks[pkg['name']],
                     'category': category.get('name', category_id),
                     'listed_under': info.get('name', brand_id),
                 })
@@ -90,7 +93,7 @@ def to_markdown(report: Dict) -> str:
         lines += ["", "Already disabled:", ""]
         lines += [f"- `{e['package']}` ({e['risk']})" for e in report['disabled']]
     lines += ["", "Remove one with `adb shell pm uninstall --user 0 <package>` and undo with "
-              "`adb shell cmd package install-existing <package>`."]
+              "`adb shell cmd package install-existing --user 0 <package>`."]
     return "\n".join(lines) + "\n"
 
 

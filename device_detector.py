@@ -136,6 +136,12 @@ class DeviceDetector:
                     return None
                 continue
 
+            if self.device_serial:
+                devices = [d for d in devices if d.serial == self.device_serial]
+                if not devices or devices[0].state != 'device':
+                    print(f"Selected device {self.device_serial} is unavailable.")
+                    return None
+
             if not devices:
                 print("No devices detected. Ensure USB debugging is enabled and the device is unlocked.")
                 if self._prompt_wifi_connection("Would you like to try Wi-Fi ADB instead?"):
@@ -151,44 +157,22 @@ class DeviceDetector:
             unauthorized = [device for device in devices if device.state != 'device']
 
             if unauthorized:
-                # Separate offline Wi-Fi devices from other unauthorized devices
-                offline_wifi = [d for d in unauthorized if d.state == 'offline' and is_wifi_serial(d.serial)]
-                other_unauthorized = [d for d in unauthorized if d not in offline_wifi]
-                
-                # If we have authorized devices and offline Wi-Fi devices, just skip the offline ones
-                if authorized and offline_wifi:
-                    print("Note: Some stale Wi-Fi connections detected and will be ignored.")
-                    # Don't prompt to switch - we have working devices
-                elif offline_wifi and not other_unauthorized:
-                    print("Detected Wi-Fi device(s) that need authorization:")
-                    for device in offline_wifi:
-                        print(f"  - {device.summary()}")
-                    print("\nOn your device:")
-                    print("   1. Unlock the screen if locked")
-                    print("   2. Look for 'Allow USB debugging?' popup and tap 'Allow'")
-                    print("   3. If no popup appears, disable and re-enable 'Wireless debugging'")
-                    print("\nWait a moment, then type 'retry' to continue.")
-                    
-                    if self._prompt_wifi_connection("Switch to Wi-Fi debugging?"):
-                        continue
-                elif unauthorized:
-                    print("Detected devices that are not ready:")
-                    for device in unauthorized:
-                        print(f"  - {device.summary()}")
-                    print("Unlock your device and accept the USB debugging prompt, then try again.")
-                    
-                    if self._prompt_wifi_connection("Switch to Wi-Fi debugging?"):
-                        continue
-            
-            # If we have authorized devices, proceed with selection even if some are unauthorized
+                print("Devices that are not ready:")
+                for device in unauthorized:
+                    print(f"  - {device.summary()}")
+                if any(d.state == "unauthorized" for d in unauthorized):
+                    print("Unlock your device and accept the USB debugging prompt.")
+                if any(d.state == "offline" for d in unauthorized):
+                    print("Wait for Android to finish starting or reconnect the device.")
+
             if not authorized:
                 if self._prompt_wifi_connection("No authorised devices detected. Try Wi-Fi ADB?"):
                     continue
-                decision = self._prompt_enable_test_mode()
-                if decision == 'test':
-                    continue
+                decision = self._prompt_connection_retry()
                 if decision == 'quit':
                     return None
+                if decision == 'test':
+                    self.test_mode = True
                 continue
 
             selected = self._select_device(authorized)
@@ -417,10 +401,11 @@ class DeviceDetector:
                 if pairing_code:
                     pair_device(self.adb_path or resolve_adb_path(), pairing_host, pairing_code)
                 device = connect_wifi_device(self.adb_path or resolve_adb_path(), endpoint)
+            except ADBNotFoundError as exc:
+                print(str(exc))
+                return False
             except (ADBCommandError, DeviceSelectionError) as exc:
-                print("Failed to connect over Wi-Fi.")
-                if isinstance(exc, ADBCommandError) and exc.stderr:
-                    print(exc.stderr.strip())
+                print(f"Failed to connect over Wi-Fi: {exc}")
                 if isinstance(exc, DeviceSelectionError) and exc.devices:
                     print("Currently visible devices:")
                     for dev in exc.devices:
@@ -523,7 +508,7 @@ class DeviceDetector:
                 print(exc.stderr.strip())
             return False
         except DeviceSelectionError as exc:
-            print("Connected but the device did not appear in the adb list.")
+            print(str(exc))
             if exc.devices:
                 print("Currently visible devices:")
                 for device in exc.devices:

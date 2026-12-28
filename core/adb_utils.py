@@ -228,8 +228,8 @@ def run_command(
     except subprocess.TimeoutExpired as exc:
         raise ADBCommandError(
             "ADB command timed out",
-            stdout=(exc.stdout or ""),
-            stderr=(exc.stderr or "")
+            stdout=(exc.stdout or b"").decode("utf-8", "replace"),
+            stderr=(exc.stderr or b"").decode("utf-8", "replace")
         ) from exc
 
     if check and result.returncode != 0:
@@ -295,6 +295,7 @@ def find_authorized_device(
         for device in authorized:
             if device.serial == preferred_serial:
                 return device
+        raise DeviceSelectionError("Requested device is unavailable", devices=devices)
 
     if not authorized:
         raise DeviceSelectionError(
@@ -393,40 +394,23 @@ def connect_wifi_device(
         check=False
     )
 
-    if result.returncode != 0:
-        raise ADBCommandError(
-            "Failed to connect to Wi-Fi device",
-            returncode=result.returncode,
-            stdout=result.stdout,
-            stderr=result.stderr
-        )
+    # Some adb versions report connection failures on stdout with exit code 0.
+    message = (result.stderr or result.stdout or "").strip()
+    if result.returncode or message.lower().startswith(("failed", "cannot", "unable")):
+        raise ADBCommandError("Failed to connect to Wi-Fi device", returncode=result.returncode,
+                              stdout=result.stdout, stderr=message)
 
-    max_wait = 10 if wait_for_online else 2
-    for attempt in range(max_wait):
-        refreshed = list_devices(adb_path, timeout=timeout)
-        for device in refreshed:
-            if device.serial == host_with_port:
-                if device.state == 'device':
-                    return device
-                if attempt < max_wait - 1 and device.state == 'offline':
-                    if attempt == 0:
-                        print(f"Device connected but showing as [{device.state}]. Waiting for authorization...")
-                    time.sleep(1)
-                    break
-                return device
-        
-        if attempt < max_wait - 1:
-            time.sleep(0.5)
-    
-    refreshed = list_devices(adb_path, timeout=timeout)
-    for device in refreshed:
-        if device.serial == host_with_port:
-            return device
+    attempts = 10 if wait_for_online else 1
+    for attempt in range(attempts):
+        devices = list_devices(adb_path, timeout=timeout)
+        target = next((d for d in devices if d.serial == host_with_port), None)
+        if target and target.state == "device":
+            return target
+        if attempt + 1 < attempts:
+            time.sleep(1)
 
-    raise DeviceSelectionError(
-        "Connected to Wi-Fi device but it did not appear in the device list",
-        devices=refreshed
-    )
+    state = target.state if target else "not listed"
+    raise DeviceSelectionError(f"Wi-Fi device is not ready ({state})", devices=devices)
 
 
 def disconnect_device(

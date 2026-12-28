@@ -47,13 +47,18 @@ class RemovalHistory:
 
     def forget(self, package: str, device: Optional[str] = None) -> None:
         entries = self.load()
-        kept = [e for e in entries if not (e["package"] == package and (device is None or e.get("device") == device))]
+        kept = [e for e in entries if not (e["package"] == package and e.get("device") in (device, None))]
         if len(kept) != len(entries):
             self._save(kept)
 
     def for_device(self, device: Optional[str]) -> List[Dict[str, str]]:
         """Entries for this device, plus ones recorded without a serial. Newest first."""
-        entries = [e for e in self.load() if device is None or e.get("device") in (device, None)]
+        entries = self.load()
+        if device is not None:
+            current = [e for e in entries if e.get("device") == device]
+            names = {e["package"] for e in current}
+            legacy = [e for e in entries if e.get("device") is None and e["package"] not in names]
+            entries = current + legacy
         return sorted(entries, key=lambda e: e.get("removed_at", ""), reverse=True)
 
     def method_for(self, package: str, device: Optional[str]) -> str:

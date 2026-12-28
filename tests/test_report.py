@@ -35,6 +35,12 @@ class ReportTests(unittest.TestCase):
         facebook = next(e for e in self.report['packages'] if e['package'] == 'com.facebook.katana')
         self.assertEqual(facebook['listed_under'], 'Xiaomi')
 
+    def test_lower_brand_rating_does_not_hide_caution(self):
+        report = build_report(['com.shared.app'], REGISTRY, 'xiaomi')
+        self.assertEqual(report['packages'][0]['listed_under'], 'Xiaomi')
+        self.assertEqual(report['by_risk']['caution'], 1)
+        self.assertNotIn("Safe to remove:", format_summary(report))
+
     def test_own_brand_entry_wins(self):
         shared = next(e for e in self.report['packages'] if e['package'] == 'com.shared.app')
         self.assertEqual((shared['risk'], shared['listed_under']), ('caution', 'Samsung'))

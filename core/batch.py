@@ -40,7 +40,9 @@ def parse_package_text(text: str) -> List[str]:
 def read_package_list(path: str) -> List[str]:
     file = Path(path)
     try:
-        text = file.read_text(encoding="utf-8")
+        text = file.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise PackageListError(f"{path} must be a UTF-8 text file") from exc
     except OSError as exc:
         raise PackageListError(f"Can't read {path}: {exc.strerror or exc}") from exc
     if file.suffix.lower() == ".json":

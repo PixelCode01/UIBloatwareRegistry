@@ -60,7 +60,19 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     restore.add_argument("--restore-file", metavar="FILE", help="file with package names, in any format --remove-file takes")
     restore.add_argument("--restore-all", action="store_true",
                          help="restore everything this tool has removed from the connected phone")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    for name in ("remove", "remove_file", "restore", "restore_file", "report", "wifi_endpoint"):
+        value = getattr(args, name)
+        if value is not None and not value.strip():
+            parser.error(f"--{name.replace('_', '-')} cannot be empty")
+
+    removing = args.remove or args.remove_file or args.remove_safe
+    restoring = args.restore or args.restore_file or args.restore_all
+    if sum(map(bool, (removing, restoring, args.report))) > 1:
+        parser.error("Choose only one action: remove, restore or report")
+    if args.report and args.enable_tcpip:
+        parser.error("--report cannot be combined with --enable-tcpip")
+    return args
 
 
 def run_generic_menu(remover) -> None:
@@ -98,14 +110,19 @@ def run_report(args, detector, device_info, remover) -> None:
     installed = remover.get_installed_packages()
     if not installed:
         print("Couldn't read the installed packages.")
-        return
+        sys.exit(1)
 
     brand = None if args.brand == 'generic' else device_info.get('detected_brand')
-    report = build_report(installed, PackageRegistry().registry_data, brand, device_info,
-                          disabled=remover.get_disabled_packages())
+    disabled = remover.get_disabled_packages()
+    if disabled is None:
+        sys.exit("Could not check disabled apps. No report generated.")
+    report = build_report(installed, PackageRegistry().registry_data, brand, device_info, disabled=disabled)
     print(format_summary(report))
     if args.report != '-':
-        write_report(report, args.report)
+        try:
+            write_report(report, args.report)
+        except OSError as exc:
+            sys.exit(f"Could not save report: {exc}")
         print(f"\nReport saved to {args.report}")
 
 
@@ -155,7 +172,7 @@ def run_batch(args, detector, device_info, remover) -> int:
         return 0
     if not args.yes:
         if not sys.stdin.isatty():
-            print("Not a terminal: pass --yes to remove without confirmation.")
+            print(f"Not a terminal: pass --yes to {verb} without confirmation.")
             return 2
         if input(f"Type 'yes' to {verb} them: ").strip().lower() != "yes":
             print("Cancelled.")
@@ -220,18 +237,15 @@ def main():
     
     detector = DeviceDetector(test_mode=args.test)
 
-    if args.wifi_endpoint:
-        detector.connect_via_wifi(
-            endpoint=args.wifi_endpoint,
-            pairing_host=args.wifi_pair,
-            pairing_code=args.wifi_code
-        )
-    elif args.wifi and not args.test:
-        detector.connect_via_wifi()
-    
+    if not args.test and (args.wifi_endpoint or args.wifi):
+        if not detector.connect_via_wifi(endpoint=args.wifi_endpoint, pairing_host=args.wifi_pair,
+                                         pairing_code=args.wifi_code):
+            sys.exit(1)
+
     if not args.test:
         print("Detecting connected device...")
     device_info = detector.get_device_info()
+    args.test = detector.test_mode
     
     if not device_info:
         if not args.test:
@@ -240,8 +254,8 @@ def main():
             print("2. USB debugging is enabled")
             print("3. ADB is installed and in PATH")
             print("\nTip: Use --test flag to run in test mode without a device")
-        return
-    
+        sys.exit(1)
+
     if args.brand:
         device_info['detected_brand'] = args.brand
 
@@ -249,9 +263,10 @@ def main():
     print()
     
     if args.enable_tcpip and not args.test:
-        if detector.enable_tcpip_on_current_device(port=args.tcpip_port):
-            print(f"TCP/IP debugging enabled on port {args.tcpip_port}.")
-            print("You can now connect from the same network using the device's IP address.")
+        if not detector.enable_tcpip_on_current_device(port=args.tcpip_port):
+            sys.exit(1)
+        print(f"TCP/IP debugging enabled on port {args.tcpip_port}.")
+        print("You can now connect from the same network using the device's IP address.")
 
     remover = None if args.brand == 'generic' else detector.get_supported_remover()
 
@@ -325,4 +340,7 @@ def main():
             print("Invalid choice. Please select 1 to 6.")
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except EOFError:
+        sys.exit("Input ended before a choice was made.")

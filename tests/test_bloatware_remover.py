@@ -98,6 +98,28 @@ class UninstallAndRestoreTests(unittest.TestCase):
             return responses.pop(0)
         return mock.patch.object(self.remover, "_run_adb", side_effect=run)
 
+    def test_core_packages_are_protected_in_both_modes(self):
+        with self.fake_adb([]):
+            for disable in (False, True):
+                self.remover.disable_only = disable
+                self.assertFalse(self.remover.uninstall_package("com.android.phone"))
+
+    def test_disable_only_lists_enabled_packages(self):
+        self.remover.disable_only = True
+        with self.fake_adb([FakeResult("package:com.x")]):
+            self.assertEqual(self.remover.get_installed_packages(), ["com.x"])
+        self.assertEqual(self.calls[0], ["shell", "pm", "list", "packages", "-e", "--user", "0"])
+
+    def test_stderr_is_not_an_uninstall_success(self):
+        with self.fake_adb([FakeResult("", "Failure [not installed for 0]")]):
+            self.assertFalse(self.remover.uninstall_package("com.x"))
+        self.assertEqual(self.remover.history.load(), [])
+
+    def test_restore_survives_history_write_failure(self):
+        with self.fake_adb([FakeResult("Package com.x installed for user: 0")]), \
+             mock.patch.object(self.remover.history, "forget", side_effect=OSError("read only")):
+            self.assertTrue(self.remover.restore_package("com.x"))
+
     def test_successful_uninstall_is_recorded(self) -> None:
         with self.fake_adb([FakeResult("Success")]):
             self.assertTrue(self.remover.uninstall_package("com.facebook.katana"))
