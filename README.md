@@ -22,7 +22,7 @@ You can browse all the lists in the [web explorer](https://pixelcode01.github.io
 
 The tool needs `adb`. If it can't find one, it downloads Google's platform tools into a `platform-tools` folder next to the program. To use your own, put it on your PATH or set `ADB_PATH` to the full path of `adb`.
 
-Windows Defender sometimes flags PyInstaller builds. That's a false positive; [SECURITY.md](SECURITY.md) explains how to check the file, or you can run from source instead.
+If Microsoft Defender flags the Windows download, keep it quarantined and follow the [verification and reporting instructions](SECURITY.md).
 
 ### Running from source
 

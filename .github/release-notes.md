@@ -23,4 +23,4 @@
 
 You need ADB installed and USB debugging turned on. `HASHES.md` has SHA256 hashes if you want to check the files.
 
-Windows Defender sometimes flags PyInstaller builds. It's a false positive, see [SECURITY.md](https://github.com/PixelCode01/UIBloatwareRegistry/blob/main/SECURITY.md). You can also just run it from source with `python main.py`.
+If Microsoft Defender flags the Windows download, keep it quarantined and see [SECURITY.md](https://github.com/PixelCode01/UIBloatwareRegistry/blob/main/SECURITY.md). You can also just run it from source with `python main.py`.

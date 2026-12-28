@@ -2,14 +2,17 @@
 
 ## Windows Defender warnings
 
-Windows Defender and some other antivirus tools flag the Windows release. The executable is built with PyInstaller, which packs Python and the program into one unsigned file, and antivirus heuristics often treat files like that as suspicious. It's a false positive, but you don't have to take that on trust:
+The Windows release is an unsigned PyInstaller executable. If Defender flags a download, leave it quarantined and keep protection enabled. Record the release version and the detection name from Windows Security → Protection history.
 
-- Each release has a `HASHES.md` with SHA-256 hashes. Compare with `Get-FileHash -Algorithm SHA256 android-bloatware-remover-windows.exe`.
-- The release is built by the public "Build and Release" GitHub Actions workflow from the tagged source, so you can read exactly what went into it.
-- You can upload the file to VirusTotal to see what other scanners say.
-- Or skip the executable: run `python main.py` from a clone, or build it yourself with `pip install -r requirements-build.txt` and `python scripts/build_exe.py`.
+If the file is available, compare its SHA-256 hash with the entry in the same release's `HASHES.md`.
 
-If you trust the file and Defender blocks it, add an exclusion for it under Windows Security > Virus & threat protection > Manage settings > Exclusions.
+```powershell
+Get-FileHash -Algorithm SHA256 .\android-bloatware-remover-windows.exe
+```
+
+A matching hash confirms that the file matches the published asset. It cannot establish whether the file is safe. If the hashes differ, stop and report the mismatch privately. You can also review the tagged source and run `python main.py` from a trusted checkout.
+
+Maintainers can [submit the exact release file to Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission) as a software developer for review. Include the detection name, release URL and build details. Check the result before describing a detection as a false positive. For signed releases, sign and timestamp the final Windows executable before generating the published hashes.
 
 ## What the tool does
 
@@ -19,8 +22,10 @@ It sends nothing anywhere. The only download it ever does is Google's Android pl
 adb devices
 adb shell getprop ro.product.brand
 adb shell pm list packages --user 0
+adb shell pm disable-user --user 0 <package>       # disable
+adb shell pm enable --user 0 <package>             # enable
 adb shell pm uninstall --user 0 <package>          # remove for your user
-adb shell cmd package install-existing <package>   # restore
+adb shell cmd package install-existing --user 0 <package>   # restore
 ```
 
 On your computer it writes a log file, `removed_packages.json` and any backup files you ask for, all in the folder you run it from.
