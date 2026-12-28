@@ -54,7 +54,9 @@ class RemovalHistory:
     def for_device(self, device: Optional[str]) -> List[Dict[str, str]]:
         """Entries for this device, plus ones recorded without a serial. Newest first."""
         entries = self.load()
-        if device is not None:
+        if device is None:
+            entries = [e for e in entries if e.get("device") is None]
+        else:
             current = [e for e in entries if e.get("device") == device]
             names = {e["package"] for e in current}
             legacy = [e for e in entries if e.get("device") is None and e["package"] not in names]

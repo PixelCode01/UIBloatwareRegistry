@@ -77,9 +77,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 def run_generic_menu(remover) -> None:
     print("Available options:")
-    print("1. List all apps and select what to remove")
-    print("2. Manually remove by package or app name")
-    print("3. Restore removed apps")
+    print(f"1. List all apps and select what to {remover.action}")
+    print(f"2. Manually {remover.action} by package or app name")
+    print("3. Restore removed or disabled apps")
     print("4. Exit")
 
     while True:
@@ -138,14 +138,16 @@ def run_batch(args, detector, device_info, remover) -> int:
     except PackageListError as exc:
         print(exc)
         return 2
+    registry = PackageRegistry()
+    risks = risk_lookup(registry.registry_data)
     if args.remove_safe:
         if remover is None:
             print("There's no list for this brand, so --remove-safe has nothing to pick from.")
             return 2
         wanted = {"safe", "caution"} if args.allow_caution else {"safe"}
-        brand_packages = PackageRegistry().get_all_packages_flat(remover.brand.lower())
+        brand_packages = registry.get_all_packages_flat(remover.brand.lower())
         packages += [p["name"] for p in brand_packages
-                     if p.get("risk") in wanted and p["name"] not in packages]
+                     if risks.get(p["name"]) in wanted and p["name"] not in packages]
     if not packages:
         print("No package names found.")
         return 2
@@ -165,7 +167,7 @@ def run_batch(args, detector, device_info, remover) -> int:
         print("Couldn't read the installed packages.")
         return 1
 
-    plan = plan_removal(packages, installed, risk_lookup(PackageRegistry().registry_data),
+    plan = plan_removal(packages, installed, risks,
                         CORE_SYSTEM_PACKAGES, args.allow_caution, args.allow_dangerous)
     print("\n".join(describe_plan(plan, verb)))
     if not plan["remove"]:
@@ -284,7 +286,7 @@ def main():
         # No curated list for this brand, but the generic modes still work.
         brand_label = (device_info.get('manufacturer') or device_info.get('brand') or 'this phone').title()
         print(f"There's no bloatware list for {brand_label} yet.")
-        print("You can still pick apps from everything installed, or remove a package by name.")
+        print("You can still select installed apps or search by name.")
         print("Phones with a ready-made list: " + ", ".join(DeviceDetector.supported_brands()))
         print()
         remover = GenericRemover(brand_label, test_mode=args.test)
@@ -305,11 +307,11 @@ def main():
     print()
 
     print("Available options:")
-    print("1. Interactive removal (recommended for beginners)")
-    print("2. List all apps and select what to remove")
-    print("3. Manually remove by package or app name")
-    print("4. Remove all safe packages on the list (caution ones optional)")
-    print("5. Restore removed apps")
+    print("1. Review packages one by one (recommended for beginners)")
+    print(f"2. List all apps and select what to {remover.action}")
+    print(f"3. Manually {remover.action} by package or app name")
+    print(f"4. {remover.action.capitalize()} all safe packages on the list (caution ones optional)")
+    print("5. Restore removed or disabled apps")
     print("6. Exit")
     
     while True:
@@ -320,7 +322,7 @@ def main():
             break
         elif choice == '2':
             print("This will list all installed applications on your device.")
-            print("You can then select which ones to remove.")
+            print(f"You can then select which ones to {remover.action}.")
             if input("Continue? (y/n): ").lower().strip() == 'y':
                 remover.list_all_apps_removal()
             break

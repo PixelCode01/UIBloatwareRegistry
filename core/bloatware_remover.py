@@ -80,6 +80,7 @@ class BloatwareRemover(ABC):
         self.device_serial = None
         self._last_wifi_endpoint = None
         self.history = RemovalHistory()
+        self._restore_support = {}
 
     def _setup_logging(self) -> logging.Logger:
         # basicConfig() only configures the root logger once, so with several
@@ -330,6 +331,20 @@ class BloatwareRemover(ABC):
         return [line.replace('package:', '').strip() for line in (result.stdout or '').split('\n')
                 if line.startswith('package:')]
 
+    def _can_restore_uninstall(self) -> bool:
+        # Older Android releases can uninstall for user 0 but have no way to undo it.
+        if self.device_serial not in self._restore_support:
+            for command in (['cmd', 'package'], ['pm']):
+                result = self._run_adb(['shell', *command, 'help'], check=False)
+                help_text = f"{result.stdout or ''} {result.stderr or ''}"
+                if 'install-existing' in help_text.split():
+                    self._restore_support[self.device_serial] = True
+                    break
+            else:
+                self._restore_support[self.device_serial] = False
+                print("Could not verify install-existing support. Use --disable to keep apps restorable.")
+        return self._restore_support[self.device_serial]
+
     def uninstall_package(self, package: str) -> bool:
         if package in CORE_SYSTEM_PACKAGES:
             self.logger.warning("Skipping protected system package %s", package)
@@ -348,6 +363,8 @@ class BloatwareRemover(ABC):
         else:
             command = ['shell', 'pm', 'uninstall', '--user', '0', package]
         try:
+            if not self.disable_only and not self._can_restore_uninstall():
+                return False
             result = self._run_adb(command, check=False, timeout=60)
         except (ADBCommandError, DeviceSelectionError) as exc:
             self.logger.error("Error removing %s: %s", package, exc)
@@ -730,7 +747,7 @@ class BloatwareRemover(ABC):
             include_caution = input(f"Also {self.action} the CAUTION packages? (y/N): ").lower().strip() == 'y'
         packages = self.bulk_removal_candidates(installed, include_caution)['remove']
         if not packages:
-            print("Nothing to remove.")
+            print(f"Nothing to {self.action}.")
             return
 
         mode_text = "TEST MODE: " if self.test_mode else ""
@@ -1170,7 +1187,7 @@ class BloatwareRemover(ABC):
                     print(f"No valid numbers between 1 and {len(matches)}. Try again.")
 
             if not selected_packages:
-                print("No packages selected for removal.")
+                print("No packages selected.")
                 continue
 
             print("=" * 50)
@@ -1187,7 +1204,7 @@ class BloatwareRemover(ABC):
             if input(f"Proceed and {self.action} the selected apps? (type '{confirm_text}' to confirm): ").lower().strip() == confirm_text:
                 self.remove_packages(selected_packages, skip_connection_check=True)
 
-                if input("Remove another app? (y/n): ").lower().strip() == 'y':
+                if input(f"{self.action.capitalize()} another app? (y/n): ").lower().strip() == 'y':
                     installed_packages = [pkg for pkg in installed_packages if pkg not in selected_packages]
                     for pkg in selected_packages:
                         self._app_name_cache.pop(pkg, None)
@@ -1198,7 +1215,7 @@ class BloatwareRemover(ABC):
                             return
                     continue
                 else:
-                    print("Manual removal complete.")
+                    print("Done.")
                     return
             else:
                 print("Removal cancelled for the selected apps.")

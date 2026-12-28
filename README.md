@@ -68,9 +68,9 @@ Options:
 
 ### Undoing a removal
 
-Apps are removed for your user (`pm uninstall --user 0`), or disabled with `--disable`. The APK stays on the system partition, so nothing is lost for good.
+The Python CLI checks for `install-existing` before uninstalling for user 0. If Android lacks that command, use `--disable` and restore with `pm enable`. Raw ADB commands and standalone shell scripts skip this check. Only apps still present on the system image can be reinstalled this way. App data can be lost.
 
-Every removal is recorded in `removed_packages.json` in the folder you run the tool from. **Restore removed apps** shows that list and reinstalls what you pick, or any package name you type. You can do the same by hand:
+Every removal is recorded in `removed_packages.json` in the folder you run the tool from. **Restore removed or disabled apps** shows that list and reinstalls what you pick, or any package name you type. You can do the same by hand:
 
 ```bash
 adb shell cmd package install-existing --user 0 com.example.app

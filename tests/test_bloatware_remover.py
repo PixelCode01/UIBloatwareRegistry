@@ -110,8 +110,22 @@ class UninstallAndRestoreTests(unittest.TestCase):
             self.assertEqual(self.remover.get_installed_packages(), ["com.x"])
         self.assertEqual(self.calls[0], ["shell", "pm", "list", "packages", "-e", "--user", "0"])
 
+    def test_missing_restore_command_blocks_uninstall(self):
+        with self.fake_adb([FakeResult("uninstall"), FakeResult("pm uninstall")]):
+            self.assertFalse(self.remover.uninstall_package("com.x"))
+            self.assertFalse(self.remover.uninstall_package("com.y"))
+        self.assertEqual(self.calls, [["shell", "cmd", "package", "help"], ["shell", "pm", "help"]])
+        self.assertEqual(self.remover.history.load(), [])
+
+    def test_pm_restore_support_is_checked_once_per_phone(self):
+        with self.fake_adb([FakeResult(""), FakeResult("pm install-existing PACKAGE"),
+                            FakeResult("Success"), FakeResult("Success")]):
+            self.assertTrue(self.remover.uninstall_package("com.x"))
+            self.assertTrue(self.remover.uninstall_package("com.y"))
+        self.assertEqual(self.calls[-1], ["shell", "pm", "uninstall", "--user", "0", "com.y"])
+
     def test_stderr_is_not_an_uninstall_success(self):
-        with self.fake_adb([FakeResult("", "Failure [not installed for 0]")]):
+        with self.fake_adb([FakeResult("install-existing PACKAGE"), FakeResult("", "Failure [not installed for 0]")]):
             self.assertFalse(self.remover.uninstall_package("com.x"))
         self.assertEqual(self.remover.history.load(), [])
 
@@ -121,12 +135,12 @@ class UninstallAndRestoreTests(unittest.TestCase):
             self.assertTrue(self.remover.restore_package("com.x"))
 
     def test_successful_uninstall_is_recorded(self) -> None:
-        with self.fake_adb([FakeResult("Success")]):
+        with self.fake_adb([FakeResult("install-existing PACKAGE"), FakeResult("Success")]):
             self.assertTrue(self.remover.uninstall_package("com.facebook.katana"))
         self.assertEqual([e["package"] for e in self.remover.history.load()], ["com.facebook.katana"])
 
     def test_failed_uninstall_is_not_recorded(self) -> None:
-        with self.fake_adb([FakeResult("Failure [not installed for 0]", returncode=1)]):
+        with self.fake_adb([FakeResult("install-existing PACKAGE"), FakeResult("Failure [not installed for 0]", returncode=1)]):
             self.assertFalse(self.remover.uninstall_package("com.x"))
         self.assertEqual(self.remover.history.load(), [])
 
@@ -159,7 +173,7 @@ class UninstallAndRestoreTests(unittest.TestCase):
     def test_failed_disable_is_not_recorded(self) -> None:
         self.remover.disable_only = True
         with self.fake_adb([FakeResult("", "Exception: Cannot disable a protected package", returncode=255)]):
-            self.assertFalse(self.remover.uninstall_package("com.android.phone"))
+            self.assertFalse(self.remover.uninstall_package("com.example.protected"))
         self.assertEqual(self.remover.history.load(), [])
 
     def test_disabled_packages_are_read_from_pm(self) -> None:

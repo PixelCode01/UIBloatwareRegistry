@@ -48,6 +48,12 @@ class CliSafetyTests(unittest.TestCase):
             with self.assertRaises(PackageListError):
                 read_package_list(str(path))
 
+    def test_disable_menu_names_the_action(self):
+        with patch("sys.argv", ["main.py", "--test", "--brand", "generic", "--disable"]), \
+             patch("builtins.input", return_value="4"), patch("sys.stdout", io.StringIO()) as output:
+            main.main()
+        self.assertIn("select what to disable", output.getvalue())
+
     def test_report_write_error(self):
         with tempfile.TemporaryDirectory() as folder, \
              patch("sys.argv", ["main.py", "--test", "--report", folder]), \
@@ -100,6 +106,14 @@ class ConnectionTests(unittest.TestCase):
 
 
 class HistoryTests(unittest.TestCase):
+    def test_no_serial_does_not_select_other_phones(self):
+        with tempfile.TemporaryDirectory() as folder:
+            history = RemovalHistory(str(Path(folder) / "history.json"))
+            history.record("com.a", "Test", "phone")
+            self.assertEqual(history.for_device(None), [])
+            history.record("com.b", "Test")
+            self.assertEqual([entry["package"] for entry in history.for_device(None)], ["com.b"])
+
     def test_device_specific_method_wins_over_legacy_entry(self):
         with tempfile.TemporaryDirectory() as folder:
             history = RemovalHistory(str(Path(folder) / "history.json"))
