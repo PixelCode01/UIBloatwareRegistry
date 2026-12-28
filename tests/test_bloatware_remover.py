@@ -74,6 +74,20 @@ class RemovalHistoryTests(unittest.TestCase):
         self.assertEqual([e["package"] for e in self.history.for_device("SER1")], ["com.b"])
         self.assertEqual(len(self.history.load()), 2)
 
+    def test_restore_list_handles_bad_dates_and_duplicate_entries(self):
+        import json
+        with open(self.history.path, "w") as f:
+            json.dump([
+                {"package": "com.a", "removed_at": None},
+                {"package": "com.b", "removed_at": "2025-02-01", "method": "disable"},
+                {"package": "com.b", "removed_at": "2025-01-01"},
+                {"package": ""},
+            ], f)
+        entries = self.history.for_device("SER1")
+        self.assertEqual([e["package"] for e in entries], ["com.b", "com.a"])
+        self.assertEqual(entries[1]["removed_at"], "")
+        self.assertEqual(self.history.method_for("com.b", "SER1"), "disable")
+
     def test_corrupt_file_reads_as_empty(self) -> None:
         with open(self.history.path, "w") as f:
             f.write("{oops")

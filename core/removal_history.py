@@ -10,6 +10,8 @@ import json
 import os
 from typing import Dict, List, Optional
 
+from .batch import PACKAGE_RE
+
 HISTORY_FILE = os.environ.get("UIBR_HISTORY_FILE", "removed_packages.json")
 
 
@@ -25,7 +27,17 @@ class RemovalHistory:
             return []
         if not isinstance(data, list):
             return []
-        return [e for e in data if isinstance(e, dict) and isinstance(e.get("package"), str)]
+        entries = []
+        for entry in data:
+            if not isinstance(entry, dict):
+                continue
+            name = entry.get("package")
+            if not isinstance(name, str) or not PACKAGE_RE.fullmatch(name):
+                continue
+            if not isinstance(entry.get("removed_at"), str):
+                entry["removed_at"] = ""
+            entries.append(entry)
+        return entries
 
     def _save(self, entries: List[Dict[str, str]]) -> None:
         tmp_path = self.path + ".tmp"
@@ -53,15 +65,11 @@ class RemovalHistory:
 
     def for_device(self, device: Optional[str]) -> List[Dict[str, str]]:
         """Entries for this device, plus ones recorded without a serial. Newest first."""
-        entries = self.load()
-        if device is None:
-            entries = [e for e in entries if e.get("device") is None]
-        else:
-            current = [e for e in entries if e.get("device") == device]
-            names = {e["package"] for e in current}
-            legacy = [e for e in entries if e.get("device") is None and e["package"] not in names]
-            entries = current + legacy
-        return sorted(entries, key=lambda e: e.get("removed_at", ""), reverse=True)
+        # An exact serial takes priority over legacy records without one.
+        entries = [e for e in self.load() if e.get("device") in (device, None)]
+        entries.sort(key=lambda e: (e.get("device") == device, e["removed_at"]))
+        latest = {entry["package"]: entry for entry in entries}
+        return sorted(latest.values(), key=lambda e: e["removed_at"], reverse=True)
 
     def method_for(self, package: str, device: Optional[str]) -> str:
         """How the package was taken off this phone: "uninstall" or "disable".
