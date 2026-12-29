@@ -1,75 +1,50 @@
 # Android Bloatware Remover
 ![GitHub All Releases](https://img.shields.io/github/downloads/PixelCode01/UIBloatwareRegistry/total?style=flat-square) [![Tests](https://github.com/PixelCode01/UIBloatwareRegistry/actions/workflows/tests.yml/badge.svg)](https://github.com/PixelCode01/UIBloatwareRegistry/actions/workflows/tests.yml)
 
-Use Android Debug Bridge (ADB) to find, disable or uninstall pre-installed apps without rooting your phone. The tool works on Android **user 0**, usually the phone’s owner.
+Remove pre-installed apps from an Android phone over ADB, without root. It has curated package lists for 15 brands, marks each package as safe, caution or dangerous, and can put removed apps back.
 
-If you’re unsure about an app, **disable it first**. You can turn it back on without reinstalling it. Some system apps can be disabled even when Android refuses to uninstall them. Uninstalling can erase app data, and some phones can’t reinstall a removed app through ADB.
+Package lists: Samsung, Xiaomi/Redmi/POCO, Oppo, Vivo/iQOO, Realme, Tecno, OnePlus, Huawei, Honor, Motorola, Nothing, Asus, Google Pixel, Infinix and Lenovo.
 
-## Connect your phone
+Other phones work too. Without a list you can still go through every installed app and pick what to remove, or remove a package by name.
 
-1. On the phone, open **Settings → About phone** and tap **Build number** seven times. On some phones it’s under **Software information**.
-2. Open **Developer options** and turn on **USB debugging**.
-3. Download the file for your computer from [Releases](https://github.com/PixelCode01/UIBloatwareRegistry/releases). Open a terminal in the download folder.
-4. Connect the unlocked phone with a USB data cable. Run the report command for your system. Accept the debugging prompt on the phone if you recognize the computer.
+You can browse all the lists in the [web explorer](https://pixelcode01.github.io/UIBloatwareRegistry/). Tick the packages you want gone and download them as a list for `--remove-file`, or copy the adb commands (uninstall or disable, and the matching restore commands, to keep in case you change your mind).
 
-| System | Download | Run a read-only report |
-| --- | --- | --- |
-| Windows (PowerShell) | `android-bloatware-remover-windows.exe` | `.\android-bloatware-remover-windows.exe --report` |
-| Linux | `android-bloatware-remover-linux` | `./android-bloatware-remover-linux --report` |
-| macOS | `android-bloatware-remover-macos` | `./android-bloatware-remover-macos --report` |
+![Checking a phone with --report, then going through packages one by one](docs/demo.gif)
 
-On Linux or macOS, make the file executable first with `chmod +x android-bloatware-remover-linux` or `chmod +x android-bloatware-remover-macos`. If Microsoft Defender flags the Windows download, leave it quarantined and follow the [verification and reporting instructions](SECURITY.md).
+![Web explorer filtered to Samsung, safe, "facebook"](docs/explorer.png)
 
-The program looks for `adb` on your PATH. You can also set `ADB_PATH` to the full path of the executable. If it can’t find ADB, it downloads Google’s Platform Tools into a `platform-tools` folder next to the program.
+## Quick start
 
-To install ADB yourself, use `brew install android-platform-tools` on macOS, `sudo apt install android-tools-adb` on Debian or Ubuntu, or download [Google’s Platform Tools ZIP](https://developer.android.com/tools/releases/platform-tools) for Windows.
+1. Turn on USB debugging: Settings → About phone → tap Build number 7 times, then Settings → Developer options → USB debugging.
+2. Download the file for your computer from [Releases](https://github.com/PixelCode01/UIBloatwareRegistry/releases):
+   `android-bloatware-remover-windows.exe`, `android-bloatware-remover-linux` or `android-bloatware-remover-macos`.
+3. Plug in the phone, run the file and accept the debugging prompt on the phone.
 
-### Run from source
+The tool needs `adb`. If it can't find one, it downloads Google's platform tools into a `platform-tools` folder next to the program. To use your own, put it on your PATH or set `ADB_PATH` to the full path of `adb`.
 
-Use Python 3.10 or newer. You can try the menus without connecting a phone.
+If Microsoft Defender flags the Windows download, keep it quarantined and follow the [verification and reporting instructions](SECURITY.md).
+
+### Running from source
 
 ```bash
 git clone https://github.com/PixelCode01/UIBloatwareRegistry.git
 cd UIBloatwareRegistry
-python main.py --test --brand samsung
+python main.py
 ```
 
-Run `python main.py` to connect to a phone. If you downloaded an executable, replace `python main.py` in the examples below with the command for your system, keeping only the flags you want.
+ADB: `brew install android-platform-tools` on macOS, `sudo apt install android-tools-adb` on Debian/Ubuntu, or Google's Platform Tools zip on Windows.
 
-## Check what’s installed
+## Using it
 
-```bash
-python main.py --report
-python main.py --report phone.md
-python main.py --report phone.json
+The tool detects the phone's brand and shows a menu:
+
+1. **Interactive** - goes through the known bloatware for your brand one package at a time
+2. **All apps** - lists everything installed with its risk level, you pick by number (`1,3,5-8`)
+3. **Manual** - search by package name (`com.facebook.katana`) or app name (`facebook`)
+4. **Remove all** - removes every installed SAFE package on your brand's list, and CAUTION ones if you say so. DANGEROUS packages are never removed in bulk
+5. **Restore** - puts back apps you removed earlier
+
 ```
-
-The report checks every brand’s list because apps like Facebook and Netflix ship on many phones. It counts installed matches by risk and lists disabled apps separately. The Markdown and JSON files include the matching package names and descriptions.
-
-The 15 brand lists cover Samsung, Xiaomi (Redmi and POCO), Oppo, Vivo (iQOO), Realme, Tecno, OnePlus, Huawei, Honor, Motorola, Nothing, Asus, Google Pixel, Infinix and Lenovo.
-
-If your phone has no curated list, you can still browse installed apps, search by name and restore apps. To try that menu without a device, run `python main.py --test --brand generic`. Use `--test --brand xiaomi` to try a different list. Test mode simulates the phone and sends no ADB commands. On a connected phone, `--brand xiaomi` overrides automatic detection and uses Xiaomi’s list.
-
-![Checking a phone with --report, then reviewing packages one by one](docs/demo.gif)
-
-## Choose apps in the menu
-
-Run `python main.py --disable` to turn apps off, or `python main.py` to uninstall them. If you have a spare phone, try it there first.
-
-| Menu option | What it does |
-| --- | --- |
-| 1. Review packages | Walk through installed apps from your brand’s list one at a time. |
-| 2. List all apps | Select apps by number or range, such as `1,3,5-8`. Protected system packages are hidden. |
-| 3. Search | Enter a package name like `com.facebook.katana` or part of an app name like `facebook`. |
-| 4. Bulk removal | Select all installed **safe** apps on your brand’s list. You can include **caution** apps. This option always skips **dangerous** apps. |
-| 5. Restore | Reinstall removed apps or turn disabled apps back on. |
-| 6. Exit | Close the program. |
-
-These numbers apply to phones with a curated list. The generic menu has fewer options.
-
-**Safe** means the app is usually optional. **Caution** means removing it may break a feature you use. **Dangerous** means removal could leave the phone unusable. If brands disagree, the tool uses the highest risk. An **unknown** app hasn’t been rated.
-
-```text
  12. [SAFE] Facebook
      Package: com.facebook.katana
      Description: Facebook
@@ -81,82 +56,60 @@ These numbers apply to phones with a curated list. The generic menu has fewer op
 Enter your selection: 12,15-18
 ```
 
-The menu can save your selection to a timestamped JSON file before making changes. This backs up the package names only. It does not save APKs or app data.
+Options:
 
-## Work from a list
+- `--report` prints how many listed apps are installed, split by risk, and exits without changing anything. `--report phone.md` or `--report phone.json` also saves the full list. Packages are matched against every brand's list, since apps like Facebook and Netflix show up on many phones. Apps you've already disabled are listed apart and not counted.
+- `--remove com.a,com.b` or `--remove-file list.txt` removes a list without the menus. The file can be plain package names, a script copied from the web explorer, or a backup `.json` this tool wrote, so you can repeat one phone's cleanup on another. Packages that aren't installed are skipped, CAUTION and DANGEROUS ones need `--allow-caution` / `--allow-dangerous`, and a few core system packages are never removed. Add `--yes` to skip the confirmation (required when not running in a terminal). The exit code is 0 on success, 1 if a removal failed and 2 for bad input.
+- `--remove-safe` removes every package the list marks SAFE for your phone's brand, with the same checks and confirmation. Add `--allow-caution` to include CAUTION ones. A package that another brand rates higher keeps the higher rating.
+- `--disable` turns packages off (`pm disable-user`) instead of uninstalling them, for the menus and the options above. It's the gentler choice, and it works for some system apps that refuse `pm uninstall`. Restoring turns a disabled package back on.
+- `--restore com.a,com.b`, `--restore-file list.txt` or `--restore-all` puts packages back the same way. `--restore-all` restores everything this tool has removed from the connected phone. Only apps that are still on the phone's system image can come back.
+- `--test` runs without a phone and makes no changes. Add `--brand xiaomi` (or `--brand generic`) to try another brand's list.
+- `--wifi`, `--wifi-endpoint`, `--wifi-pair`, `--wifi-code` and `--enable-tcpip` connect over Wi-Fi. See [WIFI_ADB_GUIDE.md](WIFI_ADB_GUIDE.md).
 
-In the [web explorer](https://pixelcode01.github.io/UIBloatwareRegistry/), filter by brand or risk, select packages and download the list for `--remove-file`. You can also copy ADB commands. Save the matching undo commands before running them.
+### Undoing a removal
 
-![Web explorer filtered to safe Samsung packages matching Facebook](docs/explorer.png)
+The Python CLI checks for `install-existing` before uninstalling for user 0. If Android lacks that command, use `--disable` and restore with `pm enable`. Raw ADB commands and standalone shell scripts skip this check. Only apps still present on the system image can be reinstalled this way. App data can be lost.
 
-Run the first command to preview your list without a phone. Once you’ve checked it, connect your phone and run the second command to disable the apps.
-
-```bash
-python main.py --test --disable --remove-file bloatware-list.txt
-python main.py --disable --remove-file bloatware-list.txt
-```
-
-Test mode assumes the packages you supply are installed. Check the actual selection on the second run before confirming.
-
-- `--remove com.a,com.b` selects packages by name. Replace the examples with actual package IDs.
-- `--remove-file list.txt` accepts plain names, a removal script copied from the explorer, or a JSON backup made by the tool. You can reuse a selection on another phone. Add `--disable` explicitly to turn apps off, even if the input file contains disable commands.
-- `--remove-safe` selects safe packages on your phone’s brand list. Add `--allow-caution` to include caution packages.
-- For explicit names and files, caution and dangerous packages require `--allow-caution` and `--allow-dangerous` respectively. Missing and protected core packages are skipped. **Unlisted packages can still be removed if you name them explicitly.**
-- `--yes` skips confirmation. It’s required without an interactive terminal. Batch commands return `0` on success, including when everything was skipped, `1` on failure and `2` for invalid input or missing confirmation.
-
-Run reports, removals and restores as separate commands. Use `python main.py --help` for the full option list.
-
-## Undo a change
-
-Run the tool from the same folder as before. It keeps a record of successful changes in `removed_packages.json` and uses it to decide whether to reinstall or re-enable each app. The history is matched by device serial. If you switched between USB and Wi-Fi, try the original connection.
+Every removal is recorded in `removed_packages.json` in the folder you run the tool from. **Restore removed or disabled apps** shows that list and reinstalls what you pick, or any package name you type. You can do the same by hand:
 
 ```bash
-python main.py --restore com.a,com.b
-python main.py --restore-file list.txt
-python main.py --restore-all
-```
-
-Use the **Restore** menu to select individual history entries or type a package name. `--restore-all` tries every recorded change for the connected phone. The tool can reinstall an app only if its APK is still available on the device.
-
-The CLI checks for `install-existing` before it uninstalls anything. If Android lacks that command, use `--disable`. Standalone shell scripts and raw ADB commands skip this check and don’t update the tool’s history.
-
-To undo a change by hand, choose the command that matches what you did.
-
-```bash
-# Reinstall a system app removed for user 0
 adb shell cmd package install-existing --user 0 com.example.app
-
-# Turn a disabled app back on
-adb shell pm enable --user 0 com.example.app
+adb shell pm enable --user 0 com.example.app   # for one turned off with --disable
 ```
 
-Some apps return after a system update. A factory reset usually restores pre-installed apps but erases your personal data.
+A factory reset also brings everything back, and some apps return after system updates.
 
-## Wi-Fi and Shizuku
+### Without a computer (Shizuku)
 
-For wireless ADB, start with `python main.py --wifi`. The [Wi-Fi guide](WIFI_ADB_GUIDE.md) covers `--wifi-endpoint`, `--wifi-pair`, `--wifi-code` and `--enable-tcpip`.
+Each brand folder has a shell script, for example `Samsung/samsung_remover.sh`. Install [Shizuku](https://github.com/RikkaApps/Shizuku/releases), then run the script from a terminal app that works with it. [SHIZUKU.md](SHIZUKU.md) has the setup steps.
 
-To run a brand script on the phone, install [Shizuku](https://github.com/RikkaApps/Shizuku/releases) and follow the [terminal setup guide](SHIZUKU.md). Each brand folder contains a script, for example [Samsung/samsung_remover.sh](Samsung/samsung_remover.sh). Android 11 and newer support setup without a computer. Older versions need a computer to start Shizuku over USB.
+## Before you remove things
 
-## Package data and development
+- Start with packages marked SAFE. CAUTION ones can break a feature; DANGEROUS ones can break the phone.
+- Try it on a phone you don't depend on first.
+- The menu can save the selected packages to a timestamped backup file before removing.
 
-Edit [packages_registry.json](packages_registry.json) to change the lists. Before adding a package, check that it ships on that brand’s phones and find out what stops working without it. See [CONTRIBUTING.md](CONTRIBUTING.md) for the review criteria and the optional read-only Android test.
+## Package data
+
+All lists live in `packages_registry.json`. To get them as one flat JSON file (package, brand, description, risk, category):
 
 ```bash
-python -m unittest discover -s tests -v
-python scripts/generate_brand_files.py --all
-python scripts/generate_data_bundle.py
+python scripts/generate_data_bundle.py   # writes build/data.json
 ```
 
-CI checks the generated brand files (`.py`, `.sh` and `.md`) and regenerates them on registry pushes to `main`. The data bundle contains the package, brand, description, risk and category. The generator writes it to `build/data.json` and `web/public/data.json` for the [web explorer](web/README.md).
+The web explorer is built from the same file.
 
-Build a standalone executable for your platform with PyInstaller.
+## Development
 
 ```bash
-python -m pip install -r requirements-build.txt
-python scripts/build_exe.py
+python -m unittest discover -s tests -v       # tests
+python main.py --test --brand samsung         # try the menus without a phone
+python scripts/generate_brand_files.py --all  # regenerate brand files after editing the registry
+python scripts/build_exe.py                   # build the executable (needs requirements-build.txt)
 ```
+
+The per-brand `.py`, `.sh` and `.md` files are generated from `packages_registry.json`, and CI regenerates them on push. Before adding a package, check that it really ships on that brand's phones and what stops working without it. [CONTRIBUTING.md](CONTRIBUTING.md) has the details.
 
 ## License
 
-[MIT](LICENSE). You’re changing system software on your phone. Use it at your own risk.
+MIT. This changes system software on your phone, so use it at your own risk.
